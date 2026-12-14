@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongame/app"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonaudio/spatial",
+  "moonbitstack/moongame/asset",
+  "moonbitstack/moongame/scene",
+  "moonbitstack/moongame/spec",
+  "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonroll/ggpo",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct App {
+  scene : @scene.SceneGraph
+  assets : @asset.AssetServer
+  time : @spec.Time
+  physics : @p2d.World2D
+  mixer : @spatial.Mixer
+  rollback : @ggpo.RollbackSession
+  plugins : Array[String]
+  registry : @spec.PluginRegistry
+  mut started : Bool
+}
+pub fn App::add_circle(Self, Double, Double, Double, Double) -> Int32
+pub fn App::add_plugin(Self, &@spec.Plugin) -> Bool
+pub fn App::new(fixed_dt? : Double) -> Self
+pub fn App::run_startup(Self) -> Unit
+pub fn App::step(Self, Double) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioPlugin {
+  tag : Int32
+}
+pub fn AudioPlugin::new() -> Self
+pub impl @spec.Plugin for AudioPlugin
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CorePlugin {
+  tag : Int32
+}
+pub fn CorePlugin::new() -> Self
+pub impl @spec.Plugin for CorePlugin
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NetRollbackPlugin {
+  tag : Int32
+}
+pub fn NetRollbackPlugin::new() -> Self
+pub impl @spec.Plugin for NetRollbackPlugin
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PhysicsPlugin {
+  tag : Int32
+}
+pub fn PhysicsPlugin::new() -> Self
+pub impl @spec.Plugin for PhysicsPlugin
+
+// Type aliases
+
+// Traits

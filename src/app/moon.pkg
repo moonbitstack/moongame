@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moongame/spec",
+  "moonbitstack/moongame/asset",
+  "moonbitstack/moongame/scene",
+  "moonbitstack/moongame/phys",
+  "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonaudio/spatial",
+  "moonbitstack/moonroll/ggpo",
+}

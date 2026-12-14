@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongame/scene"
+
+import {
+  "moonbitstack/moonecs/spec",
+  "moonbitstack/moonecs/world",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct SceneGraph {
+  world : @world.World
+  c_name : @spec.ComponentId
+  c_local : @spec.ComponentId
+  c_global : @spec.ComponentId
+  entities : Array[@spec.Entity]
+  local_pos : Map[Int32, (Double, Double)]
+  global_pos : Map[Int32, (Double, Double)]
+}
+pub fn SceneGraph::global_position(Self, @spec.Entity) -> (Double, Double)?
+pub fn SceneGraph::new() -> Self
+pub fn SceneGraph::propagate_transforms(Self) -> Unit
+pub fn SceneGraph::spawn_node(Self, String, Double, Double, parent? : @spec.Entity?) -> @spec.Entity
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,4 @@
+import {
+  "moonbitstack/moonecs/spec",
+  "moonbitstack/moonecs/world",
+}

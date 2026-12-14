@@ -1,0 +1,76 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongame/spec"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AssetHandle {
+  id : Int32
+  path : String
+  generation : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AssetState {
+  Pending
+  Loaded
+  Failed
+}
+
+pub(all) struct PluginRegistry {
+  registered : Array[String]
+  on_startup : Array[() -> Unit]
+  on_fixed_update : Array[(Double) -> Unit]
+  on_update : Array[(Double) -> Unit]
+  on_render : Array[() -> Unit]
+}
+pub fn PluginRegistry::add_fixed_update(Self, (Double) -> Unit) -> Unit
+pub fn PluginRegistry::add_render(Self, () -> Unit) -> Unit
+pub fn PluginRegistry::add_startup(Self, () -> Unit) -> Unit
+pub fn PluginRegistry::add_update(Self, (Double) -> Unit) -> Unit
+pub fn PluginRegistry::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Stage {
+  Startup
+  PreUpdate
+  FixedUpdate
+  Update
+  PostUpdate
+  Render
+}
+pub fn Stage::order(Self) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Time {
+  mut dt : Double
+  mut elapsed : Double
+  fixed_dt : Double
+  mut accumulator : Double
+  mut frame : Int32
+  mut fixed_steps : Int32
+}
+pub fn Time::advance(Self, Double) -> Int32
+pub fn Time::new(fixed_dt? : Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Transform2D {
+  x : Double
+  y : Double
+  rot : Double
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait Plugin {
+  fn name(Self) -> String
+  fn register(Self, PluginRegistry) -> Unit
+}

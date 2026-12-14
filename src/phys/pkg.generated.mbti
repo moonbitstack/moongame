@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongame/phys"
+
+import {
+  "moonbitstack/moonphys/p2d",
+}
+
+// Values
+pub fn add_circle(@p2d.World2D, Double, Double, Double, Double) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

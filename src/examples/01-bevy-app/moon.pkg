@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/moongame",
+}
+
+pkgtype(kind: "executable")

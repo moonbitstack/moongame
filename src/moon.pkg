@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moongame/app",
+}
+
+import {
+  "moonbitstack/moongame/spec",
+  "moonbitstack/moonaudio",
+  "moonbitstack/moongltf",
+} for "test"

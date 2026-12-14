@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongame/laws"
+
+// Values
+pub fn law_fixed_remainder_bound(Int32, Int32) -> Bool
+
+pub fn law_plugin_count_monotone(Int32, Int32) -> Bool
+
+pub fn law_reload_gen_increases(Int32, Int32) -> Bool
+
+pub fn law_stage_order_strict(Int32, Int32) -> Bool
+
+pub fn law_substeps_nonneg(Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

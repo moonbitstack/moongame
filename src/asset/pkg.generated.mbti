@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moongame/asset"
+
+import {
+  "moonbitstack/moongame/spec",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) struct AssetServer {
+  by_path : Map[String, @spec.AssetHandle]
+  bytes_store : Map[Int32, Bytes]
+  states : Map[Int32, @spec.AssetState]
+  mut next_id : Int32
+}
+pub fn AssetServer::get_bytes(Self, @spec.AssetHandle) -> Bytes?
+pub fn AssetServer::load_bytes(Self, String, Bytes) -> @spec.AssetHandle
+pub fn AssetServer::load_glb(Self, String, Bytes) -> Result[@spec.AssetHandle, String]
+pub fn AssetServer::load_wav(Self, String, Bytes) -> Result[@spec.AssetHandle, String]
+pub fn AssetServer::new() -> Self
+pub fn AssetServer::reload(Self, String, Bytes) -> @spec.AssetHandle?
+pub fn AssetServer::state(Self, @spec.AssetHandle) -> @spec.AssetState
+
+// Type aliases
+
+// Traits
