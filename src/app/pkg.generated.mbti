@@ -3,12 +3,17 @@ package "moonbitstack/moongame/app"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonaudio/out",
   "moonbitstack/moonaudio/spatial",
   "moonbitstack/moongame/asset",
   "moonbitstack/moongame/scene",
   "moonbitstack/moongame/spec",
   "moonbitstack/moonphys/p2d",
   "moonbitstack/moonroll/ggpo",
+  "moonbitstack/moonroll/net",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/chan",
+  "moonbitstack/moonsync/par",
 }
 
 // Values
@@ -29,9 +34,11 @@ pub(all) struct App {
 }
 pub fn App::add_circle(Self, Double, Double, Double, Double) -> Int32
 pub fn App::add_plugin(Self, &@spec.Plugin) -> Bool
+pub fn App::kinetic_energy_det(Self, workers? : Int32) -> Double
 pub fn App::new(fixed_dt? : Double) -> Self
 pub fn App::run_startup(Self) -> Unit
 pub fn App::step(Self, Double) -> Int32
+pub fn App::step_parallel(Self, Double, schedule? : @par.ParSchedule) -> Int32
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AudioPlugin {
@@ -46,6 +53,20 @@ pub(all) struct CorePlugin {
 }
 pub fn CorePlugin::new() -> Self
 pub impl @spec.Plugin for CorePlugin
+
+pub struct FramePipeline {
+  commands : @chan.Mpmc[String]
+  audio_out : @out.SpscAudioOutput
+  net_transport : @net.ShmTransport
+  cancel : @moonsync.CancelToken
+}
+pub fn FramePipeline::audio(Self) -> @out.SpscAudioOutput
+pub fn FramePipeline::drain_commands(Self, max? : Int32) -> Array[String]
+pub fn FramePipeline::new(audio_cap? : Int32, net_cap? : Int32) -> Self raise @moonsync.SyncError
+pub fn FramePipeline::push_command(Self, String) -> Bool
+pub fn FramePipeline::token(Self) -> @moonsync.CancelToken
+pub fn FramePipeline::transport(Self) -> @net.ShmTransport
+pub impl @moonsync.Closable for FramePipeline
 
 #derive(Eq, @debug.Debug)
 pub(all) struct NetRollbackPlugin {

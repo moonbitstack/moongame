@@ -5,5 +5,10 @@ import {
   "moonbitstack/moongame/phys",
   "moonbitstack/moonphys/p2d",
   "moonbitstack/moonaudio/spatial",
+  "moonbitstack/moonaudio/out",
   "moonbitstack/moonroll/ggpo",
+  "moonbitstack/moonroll/net",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/par",
+  "moonbitstack/moonsync/chan",
 }
