@@ -2,6 +2,14 @@ name = "moonbitstack/moongame"
 
 version = "0.0.1"
 
+readme = "README.md"
+
+repository = "https://github.com/moonbitstack/moongame"
+
+license = "Apache-2.0"
+
+description = "MoonBit moongame library."
+
 source = "src"
 
 import {
