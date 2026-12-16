@@ -36,7 +36,7 @@ pub fn SceneGraph::spawn_node(
   name : String,
   x : Double,
   y : Double,
-  parent~ : @spec.Entity? = None,
+  parent? : @spec.Entity,
 ) -> @spec.Entity {
   let e = self.world.spawn()
   self.world.insert(e, self.c_name, name)

@@ -38,8 +38,8 @@ test "app plugin deduplication and stage execution order" {
 test "scene graph propagates moonecs ChildOf transforms" {
   let app = @moongame.new_app()
   let parent = app.scene.spawn_node("root", 10.0, 5.0)
-  let child = app.scene.spawn_node("child", 3.0, -2.0, parent=Some(parent))
-  let grand = app.scene.spawn_node("grand", 1.0, 4.0, parent=Some(child))
+  let child = app.scene.spawn_node("child", 3.0, -2.0, parent~)
+  let grand = app.scene.spawn_node("grand", 1.0, 4.0, parent=child)
   let _ = app.step(1.0 / 60.0)
 
   match app.scene.global_position(child) {

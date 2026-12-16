@@ -23,7 +23,7 @@ pub(all) struct SceneGraph {
 pub fn SceneGraph::global_position(Self, @spec.Entity) -> (Double, Double)?
 pub fn SceneGraph::new() -> Self
 pub fn SceneGraph::propagate_transforms(Self) -> Unit
-pub fn SceneGraph::spawn_node(Self, String, Double, Double, parent? : @spec.Entity?) -> @spec.Entity
+pub fn SceneGraph::spawn_node(Self, String, Double, Double, parent? : @spec.Entity) -> @spec.Entity
 
 // Type aliases
 

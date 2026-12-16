@@ -19,3 +19,7 @@ test "readme quick start" {
   assert_eq(app.plugins.length(), 4)
 }
 ```
+
+## Conformance
+
+- Fixed-timestep game loop, scene hierarchy transforms, and input/asset invariants proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_game_ref.py`.
