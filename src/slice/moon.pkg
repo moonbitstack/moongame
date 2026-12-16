@@ -1,0 +1,15 @@
+import {
+  "moonbitstack/moongame/app",
+  "moonbitstack/moonmath",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moongfx/surf" @gfx_surf,
+  "moonbitstack/moonsurf/spec" @surf_spec,
+  "moonbitstack/moonsurf/svg" @surf_svg,
+  "moonbitstack/moonsurf/tty" @surf_tty,
+  "moonbitstack/moonsurf/record" @surf_record,
+}
+
+import {
+  "moonbitstack/moongame/spec",
+  "moonbitstack/moonsync",
+} for "test"

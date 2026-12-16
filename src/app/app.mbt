@@ -95,6 +95,127 @@ pub fn CorePlugin::new() -> CorePlugin {
 }
 
 ///|
+/// Declarative `App` configuration resolved via `@moonknob`.
+#derive(Eq, Debug)
+pub(all) struct AppConfig {
+  fixed_dt : Double
+  with_core : Bool
+  with_physics : Bool
+  with_audio : Bool
+  with_rollback : Bool
+}
+
+///|
+pub fn AppConfig::default() -> AppConfig {
+  {
+    fixed_dt: 1.0 / 60.0,
+    with_core: true,
+    with_physics: true,
+    with_audio: true,
+    with_rollback: true,
+  }
+}
+
+///|
+#callsite(autofill(loc))
+pub fn AppConfig::resolve(
+  config~ : AppConfig = AppConfig::default(),
+  fixed_dt? : Double,
+  with_core? : Bool,
+  with_physics? : Bool,
+  with_audio? : Bool,
+  with_rollback? : Bool,
+  wins~ : @moonknob.Wins = Extra,
+  clash~ : @moonknob.OnClash[AppConfig] = Ignore,
+  loc~ : SourceLoc,
+) -> AppConfig {
+  let names : Array[String] = []
+  let pick_b = fn(name : String, base_v : Bool, over : Bool?) -> Bool {
+    match over {
+      Some(v) => {
+        names.push(name)
+        match wins {
+          Extra => v
+          Base => base_v
+        }
+      }
+      None => base_v
+    }
+  }
+  let next_dt = match fixed_dt {
+    Some(v) => {
+      names.push("fixed_dt")
+      match wins {
+        Extra => v
+        Base => config.fixed_dt
+      }
+    }
+    None => config.fixed_dt
+  }
+  let merged : AppConfig = {
+    fixed_dt: next_dt,
+    with_core: pick_b("with_core", config.with_core, with_core),
+    with_physics: pick_b("with_physics", config.with_physics, with_physics),
+    with_audio: pick_b("with_audio", config.with_audio, with_audio),
+    with_rollback: pick_b("with_rollback", config.with_rollback, with_rollback),
+  }
+  clash.settle(
+    config,
+    merged,
+    names,
+    "AppConfig::resolve: config and arguments",
+    loc~,
+  )
+}
+
+///|
+pub fn App::from_config(cfg : AppConfig) -> App {
+  let app = App::new(fixed_dt=cfg.fixed_dt)
+  if cfg.with_core {
+    let _ = app.add_plugin(CorePlugin::new())
+  }
+  if cfg.with_physics {
+    let _ = app.add_plugin(PhysicsPlugin::new())
+  }
+  if cfg.with_audio {
+    let _ = app.add_plugin(AudioPlugin::new())
+  }
+  if cfg.with_rollback {
+    let _ = app.add_plugin(NetRollbackPlugin::new())
+  }
+  app
+}
+
+///|
+/// RAII-managed game session implementing `@moonsync.Closable`.
+pub struct GameSession {
+  app : App
+  mut closed : Bool
+}
+
+///|
+pub fn GameSession::open(
+  cfg~ : AppConfig = AppConfig::default(),
+) -> GameSession {
+  let app = App::from_config(cfg)
+  app.run_startup()
+  { app, closed: false, }
+}
+
+///|
+pub fn GameSession::is_closed(self : GameSession) -> Bool {
+  self.closed
+}
+
+///|
+pub impl @moonsync.Closable for GameSession with fn close_sync(self) {
+  if !self.closed {
+    self.closed = true
+    self.app.scene.world.flush()
+  }
+}
+
+///|
 pub impl @spec.Plugin for CorePlugin with fn name(_self) {
   "moongame.core"
 }

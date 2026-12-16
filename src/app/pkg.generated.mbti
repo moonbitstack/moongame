@@ -8,6 +8,7 @@ import {
   "moonbitstack/moongame/asset",
   "moonbitstack/moongame/scene",
   "moonbitstack/moongame/spec",
+  "moonbitstack/moonknob",
   "moonbitstack/moonphys/p2d",
   "moonbitstack/moonroll/ggpo",
   "moonbitstack/moonroll/net",
@@ -34,11 +35,24 @@ pub(all) struct App {
 }
 pub fn App::add_circle(Self, Double, Double, Double, Double) -> Int32
 pub fn App::add_plugin(Self, &@spec.Plugin) -> Bool
+pub fn App::from_config(AppConfig) -> Self
 pub fn App::kinetic_energy_det(Self, workers? : Int32) -> Double
 pub fn App::new(fixed_dt? : Double) -> Self
 pub fn App::run_startup(Self) -> Unit
 pub fn App::step(Self, Double) -> Int32
 pub fn App::step_parallel(Self, Double, schedule? : @par.ParSchedule) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AppConfig {
+  fixed_dt : Double
+  with_core : Bool
+  with_physics : Bool
+  with_audio : Bool
+  with_rollback : Bool
+}
+pub fn AppConfig::default() -> Self
+#callsite(autofill(loc))
+pub fn AppConfig::resolve(config? : Self, fixed_dt? : Double, with_core? : Bool, with_physics? : Bool, with_audio? : Bool, with_rollback? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct AudioPlugin {
@@ -67,6 +81,14 @@ pub fn FramePipeline::push_command(Self, String) -> Bool
 pub fn FramePipeline::token(Self) -> @moonsync.CancelToken
 pub fn FramePipeline::transport(Self) -> @net.ShmTransport
 pub impl @moonsync.Closable for FramePipeline
+
+pub struct GameSession {
+  app : App
+  mut closed : Bool
+}
+pub fn GameSession::is_closed(Self) -> Bool
+pub fn GameSession::open(cfg? : AppConfig) -> Self
+pub impl @moonsync.Closable for GameSession
 
 #derive(Eq, @debug.Debug)
 pub(all) struct NetRollbackPlugin {

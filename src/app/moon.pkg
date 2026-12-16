@@ -3,6 +3,7 @@ import {
   "moonbitstack/moongame/asset",
   "moonbitstack/moongame/scene",
   "moonbitstack/moongame/phys",
+  "moonbitstack/moonknob",
   "moonbitstack/moonphys/p2d",
   "moonbitstack/moonaudio/spatial",
   "moonbitstack/moonaudio/out",

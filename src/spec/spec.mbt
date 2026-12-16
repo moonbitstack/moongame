@@ -70,7 +70,7 @@ pub fn Time::advance(self : Time, dt : Double) -> Int32 {
   while self.accumulator >= self.fixed_dt - 1.0e-12 {
     self.accumulator -= self.fixed_dt
     if self.accumulator < 0.0 {
-      self.accumulator -= self.fixed_dt
+      self.accumulator = 0.0
     }
     steps += 1
     self.fixed_steps += 1
