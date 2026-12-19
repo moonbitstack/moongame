@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 340" role="img" aria-labelledby="rt">
+  <title id="rt">A paper-cut moon rabbit holding a small glowing moon</title>
+  <defs>
+    <linearGradient id="fur" x1="90" y1="110" x2="220" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbf3e4"/>
+      <stop offset="0.55" stop-color="#f0e1c8"/>
+      <stop offset="1" stop-color="#dcc4a1"/>
+    </linearGradient>
+    <linearGradient id="furBack" x1="150" y1="180" x2="230" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecd9bc"/>
+      <stop offset="1" stop-color="#cda981"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="96" y1="20" x2="140" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbf2e3"/>
+      <stop offset="1" stop-color="#e7d2b2"/>
+    </linearGradient>
+    <linearGradient id="earIn" x1="104" y1="30" x2="128" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9c9bd"/>
+      <stop offset="1" stop-color="#d4a99a"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="70" y1="186" x2="150" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7f9dad"/>
+      <stop offset="1" stop-color="#4f7082"/>
+    </linearGradient>
+    <radialGradient id="moonBall" cx="38%" cy="34%" r="72%">
+      <stop offset="0" stop-color="#fdf3d8"/>
+      <stop offset="0.55" stop-color="#f4ddaf"/>
+      <stop offset="1" stop-color="#dfbd84"/>
+    </radialGradient>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f7e2b8" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#f2d49f" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f2d49f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cut" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.2" flood-color="#0b1319" flood-opacity="0.38"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="1.6" flood-color="#3a2a1c" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <circle cx="70" cy="226" r="74" fill="url(#moonGlow)"/>
+
+  <!-- back ear -->
+  <g filter="url(#cut)">
+    <path d="M 140 116 C 132 84 132 48 146 26 C 154 14 168 18 172 34 C 178 60 174 92 166 120 Z" fill="url(#ear)" stroke="#fdf8ee" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <path d="M 148 106 C 144 82 146 54 156 36 C 162 30 166 40 166 52 C 168 72 164 92 160 110 Z" fill="url(#earIn)" opacity="0.9"/>
+
+  <!-- body -->
+  <g filter="url(#cut)">
+    <path d="M 108 182 C 150 180 194 202 212 244 C 224 274 208 302 176 304 L 104 304 C 76 304 60 290 64 270 C 68 250 86 240 92 218 C 96 202 100 190 108 182 Z" fill="url(#fur)" stroke="#fdf8ee" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <!-- back shading plane -->
+  <path d="M 168 196 C 196 214 210 246 206 276 C 202 292 190 300 172 302 C 186 276 184 236 160 204 Z" fill="url(#furBack)" opacity="0.75" filter="url(#soft)"/>
+  <!-- haunch -->
+  <path d="M 150 246 C 176 236 204 250 208 276 C 210 294 194 304 172 304 C 152 304 138 292 140 274 C 141 262 144 252 150 246 Z" fill="#ecdcc1" stroke="#fdf8ee" stroke-width="4" stroke-linejoin="round" filter="url(#soft)"/>
+  <!-- tail -->
+  <g filter="url(#cut)">
+    <path d="M 206 268 C 200 250 212 232 232 232 C 250 232 262 246 258 264 C 254 282 236 292 220 286 C 212 283 208 276 206 268 Z" fill="#fbf3e4" stroke="#fdf8ee" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <path d="M 222 244 C 236 240 250 250 250 262" fill="none" stroke="#d8c09d" stroke-width="3.4" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- scarf -->
+  <g filter="url(#soft)">
+    <path d="M 96 182 C 116 196 146 198 168 186 C 170 196 164 206 150 212 C 130 220 108 216 94 202 C 90 194 92 186 96 182 Z" fill="url(#scarf)" stroke="#fdf8ee" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 98 200 C 84 212 70 228 62 250 C 74 256 88 254 100 244 C 106 232 106 214 98 200 Z" fill="url(#scarf)" stroke="#fdf8ee" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <path d="M 70 242 C 78 246 86 246 94 242" fill="none" stroke="#c9dbe2" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- head -->
+  <g filter="url(#cut)">
+    <path d="M 104 108 C 84 116 66 132 62 152 C 58 172 70 188 92 196 C 112 204 138 200 154 186 C 168 174 174 152 166 132 C 158 114 140 104 122 104 Z" fill="url(#fur)" stroke="#fdf8ee" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <!-- front ear -->
+  <g filter="url(#cut)">
+    <path d="M 108 112 C 96 80 92 44 104 20 C 112 8 128 12 132 28 C 138 56 138 90 132 118 Z" fill="url(#ear)" stroke="#fdf8ee" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <path d="M 112 102 C 106 76 104 48 112 30 C 118 24 124 36 124 50 C 126 72 126 90 124 108 Z" fill="url(#earIn)" opacity="0.95"/>
+  <!-- cheek & face -->
+  <ellipse cx="92" cy="172" rx="12" ry="7" fill="#e3b6a6" opacity="0.5"/>
+  <ellipse cx="66" cy="154" rx="7" ry="5.4" fill="#c98f80" filter="url(#soft)"/>
+  <path d="M 67 160 C 68 166 72 170 78 171" fill="none" stroke="#8b6a56" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="104" cy="144" rx="5" ry="6" fill="#24333d"/>
+  <circle cx="102.4" cy="142" r="1.7" fill="#fdf8ee"/>
+  <!-- whiskers -->
+  <path d="M 58 162 L 34 158 M 58 168 L 32 170" fill="none" stroke="#fdf8ee" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+  <!-- front paw -->
+  <path d="M 96 258 C 108 262 118 274 116 290 C 114 302 98 304 88 298 C 80 292 78 276 84 266 Z" fill="url(#fur)" stroke="#fdf8ee" stroke-width="4" stroke-linejoin="round" filter="url(#soft)"/>
+  <!-- foot -->
+  <path d="M 96 292 C 108 282 140 282 152 292 C 160 300 152 308 134 308 L 104 308 C 94 306 92 298 96 292 Z" fill="#fbf3e4" stroke="#fdf8ee" stroke-width="4" stroke-linejoin="round" filter="url(#soft)"/>
+
+  <!-- moon ball held in the paw -->
+  <g filter="url(#cut)">
+    <circle cx="54" cy="238" r="31" fill="url(#moonBall)" stroke="#fdf8ee" stroke-width="5"/>
+  </g>
+  <circle cx="46" cy="228" r="7" fill="#fdf6e6" opacity="0.55"/>
+  <circle cx="64" cy="248" r="4" fill="#d9b57f" opacity="0.55"/>
+  <circle cx="50" cy="252" r="2.6" fill="#d9b57f" opacity="0.45"/>
+  <path d="M 82 254 C 88 250 94 252 96 258" fill="none" stroke="#fdf8ee" stroke-width="4" stroke-linecap="round" filter="url(#soft)"/>
+</svg>

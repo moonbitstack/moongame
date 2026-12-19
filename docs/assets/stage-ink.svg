@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<title>Night ink-wash backdrop with a soft moon halo</title>
+<defs>
+<radialGradient id="sky" cx="58%" cy="38%" r="78%">
+<stop offset="0" stop-color="#2f4b59"/>
+<stop offset="0.45" stop-color="#1e333f"/>
+<stop offset="1" stop-color="#0e1a22"/>
+</radialGradient>
+<radialGradient id="moon" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#f6e3bf" stop-opacity="0.85"/>
+<stop offset="0.42" stop-color="#efd3a4" stop-opacity="0.42"/>
+<stop offset="0.72" stop-color="#d9b98e" stop-opacity="0.14"/>
+<stop offset="1" stop-color="#d9b98e" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="mist" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#c7d8dc" stop-opacity="0.30"/>
+<stop offset="0.6" stop-color="#9bb8c3" stop-opacity="0.12"/>
+<stop offset="1" stop-color="#9bb8c3" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="inkA" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#3c6272" stop-opacity="0.55"/>
+<stop offset="0.65" stop-color="#2c4d5c" stop-opacity="0.24"/>
+<stop offset="1" stop-color="#2c4d5c" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="inkB" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#0a1319" stop-opacity="0.6"/>
+<stop offset="0.7" stop-color="#0a1319" stop-opacity="0.25"/>
+<stop offset="1" stop-color="#0a1319" stop-opacity="0"/>
+</radialGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur stdDeviation="34"/>
+</filter>
+<filter id="grain">
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+<feColorMatrix type="saturate" values="0"/>
+</filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<circle cx="980" cy="330" r="380" fill="url(#moon)"/>
+<circle cx="980" cy="320" r="118" fill="#f4e1bd" opacity="0.16"/>
+<g filter="url(#soft)">
+<ellipse cx="330" cy="240" rx="520" ry="280" fill="url(#inkA)" opacity="0.85"/>
+<ellipse cx="1260" cy="660" rx="560" ry="320" fill="url(#inkB)" opacity="0.8"/>
+<ellipse cx="700" cy="820" rx="640" ry="260" fill="url(#inkA)" opacity="0.7"/>
+<ellipse cx="220" cy="660" rx="380" ry="200" fill="url(#mist)" opacity="0.85"/>
+<ellipse cx="1210" cy="160" rx="360" ry="170" fill="url(#mist)" opacity="0.5"/>
+<ellipse cx="900" cy="470" rx="420" ry="210" fill="url(#inkB)" opacity="0.35"/>
+</g>
+<rect width="1600" height="1000" filter="url(#grain)" opacity="0.06"/>
+<rect width="1600" height="1000" fill="url(#vig)"/>
+<defs>
+<radialGradient id="vig" cx="50%" cy="46%" r="72%">
+<stop offset="0.55" stop-color="#08121a" stop-opacity="0"/>
+<stop offset="1" stop-color="#08121a" stop-opacity="0.62"/>
+</radialGradient>
+</defs>
+</svg>

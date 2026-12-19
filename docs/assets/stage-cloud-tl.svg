@@ -1,0 +1,923 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 660" aria-hidden="true">
+<title>Papercut cloud bank, top left</title>
+<defs>
+<filter id="shadow" x="-25%" y="-25%" width="150%" height="165%">
+<feDropShadow dx="2.5" dy="7" stdDeviation="6" flood-color="#081118" flood-opacity="0.46"/>
+</filter>
+</defs>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-0)"><ellipse cx="627.7" cy="-10.6" rx="99.4" ry="26.6"/><circle cx="549.4" cy="-22.3" r="31.1"/><circle cx="588.4" cy="-49.3" r="37.9"/><circle cx="633.7" cy="-59.0" r="41.8"/><circle cx="687.7" cy="-47.5" r="34.1"/><circle cx="710.6" cy="-18.1" r="25.1"/></g>
+<g clip-path="url(#cp-tl-0)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="627.7" cy="-10.6" rx="99.4" ry="26.6"/><circle cx="549.4" cy="-22.3" r="31.1"/><circle cx="588.4" cy="-49.3" r="37.9"/><circle cx="633.7" cy="-59.0" r="41.8"/><circle cx="687.7" cy="-47.5" r="34.1"/><circle cx="710.6" cy="-18.1" r="25.1"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="627.7" cy="-10.6" rx="99.4" ry="26.6"/><circle cx="549.4" cy="-22.3" r="31.1"/><circle cx="588.4" cy="-49.3" r="37.9"/><circle cx="633.7" cy="-59.0" r="41.8"/><circle cx="687.7" cy="-47.5" r="34.1"/><circle cx="710.6" cy="-18.1" r="25.1"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-0" gradientUnits="userSpaceOnUse" x1="518.3" y1="-110.0" x2="735.7" y2="16.0">
+<stop offset="0" stop-color="#3f5d6e"/>
+<stop offset="0.5" stop-color="#2c4757"/>
+<stop offset="1" stop-color="#1d3442"/>
+</linearGradient>
+<clipPath id="cp-tl-0"><ellipse cx="627.7" cy="-10.6" rx="99.4" ry="26.6"/><circle cx="549.4" cy="-22.3" r="31.1"/><circle cx="588.4" cy="-49.3" r="37.9"/><circle cx="633.7" cy="-59.0" r="41.8"/><circle cx="687.7" cy="-47.5" r="34.1"/><circle cx="710.6" cy="-18.1" r="25.1"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-1)"><ellipse cx="580.9" cy="-2.0" rx="113.2" ry="30.3"/><circle cx="499.2" cy="-14.5" r="33.7"/><circle cx="531.6" cy="-50.1" r="42.9"/><circle cx="586.4" cy="-58.8" r="45.4"/><circle cx="637.9" cy="-40.8" r="39.6"/><circle cx="682.7" cy="-12.8" r="28.3"/></g>
+<g clip-path="url(#cp-tl-1)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="580.9" cy="-2.0" rx="113.2" ry="30.3"/><circle cx="499.2" cy="-14.5" r="33.7"/><circle cx="531.6" cy="-50.1" r="42.9"/><circle cx="586.4" cy="-58.8" r="45.4"/><circle cx="637.9" cy="-40.8" r="39.6"/><circle cx="682.7" cy="-12.8" r="28.3"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="580.9" cy="-2.0" rx="113.2" ry="30.3"/><circle cx="499.2" cy="-14.5" r="33.7"/><circle cx="531.6" cy="-50.1" r="42.9"/><circle cx="586.4" cy="-58.8" r="45.4"/><circle cx="637.9" cy="-40.8" r="39.6"/><circle cx="682.7" cy="-12.8" r="28.3"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-1" gradientUnits="userSpaceOnUse" x1="465.5" y1="-115.1" x2="711.0" y2="28.3">
+<stop offset="0" stop-color="#3f5d6e"/>
+<stop offset="0.5" stop-color="#2c4757"/>
+<stop offset="1" stop-color="#1d3442"/>
+</linearGradient>
+<clipPath id="cp-tl-1"><ellipse cx="580.9" cy="-2.0" rx="113.2" ry="30.3"/><circle cx="499.2" cy="-14.5" r="33.7"/><circle cx="531.6" cy="-50.1" r="42.9"/><circle cx="586.4" cy="-58.8" r="45.4"/><circle cx="637.9" cy="-40.8" r="39.6"/><circle cx="682.7" cy="-12.8" r="28.3"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-2)"><ellipse cx="546.4" cy="6.0" rx="123.3" ry="33.0"/><circle cx="449.2" cy="-11.0" r="39.0"/><circle cx="506.1" cy="-38.9" r="47.8"/><circle cx="555.1" cy="-55.6" r="49.8"/><circle cx="609.2" cy="-33.6" r="42.9"/><circle cx="657.3" cy="-7.0" r="32.8"/></g>
+<g clip-path="url(#cp-tl-2)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="546.4" cy="6.0" rx="123.3" ry="33.0"/><circle cx="449.2" cy="-11.0" r="39.0"/><circle cx="506.1" cy="-38.9" r="47.8"/><circle cx="555.1" cy="-55.6" r="49.8"/><circle cx="609.2" cy="-33.6" r="42.9"/><circle cx="657.3" cy="-7.0" r="32.8"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="546.4" cy="6.0" rx="123.3" ry="33.0"/><circle cx="449.2" cy="-11.0" r="39.0"/><circle cx="506.1" cy="-38.9" r="47.8"/><circle cx="555.1" cy="-55.6" r="49.8"/><circle cx="609.2" cy="-33.6" r="42.9"/><circle cx="657.3" cy="-7.0" r="32.8"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-2" gradientUnits="userSpaceOnUse" x1="410.2" y1="-117.3" x2="690.1" y2="39.0">
+<stop offset="0" stop-color="#3f5d6e"/>
+<stop offset="0.5" stop-color="#2c4757"/>
+<stop offset="1" stop-color="#1d3442"/>
+</linearGradient>
+<clipPath id="cp-tl-2"><ellipse cx="546.4" cy="6.0" rx="123.3" ry="33.0"/><circle cx="449.2" cy="-11.0" r="39.0"/><circle cx="506.1" cy="-38.9" r="47.8"/><circle cx="555.1" cy="-55.6" r="49.8"/><circle cx="609.2" cy="-33.6" r="42.9"/><circle cx="657.3" cy="-7.0" r="32.8"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-3)"><ellipse cx="452.0" cy="13.1" rx="128.8" ry="34.5"/><circle cx="346.3" cy="1.3" r="37.4"/><circle cx="409.7" cy="-38.1" r="45.9"/><circle cx="464.6" cy="-47.9" r="51.9"/><circle cx="517.9" cy="-32.4" r="48.4"/><circle cx="566.9" cy="-3.0" r="29.8"/></g>
+<g clip-path="url(#cp-tl-3)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="452.0" cy="13.1" rx="128.8" ry="34.5"/><circle cx="346.3" cy="1.3" r="37.4"/><circle cx="409.7" cy="-38.1" r="45.9"/><circle cx="464.6" cy="-47.9" r="51.9"/><circle cx="517.9" cy="-32.4" r="48.4"/><circle cx="566.9" cy="-3.0" r="29.8"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="452.0" cy="13.1" rx="128.8" ry="34.5"/><circle cx="346.3" cy="1.3" r="37.4"/><circle cx="409.7" cy="-38.1" r="45.9"/><circle cx="464.6" cy="-47.9" r="51.9"/><circle cx="517.9" cy="-32.4" r="48.4"/><circle cx="566.9" cy="-3.0" r="29.8"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-3" gradientUnits="userSpaceOnUse" x1="308.9" y1="-115.7" x2="596.7" y2="47.6">
+<stop offset="0" stop-color="#52707d"/>
+<stop offset="0.5" stop-color="#395966"/>
+<stop offset="1" stop-color="#25404c"/>
+</linearGradient>
+<clipPath id="cp-tl-3"><ellipse cx="452.0" cy="13.1" rx="128.8" ry="34.5"/><circle cx="346.3" cy="1.3" r="37.4"/><circle cx="409.7" cy="-38.1" r="45.9"/><circle cx="464.6" cy="-47.9" r="51.9"/><circle cx="517.9" cy="-32.4" r="48.4"/><circle cx="566.9" cy="-3.0" r="29.8"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-4)"><ellipse cx="356.4" cy="18.0" rx="123.3" ry="33.0"/><circle cx="264.7" cy="0.1" r="36.4"/><circle cx="307.3" cy="-32.8" r="47.9"/><circle cx="363.2" cy="-41.2" r="48.7"/><circle cx="424.8" cy="-26.6" r="42.1"/><circle cx="468.6" cy="8.7" r="28.8"/></g>
+<g clip-path="url(#cp-tl-4)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="356.4" cy="18.0" rx="123.3" ry="33.0"/><circle cx="264.7" cy="0.1" r="36.4"/><circle cx="307.3" cy="-32.8" r="47.9"/><circle cx="363.2" cy="-41.2" r="48.7"/><circle cx="424.8" cy="-26.6" r="42.1"/><circle cx="468.6" cy="8.7" r="28.8"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="356.4" cy="18.0" rx="123.3" ry="33.0"/><circle cx="264.7" cy="0.1" r="36.4"/><circle cx="307.3" cy="-32.8" r="47.9"/><circle cx="363.2" cy="-41.2" r="48.7"/><circle cx="424.8" cy="-26.6" r="42.1"/><circle cx="468.6" cy="8.7" r="28.8"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-4" gradientUnits="userSpaceOnUse" x1="228.3" y1="-105.3" x2="497.5" y2="51.0">
+<stop offset="0" stop-color="#52707d"/>
+<stop offset="0.5" stop-color="#395966"/>
+<stop offset="1" stop-color="#25404c"/>
+</linearGradient>
+<clipPath id="cp-tl-4"><ellipse cx="356.4" cy="18.0" rx="123.3" ry="33.0"/><circle cx="264.7" cy="0.1" r="36.4"/><circle cx="307.3" cy="-32.8" r="47.9"/><circle cx="363.2" cy="-41.2" r="48.7"/><circle cx="424.8" cy="-26.6" r="42.1"/><circle cx="468.6" cy="8.7" r="28.8"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-5)"><ellipse cx="-25.7" cy="586.9" rx="99.4" ry="26.6"/><circle cx="-104.8" cy="577.4" r="29.7"/><circle cx="-69.7" cy="551.8" r="36.1"/><circle cx="-19.1" cy="539.9" r="40.3"/><circle cx="27.8" cy="550.0" r="33.1"/><circle cx="61.4" cy="575.4" r="24.7"/></g>
+<g clip-path="url(#cp-tl-5)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="-25.7" cy="586.9" rx="99.4" ry="26.6"/><circle cx="-104.8" cy="577.4" r="29.7"/><circle cx="-69.7" cy="551.8" r="36.1"/><circle cx="-19.1" cy="539.9" r="40.3"/><circle cx="27.8" cy="550.0" r="33.1"/><circle cx="61.4" cy="575.4" r="24.7"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="-25.7" cy="586.9" rx="99.4" ry="26.6"/><circle cx="-104.8" cy="577.4" r="29.7"/><circle cx="-69.7" cy="551.8" r="36.1"/><circle cx="-19.1" cy="539.9" r="40.3"/><circle cx="27.8" cy="550.0" r="33.1"/><circle cx="61.4" cy="575.4" r="24.7"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-5" gradientUnits="userSpaceOnUse" x1="-134.5" y1="487.6" x2="86.1" y2="613.5">
+<stop offset="0" stop-color="#3f5d6e"/>
+<stop offset="0.5" stop-color="#2c4757"/>
+<stop offset="1" stop-color="#1d3442"/>
+</linearGradient>
+<clipPath id="cp-tl-5"><ellipse cx="-25.7" cy="586.9" rx="99.4" ry="26.6"/><circle cx="-104.8" cy="577.4" r="29.7"/><circle cx="-69.7" cy="551.8" r="36.1"/><circle cx="-19.1" cy="539.9" r="40.3"/><circle cx="27.8" cy="550.0" r="33.1"/><circle cx="61.4" cy="575.4" r="24.7"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-6)"><ellipse cx="-19.1" cy="545.9" rx="113.2" ry="30.3"/><circle cx="-100.9" cy="532.0" r="33.5"/><circle cx="-58.0" cy="499.2" r="40.8"/><circle cx="-5.2" cy="492.6" r="45.5"/><circle cx="40.3" cy="509.3" r="42.4"/><circle cx="76.3" cy="538.6" r="29.7"/></g>
+<g clip-path="url(#cp-tl-6)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="-19.1" cy="545.9" rx="113.2" ry="30.3"/><circle cx="-100.9" cy="532.0" r="33.5"/><circle cx="-58.0" cy="499.2" r="40.8"/><circle cx="-5.2" cy="492.6" r="45.5"/><circle cx="40.3" cy="509.3" r="42.4"/><circle cx="76.3" cy="538.6" r="29.7"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="-19.1" cy="545.9" rx="113.2" ry="30.3"/><circle cx="-100.9" cy="532.0" r="33.5"/><circle cx="-58.0" cy="499.2" r="40.8"/><circle cx="-5.2" cy="492.6" r="45.5"/><circle cx="40.3" cy="509.3" r="42.4"/><circle cx="76.3" cy="538.6" r="29.7"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-6" gradientUnits="userSpaceOnUse" x1="-134.3" y1="432.8" x2="106.0" y2="576.2">
+<stop offset="0" stop-color="#3f5d6e"/>
+<stop offset="0.5" stop-color="#2c4757"/>
+<stop offset="1" stop-color="#1d3442"/>
+</linearGradient>
+<clipPath id="cp-tl-6"><ellipse cx="-19.1" cy="545.9" rx="113.2" ry="30.3"/><circle cx="-100.9" cy="532.0" r="33.5"/><circle cx="-58.0" cy="499.2" r="40.8"/><circle cx="-5.2" cy="492.6" r="45.5"/><circle cx="40.3" cy="509.3" r="42.4"/><circle cx="76.3" cy="538.6" r="29.7"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-7)"><ellipse cx="-12.6" cy="461.1" rx="123.3" ry="33.0"/><circle cx="-115.5" cy="441.9" r="38.8"/><circle cx="-65.1" cy="414.9" r="45.1"/><circle cx="1.6" cy="401.6" r="49.8"/><circle cx="51.8" cy="421.0" r="40.9"/><circle cx="91.6" cy="449.6" r="32.1"/></g>
+<g clip-path="url(#cp-tl-7)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="-12.6" cy="461.1" rx="123.3" ry="33.0"/><circle cx="-115.5" cy="441.9" r="38.8"/><circle cx="-65.1" cy="414.9" r="45.1"/><circle cx="1.6" cy="401.6" r="49.8"/><circle cx="51.8" cy="421.0" r="40.9"/><circle cx="91.6" cy="449.6" r="32.1"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="-12.6" cy="461.1" rx="123.3" ry="33.0"/><circle cx="-115.5" cy="441.9" r="38.8"/><circle cx="-65.1" cy="414.9" r="45.1"/><circle cx="1.6" cy="401.6" r="49.8"/><circle cx="51.8" cy="421.0" r="40.9"/><circle cx="91.6" cy="449.6" r="32.1"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-7" gradientUnits="userSpaceOnUse" x1="-154.3" y1="337.8" x2="123.8" y2="494.1">
+<stop offset="0" stop-color="#3f5d6e"/>
+<stop offset="0.5" stop-color="#2c4757"/>
+<stop offset="1" stop-color="#1d3442"/>
+</linearGradient>
+<clipPath id="cp-tl-7"><ellipse cx="-12.6" cy="461.1" rx="123.3" ry="33.0"/><circle cx="-115.5" cy="441.9" r="38.8"/><circle cx="-65.1" cy="414.9" r="45.1"/><circle cx="1.6" cy="401.6" r="49.8"/><circle cx="51.8" cy="421.0" r="40.9"/><circle cx="91.6" cy="449.6" r="32.1"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-8)"><ellipse cx="-6.4" cy="367.5" rx="128.8" ry="34.5"/><circle cx="-100.2" cy="349.0" r="34.6"/><circle cx="-60.7" cy="316.8" r="45.9"/><circle cx="1.2" cy="303.9" r="53.8"/><circle cx="60.2" cy="322.3" r="47.9"/><circle cx="111.0" cy="356.4" r="32.6"/></g>
+<g clip-path="url(#cp-tl-8)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="-6.4" cy="367.5" rx="128.8" ry="34.5"/><circle cx="-100.2" cy="349.0" r="34.6"/><circle cx="-60.7" cy="316.8" r="45.9"/><circle cx="1.2" cy="303.9" r="53.8"/><circle cx="60.2" cy="322.3" r="47.9"/><circle cx="111.0" cy="356.4" r="32.6"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="-6.4" cy="367.5" rx="128.8" ry="34.5"/><circle cx="-100.2" cy="349.0" r="34.6"/><circle cx="-60.7" cy="316.8" r="45.9"/><circle cx="1.2" cy="303.9" r="53.8"/><circle cx="60.2" cy="322.3" r="47.9"/><circle cx="111.0" cy="356.4" r="32.6"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-8" gradientUnits="userSpaceOnUse" x1="-135.2" y1="238.7" x2="143.5" y2="402.0">
+<stop offset="0" stop-color="#52707d"/>
+<stop offset="0.5" stop-color="#395966"/>
+<stop offset="1" stop-color="#25404c"/>
+</linearGradient>
+<clipPath id="cp-tl-8"><ellipse cx="-6.4" cy="367.5" rx="128.8" ry="34.5"/><circle cx="-100.2" cy="349.0" r="34.6"/><circle cx="-60.7" cy="316.8" r="45.9"/><circle cx="1.2" cy="303.9" r="53.8"/><circle cx="60.2" cy="322.3" r="47.9"/><circle cx="111.0" cy="356.4" r="32.6"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-9)"><ellipse cx="-0.6" cy="271.1" rx="123.3" ry="33.0"/><circle cx="-104.6" cy="251.7" r="38.5"/><circle cx="-45.6" cy="227.2" r="43.7"/><circle cx="11.5" cy="210.9" r="52.4"/><circle cx="66.1" cy="233.5" r="41.0"/><circle cx="107.1" cy="261.2" r="32.4"/></g>
+<g clip-path="url(#cp-tl-9)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="-0.6" cy="271.1" rx="123.3" ry="33.0"/><circle cx="-104.6" cy="251.7" r="38.5"/><circle cx="-45.6" cy="227.2" r="43.7"/><circle cx="11.5" cy="210.9" r="52.4"/><circle cx="66.1" cy="233.5" r="41.0"/><circle cx="107.1" cy="261.2" r="32.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="-0.6" cy="271.1" rx="123.3" ry="33.0"/><circle cx="-104.6" cy="251.7" r="38.5"/><circle cx="-45.6" cy="227.2" r="43.7"/><circle cx="11.5" cy="210.9" r="52.4"/><circle cx="66.1" cy="233.5" r="41.0"/><circle cx="107.1" cy="261.2" r="32.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-9" gradientUnits="userSpaceOnUse" x1="-143.1" y1="147.8" x2="139.5" y2="304.1">
+<stop offset="0" stop-color="#52707d"/>
+<stop offset="0.5" stop-color="#395966"/>
+<stop offset="1" stop-color="#25404c"/>
+</linearGradient>
+<clipPath id="cp-tl-9"><ellipse cx="-0.6" cy="271.1" rx="123.3" ry="33.0"/><circle cx="-104.6" cy="251.7" r="38.5"/><circle cx="-45.6" cy="227.2" r="43.7"/><circle cx="11.5" cy="210.9" r="52.4"/><circle cx="66.1" cy="233.5" r="41.0"/><circle cx="107.1" cy="261.2" r="32.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-10)"><ellipse cx="602.6" cy="22.4" rx="91.1" ry="25.3"/><circle cx="534.8" cy="13.7" r="26.9"/><circle cx="569.1" cy="-11.6" r="37.3"/><circle cx="609.8" cy="-22.2" r="40.7"/><circle cx="654.9" cy="-8.9" r="32.8"/><circle cx="682.4" cy="13.9" r="21.0"/></g>
+<g clip-path="url(#cp-tl-10)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="602.6" cy="22.4" rx="91.1" ry="25.3"/><circle cx="534.8" cy="13.7" r="26.9"/><circle cx="569.1" cy="-11.6" r="37.3"/><circle cx="609.8" cy="-22.2" r="40.7"/><circle cx="654.9" cy="-8.9" r="32.8"/><circle cx="682.4" cy="13.9" r="21.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="602.6" cy="22.4" rx="91.1" ry="25.3"/><circle cx="534.8" cy="13.7" r="26.9"/><circle cx="569.1" cy="-11.6" r="37.3"/><circle cx="609.8" cy="-22.2" r="40.7"/><circle cx="654.9" cy="-8.9" r="32.8"/><circle cx="682.4" cy="13.9" r="21.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-10" gradientUnits="userSpaceOnUse" x1="507.9" y1="-68.7" x2="703.5" y2="47.6">
+<stop offset="0" stop-color="#7394a7"/>
+<stop offset="0.5" stop-color="#527486"/>
+<stop offset="1" stop-color="#38576a"/>
+</linearGradient>
+<clipPath id="cp-tl-10"><ellipse cx="602.6" cy="22.4" rx="91.1" ry="25.3"/><circle cx="534.8" cy="13.7" r="26.9"/><circle cx="569.1" cy="-11.6" r="37.3"/><circle cx="609.8" cy="-22.2" r="40.7"/><circle cx="654.9" cy="-8.9" r="32.8"/><circle cx="682.4" cy="13.9" r="21.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-11)"><ellipse cx="591.7" cy="32.8" rx="103.0" ry="28.6"/><circle cx="516.1" cy="21.6" r="30.6"/><circle cx="554.5" cy="-8.2" r="40.0"/><circle cx="603.7" cy="-21.3" r="45.5"/><circle cx="643.6" cy="-2.8" r="37.6"/><circle cx="678.8" cy="23.9" r="26.0"/></g>
+<g clip-path="url(#cp-tl-11)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="591.7" cy="32.8" rx="103.0" ry="28.6"/><circle cx="516.1" cy="21.6" r="30.6"/><circle cx="554.5" cy="-8.2" r="40.0"/><circle cx="603.7" cy="-21.3" r="45.5"/><circle cx="643.6" cy="-2.8" r="37.6"/><circle cx="678.8" cy="23.9" r="26.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="591.7" cy="32.8" rx="103.0" ry="28.6"/><circle cx="516.1" cy="21.6" r="30.6"/><circle cx="554.5" cy="-8.2" r="40.0"/><circle cx="603.7" cy="-21.3" r="45.5"/><circle cx="643.6" cy="-2.8" r="37.6"/><circle cx="678.8" cy="23.9" r="26.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-11" gradientUnits="userSpaceOnUse" x1="485.5" y1="-70.3" x2="704.8" y2="61.4">
+<stop offset="0" stop-color="#a9c2cf"/>
+<stop offset="0.5" stop-color="#829fae"/>
+<stop offset="1" stop-color="#5c7a8a"/>
+</linearGradient>
+<clipPath id="cp-tl-11"><ellipse cx="591.7" cy="32.8" rx="103.0" ry="28.6"/><circle cx="516.1" cy="21.6" r="30.6"/><circle cx="554.5" cy="-8.2" r="40.0"/><circle cx="603.7" cy="-21.3" r="45.5"/><circle cx="643.6" cy="-2.8" r="37.6"/><circle cx="678.8" cy="23.9" r="26.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-12)"><ellipse cx="528.0" cy="46.3" rx="110.4" ry="30.6"/><circle cx="438.1" cy="28.3" r="32.3"/><circle cx="487.4" cy="-0.8" r="41.3"/><circle cx="541.5" cy="-8.5" r="47.0"/><circle cx="596.0" cy="5.9" r="41.3"/><circle cx="621.1" cy="34.6" r="29.5"/></g>
+<g clip-path="url(#cp-tl-12)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="528.0" cy="46.3" rx="110.4" ry="30.6"/><circle cx="438.1" cy="28.3" r="32.3"/><circle cx="487.4" cy="-0.8" r="41.3"/><circle cx="541.5" cy="-8.5" r="47.0"/><circle cx="596.0" cy="5.9" r="41.3"/><circle cx="621.1" cy="34.6" r="29.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="528.0" cy="46.3" rx="110.4" ry="30.6"/><circle cx="438.1" cy="28.3" r="32.3"/><circle cx="487.4" cy="-0.8" r="41.3"/><circle cx="541.5" cy="-8.5" r="47.0"/><circle cx="596.0" cy="5.9" r="41.3"/><circle cx="621.1" cy="34.6" r="29.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-12" gradientUnits="userSpaceOnUse" x1="405.8" y1="-64.1" x2="650.6" y2="76.9">
+<stop offset="0" stop-color="#7394a7"/>
+<stop offset="0.5" stop-color="#527486"/>
+<stop offset="1" stop-color="#38576a"/>
+</linearGradient>
+<clipPath id="cp-tl-12"><ellipse cx="528.0" cy="46.3" rx="110.4" ry="30.6"/><circle cx="438.1" cy="28.3" r="32.3"/><circle cx="487.4" cy="-0.8" r="41.3"/><circle cx="541.5" cy="-8.5" r="47.0"/><circle cx="596.0" cy="5.9" r="41.3"/><circle cx="621.1" cy="34.6" r="29.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-13)"><ellipse cx="434.8" cy="52.8" rx="113.2" ry="31.4"/><circle cx="344.5" cy="39.3" r="33.2"/><circle cx="385.1" cy="7.1" r="46.2"/><circle cx="448.1" cy="-3.0" r="51.1"/><circle cx="495.5" cy="10.0" r="41.1"/><circle cx="531.0" cy="39.0" r="28.0"/></g>
+<g clip-path="url(#cp-tl-13)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="434.8" cy="52.8" rx="113.2" ry="31.4"/><circle cx="344.5" cy="39.3" r="33.2"/><circle cx="385.1" cy="7.1" r="46.2"/><circle cx="448.1" cy="-3.0" r="51.1"/><circle cx="495.5" cy="10.0" r="41.1"/><circle cx="531.0" cy="39.0" r="28.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="434.8" cy="52.8" rx="113.2" ry="31.4"/><circle cx="344.5" cy="39.3" r="33.2"/><circle cx="385.1" cy="7.1" r="46.2"/><circle cx="448.1" cy="-3.0" r="51.1"/><circle cx="495.5" cy="10.0" r="41.1"/><circle cx="531.0" cy="39.0" r="28.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-13" gradientUnits="userSpaceOnUse" x1="311.3" y1="-60.3" x2="559.0" y2="84.2">
+<stop offset="0" stop-color="#a9c2cf"/>
+<stop offset="0.5" stop-color="#829fae"/>
+<stop offset="1" stop-color="#5c7a8a"/>
+</linearGradient>
+<clipPath id="cp-tl-13"><ellipse cx="434.8" cy="52.8" rx="113.2" ry="31.4"/><circle cx="344.5" cy="39.3" r="33.2"/><circle cx="385.1" cy="7.1" r="46.2"/><circle cx="448.1" cy="-3.0" r="51.1"/><circle cx="495.5" cy="10.0" r="41.1"/><circle cx="531.0" cy="39.0" r="28.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-14)"><ellipse cx="344.8" cy="67.9" rx="108.6" ry="30.1"/><circle cx="257.2" cy="57.0" r="35.5"/><circle cx="301.6" cy="20.6" r="39.9"/><circle cx="357.8" cy="10.6" r="47.7"/><circle cx="407.2" cy="28.0" r="41.3"/><circle cx="434.7" cy="54.0" r="27.1"/></g>
+<g clip-path="url(#cp-tl-14)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="344.8" cy="67.9" rx="108.6" ry="30.1"/><circle cx="257.2" cy="57.0" r="35.5"/><circle cx="301.6" cy="20.6" r="39.9"/><circle cx="357.8" cy="10.6" r="47.7"/><circle cx="407.2" cy="28.0" r="41.3"/><circle cx="434.7" cy="54.0" r="27.1"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="344.8" cy="67.9" rx="108.6" ry="30.1"/><circle cx="257.2" cy="57.0" r="35.5"/><circle cx="301.6" cy="20.6" r="39.9"/><circle cx="357.8" cy="10.6" r="47.7"/><circle cx="407.2" cy="28.0" r="41.3"/><circle cx="434.7" cy="54.0" r="27.1"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-14" gradientUnits="userSpaceOnUse" x1="221.7" y1="-40.7" x2="461.8" y2="98.0">
+<stop offset="0" stop-color="#7394a7"/>
+<stop offset="0.5" stop-color="#527486"/>
+<stop offset="1" stop-color="#38576a"/>
+</linearGradient>
+<clipPath id="cp-tl-14"><ellipse cx="344.8" cy="67.9" rx="108.6" ry="30.1"/><circle cx="257.2" cy="57.0" r="35.5"/><circle cx="301.6" cy="20.6" r="39.9"/><circle cx="357.8" cy="10.6" r="47.7"/><circle cx="407.2" cy="28.0" r="41.3"/><circle cx="434.7" cy="54.0" r="27.1"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-15)"><ellipse cx="254.4" cy="47.2" rx="104.9" ry="29.1"/><circle cx="168.7" cy="31.1" r="29.3"/><circle cx="215.1" cy="4.4" r="41.7"/><circle cx="264.9" cy="-4.1" r="47.4"/><circle cx="316.2" cy="7.7" r="38.2"/><circle cx="342.7" cy="32.7" r="26.3"/></g>
+<g clip-path="url(#cp-tl-15)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="254.4" cy="47.2" rx="104.9" ry="29.1"/><circle cx="168.7" cy="31.1" r="29.3"/><circle cx="215.1" cy="4.4" r="41.7"/><circle cx="264.9" cy="-4.1" r="47.4"/><circle cx="316.2" cy="7.7" r="38.2"/><circle cx="342.7" cy="32.7" r="26.3"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="254.4" cy="47.2" rx="104.9" ry="29.1"/><circle cx="168.7" cy="31.1" r="29.3"/><circle cx="215.1" cy="4.4" r="41.7"/><circle cx="264.9" cy="-4.1" r="47.4"/><circle cx="316.2" cy="7.7" r="38.2"/><circle cx="342.7" cy="32.7" r="26.3"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-15" gradientUnits="userSpaceOnUse" x1="139.4" y1="-57.7" x2="369.0" y2="76.3">
+<stop offset="0" stop-color="#a9c2cf"/>
+<stop offset="0.5" stop-color="#829fae"/>
+<stop offset="1" stop-color="#5c7a8a"/>
+</linearGradient>
+<clipPath id="cp-tl-15"><ellipse cx="254.4" cy="47.2" rx="104.9" ry="29.1"/><circle cx="168.7" cy="31.1" r="29.3"/><circle cx="215.1" cy="4.4" r="41.7"/><circle cx="264.9" cy="-4.1" r="47.4"/><circle cx="316.2" cy="7.7" r="38.2"/><circle cx="342.7" cy="32.7" r="26.3"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-16)"><ellipse cx="172.0" cy="64.4" rx="101.2" ry="28.1"/><circle cx="89.8" cy="50.5" r="31.6"/><circle cx="132.7" cy="24.5" r="40.9"/><circle cx="179.9" cy="14.9" r="45.5"/><circle cx="223.8" cy="32.0" r="38.1"/><circle cx="256.7" cy="53.9" r="26.2"/></g>
+<g clip-path="url(#cp-tl-16)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="172.0" cy="64.4" rx="101.2" ry="28.1"/><circle cx="89.8" cy="50.5" r="31.6"/><circle cx="132.7" cy="24.5" r="40.9"/><circle cx="179.9" cy="14.9" r="45.5"/><circle cx="223.8" cy="32.0" r="38.1"/><circle cx="256.7" cy="53.9" r="26.2"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="172.0" cy="64.4" rx="101.2" ry="28.1"/><circle cx="89.8" cy="50.5" r="31.6"/><circle cx="132.7" cy="24.5" r="40.9"/><circle cx="179.9" cy="14.9" r="45.5"/><circle cx="223.8" cy="32.0" r="38.1"/><circle cx="256.7" cy="53.9" r="26.2"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-16" gradientUnits="userSpaceOnUse" x1="58.2" y1="-36.8" x2="282.9" y2="92.5">
+<stop offset="0" stop-color="#52707d"/>
+<stop offset="0.5" stop-color="#395966"/>
+<stop offset="1" stop-color="#25404c"/>
+</linearGradient>
+<clipPath id="cp-tl-16"><ellipse cx="172.0" cy="64.4" rx="101.2" ry="28.1"/><circle cx="89.8" cy="50.5" r="31.6"/><circle cx="132.7" cy="24.5" r="40.9"/><circle cx="179.9" cy="14.9" r="45.5"/><circle cx="223.8" cy="32.0" r="38.1"/><circle cx="256.7" cy="53.9" r="26.2"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-17)"><ellipse cx="-0.0" cy="570.0" rx="91.1" ry="25.3"/><circle cx="-70.5" cy="561.2" r="28.9"/><circle cx="-30.4" cy="533.0" r="36.3"/><circle cx="5.5" cy="525.1" r="40.5"/><circle cx="53.1" cy="539.4" r="32.0"/><circle cx="82.3" cy="564.2" r="25.2"/></g>
+<g clip-path="url(#cp-tl-17)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="-0.0" cy="570.0" rx="91.1" ry="25.3"/><circle cx="-70.5" cy="561.2" r="28.9"/><circle cx="-30.4" cy="533.0" r="36.3"/><circle cx="5.5" cy="525.1" r="40.5"/><circle cx="53.1" cy="539.4" r="32.0"/><circle cx="82.3" cy="564.2" r="25.2"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="-0.0" cy="570.0" rx="91.1" ry="25.3"/><circle cx="-70.5" cy="561.2" r="28.9"/><circle cx="-30.4" cy="533.0" r="36.3"/><circle cx="5.5" cy="525.1" r="40.5"/><circle cx="53.1" cy="539.4" r="32.0"/><circle cx="82.3" cy="564.2" r="25.2"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-17" gradientUnits="userSpaceOnUse" x1="-99.4" y1="479.0" x2="107.5" y2="595.3">
+<stop offset="0" stop-color="#7394a7"/>
+<stop offset="0.5" stop-color="#527486"/>
+<stop offset="1" stop-color="#38576a"/>
+</linearGradient>
+<clipPath id="cp-tl-17"><ellipse cx="-0.0" cy="570.0" rx="91.1" ry="25.3"/><circle cx="-70.5" cy="561.2" r="28.9"/><circle cx="-30.4" cy="533.0" r="36.3"/><circle cx="5.5" cy="525.1" r="40.5"/><circle cx="53.1" cy="539.4" r="32.0"/><circle cx="82.3" cy="564.2" r="25.2"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-18)"><ellipse cx="14.5" cy="533.5" rx="103.0" ry="28.6"/><circle cx="-68.6" cy="523.7" r="33.0"/><circle cx="-27.9" cy="488.7" r="40.0"/><circle cx="23.9" cy="482.9" r="44.1"/><circle cx="66.4" cy="499.5" r="35.4"/><circle cx="106.8" cy="520.6" r="25.1"/></g>
+<g clip-path="url(#cp-tl-18)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="14.5" cy="533.5" rx="103.0" ry="28.6"/><circle cx="-68.6" cy="523.7" r="33.0"/><circle cx="-27.9" cy="488.7" r="40.0"/><circle cx="23.9" cy="482.9" r="44.1"/><circle cx="66.4" cy="499.5" r="35.4"/><circle cx="106.8" cy="520.6" r="25.1"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="14.5" cy="533.5" rx="103.0" ry="28.6"/><circle cx="-68.6" cy="523.7" r="33.0"/><circle cx="-27.9" cy="488.7" r="40.0"/><circle cx="23.9" cy="482.9" r="44.1"/><circle cx="66.4" cy="499.5" r="35.4"/><circle cx="106.8" cy="520.6" r="25.1"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-18" gradientUnits="userSpaceOnUse" x1="-101.6" y1="430.5" x2="131.9" y2="562.1">
+<stop offset="0" stop-color="#a9c2cf"/>
+<stop offset="0.5" stop-color="#829fae"/>
+<stop offset="1" stop-color="#5c7a8a"/>
+</linearGradient>
+<clipPath id="cp-tl-18"><ellipse cx="14.5" cy="533.5" rx="103.0" ry="28.6"/><circle cx="-68.6" cy="523.7" r="33.0"/><circle cx="-27.9" cy="488.7" r="40.0"/><circle cx="23.9" cy="482.9" r="44.1"/><circle cx="66.4" cy="499.5" r="35.4"/><circle cx="106.8" cy="520.6" r="25.1"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-19)"><ellipse cx="26.8" cy="443.5" rx="110.4" ry="30.6"/><circle cx="-64.7" cy="429.7" r="34.7"/><circle cx="-11.5" cy="400.5" r="45.6"/><circle cx="36.3" cy="390.3" r="45.0"/><circle cx="85.2" cy="404.7" r="39.2"/><circle cx="125.0" cy="433.5" r="28.0"/></g>
+<g clip-path="url(#cp-tl-19)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="26.8" cy="443.5" rx="110.4" ry="30.6"/><circle cx="-64.7" cy="429.7" r="34.7"/><circle cx="-11.5" cy="400.5" r="45.6"/><circle cx="36.3" cy="390.3" r="45.0"/><circle cx="85.2" cy="404.7" r="39.2"/><circle cx="125.0" cy="433.5" r="28.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="26.8" cy="443.5" rx="110.4" ry="30.6"/><circle cx="-64.7" cy="429.7" r="34.7"/><circle cx="-11.5" cy="400.5" r="45.6"/><circle cx="36.3" cy="390.3" r="45.0"/><circle cx="85.2" cy="404.7" r="39.2"/><circle cx="125.0" cy="433.5" r="28.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-19" gradientUnits="userSpaceOnUse" x1="-99.3" y1="333.1" x2="153.0" y2="474.1">
+<stop offset="0" stop-color="#7394a7"/>
+<stop offset="0.5" stop-color="#527486"/>
+<stop offset="1" stop-color="#38576a"/>
+</linearGradient>
+<clipPath id="cp-tl-19"><ellipse cx="26.8" cy="443.5" rx="110.4" ry="30.6"/><circle cx="-64.7" cy="429.7" r="34.7"/><circle cx="-11.5" cy="400.5" r="45.6"/><circle cx="36.3" cy="390.3" r="45.0"/><circle cx="85.2" cy="404.7" r="39.2"/><circle cx="125.0" cy="433.5" r="28.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-20)"><ellipse cx="32.9" cy="350.7" rx="113.2" ry="31.4"/><circle cx="-58.4" cy="335.4" r="36.2"/><circle cx="-5.4" cy="302.6" r="46.2"/><circle cx="47.4" cy="293.8" r="48.9"/><circle cx="92.5" cy="311.1" r="41.4"/><circle cx="132.4" cy="335.3" r="31.2"/></g>
+<g clip-path="url(#cp-tl-20)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="32.9" cy="350.7" rx="113.2" ry="31.4"/><circle cx="-58.4" cy="335.4" r="36.2"/><circle cx="-5.4" cy="302.6" r="46.2"/><circle cx="47.4" cy="293.8" r="48.9"/><circle cx="92.5" cy="311.1" r="41.4"/><circle cx="132.4" cy="335.3" r="31.2"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="32.9" cy="350.7" rx="113.2" ry="31.4"/><circle cx="-58.4" cy="335.4" r="36.2"/><circle cx="-5.4" cy="302.6" r="46.2"/><circle cx="47.4" cy="293.8" r="48.9"/><circle cx="92.5" cy="311.1" r="41.4"/><circle cx="132.4" cy="335.3" r="31.2"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-20" gradientUnits="userSpaceOnUse" x1="-94.6" y1="237.5" x2="163.6" y2="382.1">
+<stop offset="0" stop-color="#a9c2cf"/>
+<stop offset="0.5" stop-color="#829fae"/>
+<stop offset="1" stop-color="#5c7a8a"/>
+</linearGradient>
+<clipPath id="cp-tl-20"><ellipse cx="32.9" cy="350.7" rx="113.2" ry="31.4"/><circle cx="-58.4" cy="335.4" r="36.2"/><circle cx="-5.4" cy="302.6" r="46.2"/><circle cx="47.4" cy="293.8" r="48.9"/><circle cx="92.5" cy="311.1" r="41.4"/><circle cx="132.4" cy="335.3" r="31.2"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-21)"><ellipse cx="48.7" cy="260.0" rx="108.6" ry="30.1"/><circle cx="-32.0" cy="246.8" r="32.8"/><circle cx="8.9" cy="212.6" r="42.6"/><circle cx="57.3" cy="207.7" r="48.9"/><circle cx="106.8" cy="221.4" r="37.7"/><circle cx="142.5" cy="251.6" r="29.6"/></g>
+<g clip-path="url(#cp-tl-21)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="48.7" cy="260.0" rx="108.6" ry="30.1"/><circle cx="-32.0" cy="246.8" r="32.8"/><circle cx="8.9" cy="212.6" r="42.6"/><circle cx="57.3" cy="207.7" r="48.9"/><circle cx="106.8" cy="221.4" r="37.7"/><circle cx="142.5" cy="251.6" r="29.6"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="48.7" cy="260.0" rx="108.6" ry="30.1"/><circle cx="-32.0" cy="246.8" r="32.8"/><circle cx="8.9" cy="212.6" r="42.6"/><circle cx="57.3" cy="207.7" r="48.9"/><circle cx="106.8" cy="221.4" r="37.7"/><circle cx="142.5" cy="251.6" r="29.6"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-21" gradientUnits="userSpaceOnUse" x1="-64.8" y1="151.4" x2="172.1" y2="290.1">
+<stop offset="0" stop-color="#7394a7"/>
+<stop offset="0.5" stop-color="#527486"/>
+<stop offset="1" stop-color="#38576a"/>
+</linearGradient>
+<clipPath id="cp-tl-21"><ellipse cx="48.7" cy="260.0" rx="108.6" ry="30.1"/><circle cx="-32.0" cy="246.8" r="32.8"/><circle cx="8.9" cy="212.6" r="42.6"/><circle cx="57.3" cy="207.7" r="48.9"/><circle cx="106.8" cy="221.4" r="37.7"/><circle cx="142.5" cy="251.6" r="29.6"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-22)"><ellipse cx="28.6" cy="169.0" rx="104.9" ry="29.1"/><circle cx="-57.7" cy="156.7" r="34.0"/><circle cx="-17.5" cy="128.9" r="38.5"/><circle cx="34.9" cy="114.7" r="46.0"/><circle cx="85.4" cy="130.8" r="39.0"/><circle cx="116.2" cy="160.3" r="24.5"/></g>
+<g clip-path="url(#cp-tl-22)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="28.6" cy="169.0" rx="104.9" ry="29.1"/><circle cx="-57.7" cy="156.7" r="34.0"/><circle cx="-17.5" cy="128.9" r="38.5"/><circle cx="34.9" cy="114.7" r="46.0"/><circle cx="85.4" cy="130.8" r="39.0"/><circle cx="116.2" cy="160.3" r="24.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="28.6" cy="169.0" rx="104.9" ry="29.1"/><circle cx="-57.7" cy="156.7" r="34.0"/><circle cx="-17.5" cy="128.9" r="38.5"/><circle cx="34.9" cy="114.7" r="46.0"/><circle cx="85.4" cy="130.8" r="39.0"/><circle cx="116.2" cy="160.3" r="24.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-22" gradientUnits="userSpaceOnUse" x1="-91.7" y1="64.1" x2="140.6" y2="198.1">
+<stop offset="0" stop-color="#a9c2cf"/>
+<stop offset="0.5" stop-color="#829fae"/>
+<stop offset="1" stop-color="#5c7a8a"/>
+</linearGradient>
+<clipPath id="cp-tl-22"><ellipse cx="28.6" cy="169.0" rx="104.9" ry="29.1"/><circle cx="-57.7" cy="156.7" r="34.0"/><circle cx="-17.5" cy="128.9" r="38.5"/><circle cx="34.9" cy="114.7" r="46.0"/><circle cx="85.4" cy="130.8" r="39.0"/><circle cx="116.2" cy="160.3" r="24.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-23)"><ellipse cx="594.4" cy="53.2" rx="92.0" ry="26.4"/><circle cx="518.8" cy="41.4" r="28.5"/><circle cx="556.9" cy="14.2" r="37.3"/><circle cx="599.7" cy="3.8" r="41.4"/><circle cx="648.0" cy="19.8" r="36.5"/><circle cx="675.3" cy="46.2" r="22.7"/></g>
+<g clip-path="url(#cp-tl-23)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="594.4" cy="53.2" rx="92.0" ry="26.4"/><circle cx="518.8" cy="41.4" r="28.5"/><circle cx="556.9" cy="14.2" r="37.3"/><circle cx="599.7" cy="3.8" r="41.4"/><circle cx="648.0" cy="19.8" r="36.5"/><circle cx="675.3" cy="46.2" r="22.7"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="594.4" cy="53.2" rx="92.0" ry="26.4"/><circle cx="518.8" cy="41.4" r="28.5"/><circle cx="556.9" cy="14.2" r="37.3"/><circle cx="599.7" cy="3.8" r="41.4"/><circle cx="648.0" cy="19.8" r="36.5"/><circle cx="675.3" cy="46.2" r="22.7"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-23" gradientUnits="userSpaceOnUse" x1="490.3" y1="-38.8" x2="698.0" y2="79.6">
+<stop offset="0" stop-color="#d9ab88"/>
+<stop offset="0.5" stop-color="#be8d69"/>
+<stop offset="1" stop-color="#9a6c4e"/>
+</linearGradient>
+<clipPath id="cp-tl-23"><ellipse cx="594.4" cy="53.2" rx="92.0" ry="26.4"/><circle cx="518.8" cy="41.4" r="28.5"/><circle cx="556.9" cy="14.2" r="37.3"/><circle cx="599.7" cy="3.8" r="41.4"/><circle cx="648.0" cy="19.8" r="36.5"/><circle cx="675.3" cy="46.2" r="22.7"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-24)"><ellipse cx="531.2" cy="67.5" rx="103.0" ry="29.6"/><circle cx="456.0" cy="52.6" r="31.3"/><circle cx="496.6" cy="22.2" r="44.3"/><circle cx="543.6" cy="11.8" r="44.3"/><circle cx="592.5" cy="27.9" r="36.8"/><circle cx="623.8" cy="56.1" r="28.4"/></g>
+<g clip-path="url(#cp-tl-24)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="531.2" cy="67.5" rx="103.0" ry="29.6"/><circle cx="456.0" cy="52.6" r="31.3"/><circle cx="496.6" cy="22.2" r="44.3"/><circle cx="543.6" cy="11.8" r="44.3"/><circle cx="592.5" cy="27.9" r="36.8"/><circle cx="623.8" cy="56.1" r="28.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="531.2" cy="67.5" rx="103.0" ry="29.6"/><circle cx="456.0" cy="52.6" r="31.3"/><circle cx="496.6" cy="22.2" r="44.3"/><circle cx="543.6" cy="11.8" r="44.3"/><circle cx="592.5" cy="27.9" r="36.8"/><circle cx="623.8" cy="56.1" r="28.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-24" gradientUnits="userSpaceOnUse" x1="424.7" y1="-35.5" x2="652.2" y2="97.1">
+<stop offset="0" stop-color="#ecd4ae"/>
+<stop offset="0.5" stop-color="#d6b384"/>
+<stop offset="1" stop-color="#b48a5c"/>
+</linearGradient>
+<clipPath id="cp-tl-24"><ellipse cx="531.2" cy="67.5" rx="103.0" ry="29.6"/><circle cx="456.0" cy="52.6" r="31.3"/><circle cx="496.6" cy="22.2" r="44.3"/><circle cx="543.6" cy="11.8" r="44.3"/><circle cx="592.5" cy="27.9" r="36.8"/><circle cx="623.8" cy="56.1" r="28.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-25)"><ellipse cx="439.6" cy="74.3" rx="106.7" ry="30.6"/><circle cx="358.7" cy="56.3" r="31.7"/><circle cx="400.4" cy="33.2" r="45.8"/><circle cx="445.3" cy="18.6" r="48.8"/><circle cx="500.0" cy="36.8" r="38.6"/><circle cx="528.4" cy="59.8" r="25.3"/></g>
+<g clip-path="url(#cp-tl-25)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="439.6" cy="74.3" rx="106.7" ry="30.6"/><circle cx="358.7" cy="56.3" r="31.7"/><circle cx="400.4" cy="33.2" r="45.8"/><circle cx="445.3" cy="18.6" r="48.8"/><circle cx="500.0" cy="36.8" r="38.6"/><circle cx="528.4" cy="59.8" r="25.3"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="439.6" cy="74.3" rx="106.7" ry="30.6"/><circle cx="358.7" cy="56.3" r="31.7"/><circle cx="400.4" cy="33.2" r="45.8"/><circle cx="445.3" cy="18.6" r="48.8"/><circle cx="500.0" cy="36.8" r="38.6"/><circle cx="528.4" cy="59.8" r="25.3"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-25" gradientUnits="userSpaceOnUse" x1="326.9" y1="-32.4" x2="553.7" y2="104.9">
+<stop offset="0" stop-color="#d9ab88"/>
+<stop offset="0.5" stop-color="#be8d69"/>
+<stop offset="1" stop-color="#9a6c4e"/>
+</linearGradient>
+<clipPath id="cp-tl-25"><ellipse cx="439.6" cy="74.3" rx="106.7" ry="30.6"/><circle cx="358.7" cy="56.3" r="31.7"/><circle cx="400.4" cy="33.2" r="45.8"/><circle cx="445.3" cy="18.6" r="48.8"/><circle cx="500.0" cy="36.8" r="38.6"/><circle cx="528.4" cy="59.8" r="25.3"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-26)"><ellipse cx="346.4" cy="95.9" rx="104.9" ry="30.1"/><circle cx="265.3" cy="79.3" r="31.1"/><circle cx="301.3" cy="54.9" r="45.1"/><circle cx="359.4" cy="39.0" r="44.1"/><circle cx="411.9" cy="57.3" r="41.1"/><circle cx="436.0" cy="84.7" r="27.4"/></g>
+<g clip-path="url(#cp-tl-26)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="346.4" cy="95.9" rx="104.9" ry="30.1"/><circle cx="265.3" cy="79.3" r="31.1"/><circle cx="301.3" cy="54.9" r="45.1"/><circle cx="359.4" cy="39.0" r="44.1"/><circle cx="411.9" cy="57.3" r="41.1"/><circle cx="436.0" cy="84.7" r="27.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="346.4" cy="95.9" rx="104.9" ry="30.1"/><circle cx="265.3" cy="79.3" r="31.1"/><circle cx="301.3" cy="54.9" r="45.1"/><circle cx="359.4" cy="39.0" r="44.1"/><circle cx="411.9" cy="57.3" r="41.1"/><circle cx="436.0" cy="84.7" r="27.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-26" gradientUnits="userSpaceOnUse" x1="234.2" y1="-9.0" x2="463.5" y2="126.0">
+<stop offset="0" stop-color="#dfc0b1"/>
+<stop offset="0.5" stop-color="#c8a092"/>
+<stop offset="1" stop-color="#a67968"/>
+</linearGradient>
+<clipPath id="cp-tl-26"><ellipse cx="346.4" cy="95.9" rx="104.9" ry="30.1"/><circle cx="265.3" cy="79.3" r="31.1"/><circle cx="301.3" cy="54.9" r="45.1"/><circle cx="359.4" cy="39.0" r="44.1"/><circle cx="411.9" cy="57.3" r="41.1"/><circle cx="436.0" cy="84.7" r="27.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-27)"><ellipse cx="255.6" cy="75.3" rx="102.1" ry="29.3"/><circle cx="169.2" cy="63.6" r="33.8"/><circle cx="211.4" cy="32.3" r="42.6"/><circle cx="263.6" cy="20.4" r="43.5"/><circle cx="313.5" cy="34.1" r="40.7"/><circle cx="347.1" cy="66.3" r="28.6"/></g>
+<g clip-path="url(#cp-tl-27)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="255.6" cy="75.3" rx="102.1" ry="29.3"/><circle cx="169.2" cy="63.6" r="33.8"/><circle cx="211.4" cy="32.3" r="42.6"/><circle cx="263.6" cy="20.4" r="43.5"/><circle cx="313.5" cy="34.1" r="40.7"/><circle cx="347.1" cy="66.3" r="28.6"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="255.6" cy="75.3" rx="102.1" ry="29.3"/><circle cx="169.2" cy="63.6" r="33.8"/><circle cx="211.4" cy="32.3" r="42.6"/><circle cx="263.6" cy="20.4" r="43.5"/><circle cx="313.5" cy="34.1" r="40.7"/><circle cx="347.1" cy="66.3" r="28.6"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-27" gradientUnits="userSpaceOnUse" x1="135.4" y1="-26.8" x2="375.6" y2="104.6">
+<stop offset="0" stop-color="#ecd4ae"/>
+<stop offset="0.5" stop-color="#d6b384"/>
+<stop offset="1" stop-color="#b48a5c"/>
+</linearGradient>
+<clipPath id="cp-tl-27"><ellipse cx="255.6" cy="75.3" rx="102.1" ry="29.3"/><circle cx="169.2" cy="63.6" r="33.8"/><circle cx="211.4" cy="32.3" r="42.6"/><circle cx="263.6" cy="20.4" r="43.5"/><circle cx="313.5" cy="34.1" r="40.7"/><circle cx="347.1" cy="66.3" r="28.6"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-28)"><ellipse cx="167.2" cy="98.5" rx="98.4" ry="28.2"/><circle cx="91.4" cy="85.7" r="33.3"/><circle cx="132.6" cy="55.6" r="41.9"/><circle cx="177.9" cy="48.6" r="45.3"/><circle cx="221.6" cy="65.6" r="39.2"/><circle cx="254.5" cy="90.3" r="27.0"/></g>
+<g clip-path="url(#cp-tl-28)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="167.2" cy="98.5" rx="98.4" ry="28.2"/><circle cx="91.4" cy="85.7" r="33.3"/><circle cx="132.6" cy="55.6" r="41.9"/><circle cx="177.9" cy="48.6" r="45.3"/><circle cx="221.6" cy="65.6" r="39.2"/><circle cx="254.5" cy="90.3" r="27.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="167.2" cy="98.5" rx="98.4" ry="28.2"/><circle cx="91.4" cy="85.7" r="33.3"/><circle cx="132.6" cy="55.6" r="41.9"/><circle cx="177.9" cy="48.6" r="45.3"/><circle cx="221.6" cy="65.6" r="39.2"/><circle cx="254.5" cy="90.3" r="27.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-28" gradientUnits="userSpaceOnUse" x1="58.1" y1="0.1" x2="281.5" y2="126.8">
+<stop offset="0" stop-color="#d9ab88"/>
+<stop offset="0.5" stop-color="#be8d69"/>
+<stop offset="1" stop-color="#9a6c4e"/>
+</linearGradient>
+<clipPath id="cp-tl-28"><ellipse cx="167.2" cy="98.5" rx="98.4" ry="28.2"/><circle cx="91.4" cy="85.7" r="33.3"/><circle cx="132.6" cy="55.6" r="41.9"/><circle cx="177.9" cy="48.6" r="45.3"/><circle cx="221.6" cy="65.6" r="39.2"/><circle cx="254.5" cy="90.3" r="27.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-29)"><ellipse cx="10.0" cy="555.2" rx="92.0" ry="26.4"/><circle cx="-67.2" cy="542.1" r="28.7"/><circle cx="-31.9" cy="515.8" r="37.9"/><circle cx="19.0" cy="505.9" r="42.9"/><circle cx="64.0" cy="520.4" r="35.6"/><circle cx="90.6" cy="545.8" r="23.5"/></g>
+<g clip-path="url(#cp-tl-29)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="10.0" cy="555.2" rx="92.0" ry="26.4"/><circle cx="-67.2" cy="542.1" r="28.7"/><circle cx="-31.9" cy="515.8" r="37.9"/><circle cx="19.0" cy="505.9" r="42.9"/><circle cx="64.0" cy="520.4" r="35.6"/><circle cx="90.6" cy="545.8" r="23.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="10.0" cy="555.2" rx="92.0" ry="26.4"/><circle cx="-67.2" cy="542.1" r="28.7"/><circle cx="-31.9" cy="515.8" r="37.9"/><circle cx="19.0" cy="505.9" r="42.9"/><circle cx="64.0" cy="520.4" r="35.6"/><circle cx="90.6" cy="545.8" r="23.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-29" gradientUnits="userSpaceOnUse" x1="-95.8" y1="463.0" x2="114.0" y2="581.6">
+<stop offset="0" stop-color="#d9ab88"/>
+<stop offset="0.5" stop-color="#be8d69"/>
+<stop offset="1" stop-color="#9a6c4e"/>
+</linearGradient>
+<clipPath id="cp-tl-29"><ellipse cx="10.0" cy="555.2" rx="92.0" ry="26.4"/><circle cx="-67.2" cy="542.1" r="28.7"/><circle cx="-31.9" cy="515.8" r="37.9"/><circle cx="19.0" cy="505.9" r="42.9"/><circle cx="64.0" cy="520.4" r="35.6"/><circle cx="90.6" cy="545.8" r="23.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-30)"><ellipse cx="48.5" cy="466.2" rx="103.0" ry="29.6"/><circle cx="-29.5" cy="454.9" r="34.8"/><circle cx="1.7" cy="424.1" r="42.9"/><circle cx="55.3" cy="411.9" r="43.3"/><circle cx="102.6" cy="427.6" r="36.8"/><circle cx="135.8" cy="458.7" r="27.1"/></g>
+<g clip-path="url(#cp-tl-30)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="48.5" cy="466.2" rx="103.0" ry="29.6"/><circle cx="-29.5" cy="454.9" r="34.8"/><circle cx="1.7" cy="424.1" r="42.9"/><circle cx="55.3" cy="411.9" r="43.3"/><circle cx="102.6" cy="427.6" r="36.8"/><circle cx="135.8" cy="458.7" r="27.1"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="48.5" cy="466.2" rx="103.0" ry="29.6"/><circle cx="-29.5" cy="454.9" r="34.8"/><circle cx="1.7" cy="424.1" r="42.9"/><circle cx="55.3" cy="411.9" r="43.3"/><circle cx="102.6" cy="427.6" r="36.8"/><circle cx="135.8" cy="458.7" r="27.1"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-30" gradientUnits="userSpaceOnUse" x1="-64.3" y1="363.2" x2="163.0" y2="495.8">
+<stop offset="0" stop-color="#ecd4ae"/>
+<stop offset="0.5" stop-color="#d6b384"/>
+<stop offset="1" stop-color="#b48a5c"/>
+</linearGradient>
+<clipPath id="cp-tl-30"><ellipse cx="48.5" cy="466.2" rx="103.0" ry="29.6"/><circle cx="-29.5" cy="454.9" r="34.8"/><circle cx="1.7" cy="424.1" r="42.9"/><circle cx="55.3" cy="411.9" r="43.3"/><circle cx="102.6" cy="427.6" r="36.8"/><circle cx="135.8" cy="458.7" r="27.1"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-31)"><ellipse cx="52.6" cy="373.2" rx="106.7" ry="30.6"/><circle cx="-29.9" cy="363.4" r="34.2"/><circle cx="15.2" cy="325.1" r="43.7"/><circle cx="64.3" cy="315.0" r="49.7"/><circle cx="108.2" cy="334.0" r="38.5"/><circle cx="145.4" cy="363.0" r="25.4"/></g>
+<g clip-path="url(#cp-tl-31)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="52.6" cy="373.2" rx="106.7" ry="30.6"/><circle cx="-29.9" cy="363.4" r="34.2"/><circle cx="15.2" cy="325.1" r="43.7"/><circle cx="64.3" cy="315.0" r="49.7"/><circle cx="108.2" cy="334.0" r="38.5"/><circle cx="145.4" cy="363.0" r="25.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="52.6" cy="373.2" rx="106.7" ry="30.6"/><circle cx="-29.9" cy="363.4" r="34.2"/><circle cx="15.2" cy="325.1" r="43.7"/><circle cx="64.3" cy="315.0" r="49.7"/><circle cx="108.2" cy="334.0" r="38.5"/><circle cx="145.4" cy="363.0" r="25.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-31" gradientUnits="userSpaceOnUse" x1="-64.1" y1="265.3" x2="170.8" y2="403.9">
+<stop offset="0" stop-color="#d9ab88"/>
+<stop offset="0.5" stop-color="#be8d69"/>
+<stop offset="1" stop-color="#9a6c4e"/>
+</linearGradient>
+<clipPath id="cp-tl-31"><ellipse cx="52.6" cy="373.2" rx="106.7" ry="30.6"/><circle cx="-29.9" cy="363.4" r="34.2"/><circle cx="15.2" cy="325.1" r="43.7"/><circle cx="64.3" cy="315.0" r="49.7"/><circle cx="108.2" cy="334.0" r="38.5"/><circle cx="145.4" cy="363.0" r="25.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-32)"><ellipse cx="74.5" cy="280.0" rx="104.0" ry="29.8"/><circle cx="-6.5" cy="267.2" r="31.8"/><circle cx="30.9" cy="237.8" r="42.4"/><circle cx="81.6" cy="226.9" r="45.0"/><circle cx="126.7" cy="239.9" r="36.8"/><circle cx="161.8" cy="271.2" r="26.5"/></g>
+<g clip-path="url(#cp-tl-32)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="74.5" cy="280.0" rx="104.0" ry="29.8"/><circle cx="-6.5" cy="267.2" r="31.8"/><circle cx="30.9" cy="237.8" r="42.4"/><circle cx="81.6" cy="226.9" r="45.0"/><circle cx="126.7" cy="239.9" r="36.8"/><circle cx="161.8" cy="271.2" r="26.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="74.5" cy="280.0" rx="104.0" ry="29.8"/><circle cx="-6.5" cy="267.2" r="31.8"/><circle cx="30.9" cy="237.8" r="42.4"/><circle cx="81.6" cy="226.9" r="45.0"/><circle cx="126.7" cy="239.9" r="36.8"/><circle cx="161.8" cy="271.2" r="26.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-32" gradientUnits="userSpaceOnUse" x1="-38.3" y1="176.0" x2="188.3" y2="309.8">
+<stop offset="0" stop-color="#dfc0b1"/>
+<stop offset="0.5" stop-color="#c8a092"/>
+<stop offset="1" stop-color="#a67968"/>
+</linearGradient>
+<clipPath id="cp-tl-32"><ellipse cx="74.5" cy="280.0" rx="104.0" ry="29.8"/><circle cx="-6.5" cy="267.2" r="31.8"/><circle cx="30.9" cy="237.8" r="42.4"/><circle cx="81.6" cy="226.9" r="45.0"/><circle cx="126.7" cy="239.9" r="36.8"/><circle cx="161.8" cy="271.2" r="26.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-33)"><ellipse cx="56.4" cy="188.7" rx="101.2" ry="29.0"/><circle cx="-28.7" cy="179.4" r="34.0"/><circle cx="11.2" cy="149.7" r="40.5"/><circle cx="65.0" cy="138.4" r="43.5"/><circle cx="113.9" cy="155.2" r="39.5"/><circle cx="144.1" cy="182.0" r="28.1"/></g>
+<g clip-path="url(#cp-tl-33)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="56.4" cy="188.7" rx="101.2" ry="29.0"/><circle cx="-28.7" cy="179.4" r="34.0"/><circle cx="11.2" cy="149.7" r="40.5"/><circle cx="65.0" cy="138.4" r="43.5"/><circle cx="113.9" cy="155.2" r="39.5"/><circle cx="144.1" cy="182.0" r="28.1"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="56.4" cy="188.7" rx="101.2" ry="29.0"/><circle cx="-28.7" cy="179.4" r="34.0"/><circle cx="11.2" cy="149.7" r="40.5"/><circle cx="65.0" cy="138.4" r="43.5"/><circle cx="113.9" cy="155.2" r="39.5"/><circle cx="144.1" cy="182.0" r="28.1"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-33" gradientUnits="userSpaceOnUse" x1="-62.8" y1="87.5" x2="172.2" y2="217.8">
+<stop offset="0" stop-color="#ecd4ae"/>
+<stop offset="0.5" stop-color="#d6b384"/>
+<stop offset="1" stop-color="#b48a5c"/>
+</linearGradient>
+<clipPath id="cp-tl-33"><ellipse cx="56.4" cy="188.7" rx="101.2" ry="29.0"/><circle cx="-28.7" cy="179.4" r="34.0"/><circle cx="11.2" cy="149.7" r="40.5"/><circle cx="65.0" cy="138.4" r="43.5"/><circle cx="113.9" cy="155.2" r="39.5"/><circle cx="144.1" cy="182.0" r="28.1"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-34)"><ellipse cx="584.5" cy="86.0" rx="86.5" ry="24.8"/><circle cx="518.2" cy="74.5" r="25.7"/><circle cx="545.6" cy="50.1" r="33.3"/><circle cx="591.6" cy="41.7" r="38.2"/><circle cx="630.7" cy="55.0" r="32.3"/><circle cx="661.8" cy="77.2" r="24.8"/></g>
+<g clip-path="url(#cp-tl-34)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="584.5" cy="86.0" rx="86.5" ry="24.8"/><circle cx="518.2" cy="74.5" r="25.7"/><circle cx="545.6" cy="50.1" r="33.3"/><circle cx="591.6" cy="41.7" r="38.2"/><circle cx="630.7" cy="55.0" r="32.3"/><circle cx="661.8" cy="77.2" r="24.8"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="584.5" cy="86.0" rx="86.5" ry="24.8"/><circle cx="518.2" cy="74.5" r="25.7"/><circle cx="545.6" cy="50.1" r="33.3"/><circle cx="591.6" cy="41.7" r="38.2"/><circle cx="630.7" cy="55.0" r="32.3"/><circle cx="661.8" cy="77.2" r="24.8"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-34" gradientUnits="userSpaceOnUse" x1="492.4" y1="-0.4" x2="686.6" y2="110.9">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-34"><ellipse cx="584.5" cy="86.0" rx="86.5" ry="24.8"/><circle cx="518.2" cy="74.5" r="25.7"/><circle cx="545.6" cy="50.1" r="33.3"/><circle cx="591.6" cy="41.7" r="38.2"/><circle cx="630.7" cy="55.0" r="32.3"/><circle cx="661.8" cy="77.2" r="24.8"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-35)"><ellipse cx="524.0" cy="100.2" rx="96.6" ry="27.7"/><circle cx="445.1" cy="84.6" r="32.2"/><circle cx="489.8" cy="60.8" r="38.4"/><circle cx="530.5" cy="50.7" r="43.2"/><circle cx="579.8" cy="65.9" r="37.8"/><circle cx="605.4" cy="88.2" r="27.6"/></g>
+<g clip-path="url(#cp-tl-35)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="524.0" cy="100.2" rx="96.6" ry="27.7"/><circle cx="445.1" cy="84.6" r="32.2"/><circle cx="489.8" cy="60.8" r="38.4"/><circle cx="530.5" cy="50.7" r="43.2"/><circle cx="579.8" cy="65.9" r="37.8"/><circle cx="605.4" cy="88.2" r="27.6"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="524.0" cy="100.2" rx="96.6" ry="27.7"/><circle cx="445.1" cy="84.6" r="32.2"/><circle cx="489.8" cy="60.8" r="38.4"/><circle cx="530.5" cy="50.7" r="43.2"/><circle cx="579.8" cy="65.9" r="37.8"/><circle cx="605.4" cy="88.2" r="27.6"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-35" gradientUnits="userSpaceOnUse" x1="412.9" y1="3.6" x2="633.0" y2="127.9">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-35"><ellipse cx="524.0" cy="100.2" rx="96.6" ry="27.7"/><circle cx="445.1" cy="84.6" r="32.2"/><circle cx="489.8" cy="60.8" r="38.4"/><circle cx="530.5" cy="50.7" r="43.2"/><circle cx="579.8" cy="65.9" r="37.8"/><circle cx="605.4" cy="88.2" r="27.6"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-36)"><ellipse cx="434.4" cy="112.0" rx="95.7" ry="27.5"/><circle cx="353.8" cy="96.2" r="28.8"/><circle cx="396.0" cy="73.0" r="36.7"/><circle cx="443.1" cy="59.9" r="40.4"/><circle cx="490.7" cy="77.4" r="36.8"/><circle cx="516.5" cy="101.8" r="23.5"/></g>
+<g clip-path="url(#cp-tl-36)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="434.4" cy="112.0" rx="95.7" ry="27.5"/><circle cx="353.8" cy="96.2" r="28.8"/><circle cx="396.0" cy="73.0" r="36.7"/><circle cx="443.1" cy="59.9" r="40.4"/><circle cx="490.7" cy="77.4" r="36.8"/><circle cx="516.5" cy="101.8" r="23.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="434.4" cy="112.0" rx="95.7" ry="27.5"/><circle cx="353.8" cy="96.2" r="28.8"/><circle cx="396.0" cy="73.0" r="36.7"/><circle cx="443.1" cy="59.9" r="40.4"/><circle cx="490.7" cy="77.4" r="36.8"/><circle cx="516.5" cy="101.8" r="23.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-36" gradientUnits="userSpaceOnUse" x1="325.0" y1="16.3" x2="540.1" y2="139.4">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-36"><ellipse cx="434.4" cy="112.0" rx="95.7" ry="27.5"/><circle cx="353.8" cy="96.2" r="28.8"/><circle cx="396.0" cy="73.0" r="36.7"/><circle cx="443.1" cy="59.9" r="40.4"/><circle cx="490.7" cy="77.4" r="36.8"/><circle cx="516.5" cy="101.8" r="23.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-37)"><ellipse cx="349.2" cy="135.6" rx="93.8" ry="26.9"/><circle cx="279.9" cy="120.2" r="27.5"/><circle cx="316.3" cy="97.3" r="39.3"/><circle cx="355.0" cy="86.3" r="40.4"/><circle cx="406.0" cy="100.3" r="36.2"/><circle cx="434.8" cy="124.5" r="24.7"/></g>
+<g clip-path="url(#cp-tl-37)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="349.2" cy="135.6" rx="93.8" ry="26.9"/><circle cx="279.9" cy="120.2" r="27.5"/><circle cx="316.3" cy="97.3" r="39.3"/><circle cx="355.0" cy="86.3" r="40.4"/><circle cx="406.0" cy="100.3" r="36.2"/><circle cx="434.8" cy="124.5" r="24.7"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="349.2" cy="135.6" rx="93.8" ry="26.9"/><circle cx="279.9" cy="120.2" r="27.5"/><circle cx="316.3" cy="97.3" r="39.3"/><circle cx="355.0" cy="86.3" r="40.4"/><circle cx="406.0" cy="100.3" r="36.2"/><circle cx="434.8" cy="124.5" r="24.7"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-37" gradientUnits="userSpaceOnUse" x1="252.4" y1="41.7" x2="459.5" y2="162.5">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-37"><ellipse cx="349.2" cy="135.6" rx="93.8" ry="26.9"/><circle cx="279.9" cy="120.2" r="27.5"/><circle cx="316.3" cy="97.3" r="39.3"/><circle cx="355.0" cy="86.3" r="40.4"/><circle cx="406.0" cy="100.3" r="36.2"/><circle cx="434.8" cy="124.5" r="24.7"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-38)"><ellipse cx="271.2" cy="121.6" rx="93.8" ry="26.9"/><circle cx="196.9" cy="108.4" r="27.4"/><circle cx="239.1" cy="79.3" r="35.9"/><circle cx="279.9" cy="72.5" r="42.5"/><circle cx="321.8" cy="89.3" r="33.4"/><circle cx="350.5" cy="113.0" r="22.4"/></g>
+<g clip-path="url(#cp-tl-38)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="271.2" cy="121.6" rx="93.8" ry="26.9"/><circle cx="196.9" cy="108.4" r="27.4"/><circle cx="239.1" cy="79.3" r="35.9"/><circle cx="279.9" cy="72.5" r="42.5"/><circle cx="321.8" cy="89.3" r="33.4"/><circle cx="350.5" cy="113.0" r="22.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="271.2" cy="121.6" rx="93.8" ry="26.9"/><circle cx="196.9" cy="108.4" r="27.4"/><circle cx="239.1" cy="79.3" r="35.9"/><circle cx="279.9" cy="72.5" r="42.5"/><circle cx="321.8" cy="89.3" r="33.4"/><circle cx="350.5" cy="113.0" r="22.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-38" gradientUnits="userSpaceOnUse" x1="169.5" y1="27.7" x2="372.9" y2="148.5">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-38"><ellipse cx="271.2" cy="121.6" rx="93.8" ry="26.9"/><circle cx="196.9" cy="108.4" r="27.4"/><circle cx="239.1" cy="79.3" r="35.9"/><circle cx="279.9" cy="72.5" r="42.5"/><circle cx="321.8" cy="89.3" r="33.4"/><circle cx="350.5" cy="113.0" r="22.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-39)"><ellipse cx="187.2" cy="141.6" rx="93.8" ry="26.9"/><circle cx="116.1" cy="127.7" r="27.6"/><circle cx="148.7" cy="104.1" r="37.3"/><circle cx="192.2" cy="93.6" r="42.0"/><circle cx="245.4" cy="110.5" r="37.5"/><circle cx="268.3" cy="134.0" r="23.5"/></g>
+<g clip-path="url(#cp-tl-39)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="187.2" cy="141.6" rx="93.8" ry="26.9"/><circle cx="116.1" cy="127.7" r="27.6"/><circle cx="148.7" cy="104.1" r="37.3"/><circle cx="192.2" cy="93.6" r="42.0"/><circle cx="245.4" cy="110.5" r="37.5"/><circle cx="268.3" cy="134.0" r="23.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="187.2" cy="141.6" rx="93.8" ry="26.9"/><circle cx="116.1" cy="127.7" r="27.6"/><circle cx="148.7" cy="104.1" r="37.3"/><circle cx="192.2" cy="93.6" r="42.0"/><circle cx="245.4" cy="110.5" r="37.5"/><circle cx="268.3" cy="134.0" r="23.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-39" gradientUnits="userSpaceOnUse" x1="88.5" y1="47.7" x2="291.8" y2="168.5">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-39"><ellipse cx="187.2" cy="141.6" rx="93.8" ry="26.9"/><circle cx="116.1" cy="127.7" r="27.6"/><circle cx="148.7" cy="104.1" r="37.3"/><circle cx="192.2" cy="93.6" r="42.0"/><circle cx="245.4" cy="110.5" r="37.5"/><circle cx="268.3" cy="134.0" r="23.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-40)"><ellipse cx="63.8" cy="556.4" rx="87.4" ry="25.1"/><circle cx="0.4" cy="547.7" r="26.2"/><circle cx="28.0" cy="519.0" r="34.7"/><circle cx="70.6" cy="510.3" r="37.4"/><circle cx="113.9" cy="526.6" r="33.2"/><circle cx="142.4" cy="547.7" r="21.3"/></g>
+<g clip-path="url(#cp-tl-40)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="63.8" cy="556.4" rx="87.4" ry="25.1"/><circle cx="0.4" cy="547.7" r="26.2"/><circle cx="28.0" cy="519.0" r="34.7"/><circle cx="70.6" cy="510.3" r="37.4"/><circle cx="113.9" cy="526.6" r="33.2"/><circle cx="142.4" cy="547.7" r="21.3"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="63.8" cy="556.4" rx="87.4" ry="25.1"/><circle cx="0.4" cy="547.7" r="26.2"/><circle cx="28.0" cy="519.0" r="34.7"/><circle cx="70.6" cy="510.3" r="37.4"/><circle cx="113.9" cy="526.6" r="33.2"/><circle cx="142.4" cy="547.7" r="21.3"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-40" gradientUnits="userSpaceOnUse" x1="-25.9" y1="469.0" x2="163.7" y2="581.5">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-40"><ellipse cx="63.8" cy="556.4" rx="87.4" ry="25.1"/><circle cx="0.4" cy="547.7" r="26.2"/><circle cx="28.0" cy="519.0" r="34.7"/><circle cx="70.6" cy="510.3" r="37.4"/><circle cx="113.9" cy="526.6" r="33.2"/><circle cx="142.4" cy="547.7" r="21.3"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-41)"><ellipse cx="78.2" cy="472.0" rx="96.6" ry="27.7"/><circle cx="-0.2" cy="455.7" r="30.3"/><circle cx="41.0" cy="432.2" r="41.4"/><circle cx="87.9" cy="423.1" r="40.6"/><circle cx="133.4" cy="438.9" r="34.4"/><circle cx="158.7" cy="463.7" r="27.2"/></g>
+<g clip-path="url(#cp-tl-41)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="78.2" cy="472.0" rx="96.6" ry="27.7"/><circle cx="-0.2" cy="455.7" r="30.3"/><circle cx="41.0" cy="432.2" r="41.4"/><circle cx="87.9" cy="423.1" r="40.6"/><circle cx="133.4" cy="438.9" r="34.4"/><circle cx="158.7" cy="463.7" r="27.2"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="78.2" cy="472.0" rx="96.6" ry="27.7"/><circle cx="-0.2" cy="455.7" r="30.3"/><circle cx="41.0" cy="432.2" r="41.4"/><circle cx="87.9" cy="423.1" r="40.6"/><circle cx="133.4" cy="438.9" r="34.4"/><circle cx="158.7" cy="463.7" r="27.2"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-41" gradientUnits="userSpaceOnUse" x1="-30.5" y1="375.4" x2="185.9" y2="499.7">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-41"><ellipse cx="78.2" cy="472.0" rx="96.6" ry="27.7"/><circle cx="-0.2" cy="455.7" r="30.3"/><circle cx="41.0" cy="432.2" r="41.4"/><circle cx="87.9" cy="423.1" r="40.6"/><circle cx="133.4" cy="438.9" r="34.4"/><circle cx="158.7" cy="463.7" r="27.2"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-42)"><ellipse cx="90.2" cy="388.2" rx="95.7" ry="27.5"/><circle cx="10.8" cy="377.6" r="30.7"/><circle cx="49.5" cy="346.2" r="40.0"/><circle cx="98.7" cy="339.6" r="41.9"/><circle cx="142.2" cy="356.8" r="37.1"/><circle cx="173.3" cy="378.5" r="26.1"/></g>
+<g clip-path="url(#cp-tl-42)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="90.2" cy="388.2" rx="95.7" ry="27.5"/><circle cx="10.8" cy="377.6" r="30.7"/><circle cx="49.5" cy="346.2" r="40.0"/><circle cx="98.7" cy="339.6" r="41.9"/><circle cx="142.2" cy="356.8" r="37.1"/><circle cx="173.3" cy="378.5" r="26.1"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="90.2" cy="388.2" rx="95.7" ry="27.5"/><circle cx="10.8" cy="377.6" r="30.7"/><circle cx="49.5" cy="346.2" r="40.0"/><circle cx="98.7" cy="339.6" r="41.9"/><circle cx="142.2" cy="356.8" r="37.1"/><circle cx="173.3" cy="378.5" r="26.1"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-42" gradientUnits="userSpaceOnUse" x1="-19.9" y1="292.5" x2="199.4" y2="415.7">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-42"><ellipse cx="90.2" cy="388.2" rx="95.7" ry="27.5"/><circle cx="10.8" cy="377.6" r="30.7"/><circle cx="49.5" cy="346.2" r="40.0"/><circle cx="98.7" cy="339.6" r="41.9"/><circle cx="142.2" cy="356.8" r="37.1"/><circle cx="173.3" cy="378.5" r="26.1"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-43)"><ellipse cx="112.0" cy="305.0" rx="92.9" ry="26.7"/><circle cx="38.2" cy="295.2" r="29.9"/><circle cx="80.0" cy="268.4" r="39.2"/><circle cx="123.3" cy="258.7" r="41.9"/><circle cx="164.8" cy="272.5" r="36.6"/><circle cx="192.2" cy="294.7" r="22.5"/></g>
+<g clip-path="url(#cp-tl-43)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="112.0" cy="305.0" rx="92.9" ry="26.7"/><circle cx="38.2" cy="295.2" r="29.9"/><circle cx="80.0" cy="268.4" r="39.2"/><circle cx="123.3" cy="258.7" r="41.9"/><circle cx="164.8" cy="272.5" r="36.6"/><circle cx="192.2" cy="294.7" r="22.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="112.0" cy="305.0" rx="92.9" ry="26.7"/><circle cx="38.2" cy="295.2" r="29.9"/><circle cx="80.0" cy="268.4" r="39.2"/><circle cx="123.3" cy="258.7" r="41.9"/><circle cx="164.8" cy="272.5" r="36.6"/><circle cx="192.2" cy="294.7" r="22.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-43" gradientUnits="userSpaceOnUse" x1="8.3" y1="212.0" x2="214.7" y2="331.6">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-43"><ellipse cx="112.0" cy="305.0" rx="92.9" ry="26.7"/><circle cx="38.2" cy="295.2" r="29.9"/><circle cx="80.0" cy="268.4" r="39.2"/><circle cx="123.3" cy="258.7" r="41.9"/><circle cx="164.8" cy="272.5" r="36.6"/><circle cx="192.2" cy="294.7" r="22.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-44)"><ellipse cx="100.0" cy="225.2" rx="92.0" ry="26.4"/><circle cx="26.5" cy="210.8" r="27.4"/><circle cx="63.1" cy="185.3" r="39.5"/><circle cx="104.5" cy="176.3" r="39.0"/><circle cx="153.8" cy="193.6" r="33.3"/><circle cx="176.5" cy="215.3" r="24.4"/></g>
+<g clip-path="url(#cp-tl-44)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="100.0" cy="225.2" rx="92.0" ry="26.4"/><circle cx="26.5" cy="210.8" r="27.4"/><circle cx="63.1" cy="185.3" r="39.5"/><circle cx="104.5" cy="176.3" r="39.0"/><circle cx="153.8" cy="193.6" r="33.3"/><circle cx="176.5" cy="215.3" r="24.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="100.0" cy="225.2" rx="92.0" ry="26.4"/><circle cx="26.5" cy="210.8" r="27.4"/><circle cx="63.1" cy="185.3" r="39.5"/><circle cx="104.5" cy="176.3" r="39.0"/><circle cx="153.8" cy="193.6" r="33.3"/><circle cx="176.5" cy="215.3" r="24.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-44" gradientUnits="userSpaceOnUse" x1="-0.9" y1="133.2" x2="200.9" y2="251.6">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-44"><ellipse cx="100.0" cy="225.2" rx="92.0" ry="26.4"/><circle cx="26.5" cy="210.8" r="27.4"/><circle cx="63.1" cy="185.3" r="39.5"/><circle cx="104.5" cy="176.3" r="39.0"/><circle cx="153.8" cy="193.6" r="33.3"/><circle cx="176.5" cy="215.3" r="24.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-45)"><ellipse cx="75.6" cy="116.7" rx="128.8" ry="39.4"/><circle cx="-31.8" cy="95.4" r="41.0"/><circle cx="20.8" cy="61.7" r="56.2"/><circle cx="83.7" cy="42.7" r="59.4"/><circle cx="142.9" cy="69.3" r="50.6"/><circle cx="188.1" cy="105.7" r="35.7"/></g>
+<g clip-path="url(#cp-tl-45)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="75.6" cy="116.7" rx="128.8" ry="39.4"/><circle cx="-31.8" cy="95.4" r="41.0"/><circle cx="20.8" cy="61.7" r="56.2"/><circle cx="83.7" cy="42.7" r="59.4"/><circle cx="142.9" cy="69.3" r="50.6"/><circle cx="188.1" cy="105.7" r="35.7"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="75.6" cy="116.7" rx="128.8" ry="39.4"/><circle cx="-31.8" cy="95.4" r="41.0"/><circle cx="20.8" cy="61.7" r="56.2"/><circle cx="83.7" cy="42.7" r="59.4"/><circle cx="142.9" cy="69.3" r="50.6"/><circle cx="188.1" cy="105.7" r="35.7"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-45" gradientUnits="userSpaceOnUse" x1="-72.8" y1="-16.6" x2="223.8" y2="156.1">
+<stop offset="0" stop-color="#ecd4ae"/>
+<stop offset="0.5" stop-color="#d6b384"/>
+<stop offset="1" stop-color="#b48a5c"/>
+</linearGradient>
+<clipPath id="cp-tl-45"><ellipse cx="75.6" cy="116.7" rx="128.8" ry="39.4"/><circle cx="-31.8" cy="95.4" r="41.0"/><circle cx="20.8" cy="61.7" r="56.2"/><circle cx="83.7" cy="42.7" r="59.4"/><circle cx="142.9" cy="69.3" r="50.6"/><circle cx="188.1" cy="105.7" r="35.7"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-46)"><ellipse cx="208.9" cy="90.4" rx="113.2" ry="33.6"/><circle cx="126.5" cy="73.7" r="36.9"/><circle cx="171.4" cy="41.4" r="45.6"/><circle cx="214.3" cy="32.1" r="53.7"/><circle cx="271.2" cy="48.0" r="44.3"/><circle cx="305.1" cy="82.7" r="31.5"/></g>
+<g clip-path="url(#cp-tl-46)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="208.9" cy="90.4" rx="113.2" ry="33.6"/><circle cx="126.5" cy="73.7" r="36.9"/><circle cx="171.4" cy="41.4" r="45.6"/><circle cx="214.3" cy="32.1" r="53.7"/><circle cx="271.2" cy="48.0" r="44.3"/><circle cx="305.1" cy="82.7" r="31.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="208.9" cy="90.4" rx="113.2" ry="33.6"/><circle cx="126.5" cy="73.7" r="36.9"/><circle cx="171.4" cy="41.4" r="45.6"/><circle cx="214.3" cy="32.1" r="53.7"/><circle cx="271.2" cy="48.0" r="44.3"/><circle cx="305.1" cy="82.7" r="31.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-46" gradientUnits="userSpaceOnUse" x1="89.6" y1="-22.8" x2="336.6" y2="124.0">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-46"><ellipse cx="208.9" cy="90.4" rx="113.2" ry="33.6"/><circle cx="126.5" cy="73.7" r="36.9"/><circle cx="171.4" cy="41.4" r="45.6"/><circle cx="214.3" cy="32.1" r="53.7"/><circle cx="271.2" cy="48.0" r="44.3"/><circle cx="305.1" cy="82.7" r="31.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-47)"><ellipse cx="55.4" cy="239.4" rx="123.3" ry="37.7"/><circle cx="-41.6" cy="221.0" r="43.2"/><circle cx="10.5" cy="185.6" r="50.8"/><circle cx="62.4" cy="169.6" r="56.7"/><circle cx="131.0" cy="191.6" r="50.7"/><circle cx="167.8" cy="223.3" r="34.5"/></g>
+<g clip-path="url(#cp-tl-47)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="55.4" cy="239.4" rx="123.3" ry="37.7"/><circle cx="-41.6" cy="221.0" r="43.2"/><circle cx="10.5" cy="185.6" r="50.8"/><circle cx="62.4" cy="169.6" r="56.7"/><circle cx="131.0" cy="191.6" r="50.7"/><circle cx="167.8" cy="223.3" r="34.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="55.4" cy="239.4" rx="123.3" ry="37.7"/><circle cx="-41.6" cy="221.0" r="43.2"/><circle cx="10.5" cy="185.6" r="50.8"/><circle cx="62.4" cy="169.6" r="56.7"/><circle cx="131.0" cy="191.6" r="50.7"/><circle cx="167.8" cy="223.3" r="34.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-47" gradientUnits="userSpaceOnUse" x1="-84.8" y1="112.9" x2="202.4" y2="277.2">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-47"><ellipse cx="55.4" cy="239.4" rx="123.3" ry="37.7"/><circle cx="-41.6" cy="221.0" r="43.2"/><circle cx="10.5" cy="185.6" r="50.8"/><circle cx="62.4" cy="169.6" r="56.7"/><circle cx="131.0" cy="191.6" r="50.7"/><circle cx="167.8" cy="223.3" r="34.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-48)"><ellipse cx="162.7" cy="213.2" rx="107.6" ry="31.9"/><circle cx="71.4" cy="201.5" r="36.8"/><circle cx="125.1" cy="163.2" r="43.6"/><circle cx="174.1" cy="152.8" r="49.2"/><circle cx="223.1" cy="176.6" r="42.6"/><circle cx="259.6" cy="199.9" r="30.7"/></g>
+<g clip-path="url(#cp-tl-48)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="162.7" cy="213.2" rx="107.6" ry="31.9"/><circle cx="71.4" cy="201.5" r="36.8"/><circle cx="125.1" cy="163.2" r="43.6"/><circle cx="174.1" cy="152.8" r="49.2"/><circle cx="223.1" cy="176.6" r="42.6"/><circle cx="259.6" cy="199.9" r="30.7"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="162.7" cy="213.2" rx="107.6" ry="31.9"/><circle cx="71.4" cy="201.5" r="36.8"/><circle cx="125.1" cy="163.2" r="43.6"/><circle cx="174.1" cy="152.8" r="49.2"/><circle cx="223.1" cy="176.6" r="42.6"/><circle cx="259.6" cy="199.9" r="30.7"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-48" gradientUnits="userSpaceOnUse" x1="34.6" y1="103.6" x2="290.3" y2="245.1">
+<stop offset="0" stop-color="#d9ab88"/>
+<stop offset="0.5" stop-color="#be8d69"/>
+<stop offset="1" stop-color="#9a6c4e"/>
+</linearGradient>
+<clipPath id="cp-tl-48"><ellipse cx="162.7" cy="213.2" rx="107.6" ry="31.9"/><circle cx="71.4" cy="201.5" r="36.8"/><circle cx="125.1" cy="163.2" r="43.6"/><circle cx="174.1" cy="152.8" r="49.2"/><circle cx="223.1" cy="176.6" r="42.6"/><circle cx="259.6" cy="199.9" r="30.7"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-49)"><ellipse cx="62.7" cy="363.4" rx="108.6" ry="32.2"/><circle cx="-28.0" cy="351.6" r="33.4"/><circle cx="20.9" cy="316.8" r="43.4"/><circle cx="75.3" cy="303.8" r="48.6"/><circle cx="118.1" cy="320.7" r="42.2"/><circle cx="159.2" cy="350.5" r="30.4"/></g>
+<g clip-path="url(#cp-tl-49)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="62.7" cy="363.4" rx="108.6" ry="32.2"/><circle cx="-28.0" cy="351.6" r="33.4"/><circle cx="20.9" cy="316.8" r="43.4"/><circle cx="75.3" cy="303.8" r="48.6"/><circle cx="118.1" cy="320.7" r="42.2"/><circle cx="159.2" cy="350.5" r="30.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="62.7" cy="363.4" rx="108.6" ry="32.2"/><circle cx="-28.0" cy="351.6" r="33.4"/><circle cx="20.9" cy="316.8" r="43.4"/><circle cx="75.3" cy="303.8" r="48.6"/><circle cx="118.1" cy="320.7" r="42.2"/><circle cx="159.2" cy="350.5" r="30.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-49" gradientUnits="userSpaceOnUse" x1="-61.4" y1="254.9" x2="189.5" y2="395.6">
+<stop offset="0" stop-color="#ecd4ae"/>
+<stop offset="0.5" stop-color="#d6b384"/>
+<stop offset="1" stop-color="#b48a5c"/>
+</linearGradient>
+<clipPath id="cp-tl-49"><ellipse cx="62.7" cy="363.4" rx="108.6" ry="32.2"/><circle cx="-28.0" cy="351.6" r="33.4"/><circle cx="20.9" cy="316.8" r="43.4"/><circle cx="75.3" cy="303.8" r="48.6"/><circle cx="118.1" cy="320.7" r="42.2"/><circle cx="159.2" cy="350.5" r="30.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-50)"><ellipse cx="230.0" cy="311.8" rx="92.0" ry="27.3"/><circle cx="157.5" cy="302.9" r="31.4"/><circle cx="195.8" cy="268.5" r="37.8"/><circle cx="239.7" cy="260.9" r="42.5"/><circle cx="281.5" cy="273.5" r="38.4"/><circle cx="312.4" cy="299.7" r="25.4"/></g>
+<g clip-path="url(#cp-tl-50)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="230.0" cy="311.8" rx="92.0" ry="27.3"/><circle cx="157.5" cy="302.9" r="31.4"/><circle cx="195.8" cy="268.5" r="37.8"/><circle cx="239.7" cy="260.9" r="42.5"/><circle cx="281.5" cy="273.5" r="38.4"/><circle cx="312.4" cy="299.7" r="25.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="230.0" cy="311.8" rx="92.0" ry="27.3"/><circle cx="157.5" cy="302.9" r="31.4"/><circle cx="195.8" cy="268.5" r="37.8"/><circle cx="239.7" cy="260.9" r="42.5"/><circle cx="281.5" cy="273.5" r="38.4"/><circle cx="312.4" cy="299.7" r="25.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-50" gradientUnits="userSpaceOnUse" x1="126.1" y1="218.5" x2="337.8" y2="339.1">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-50"><ellipse cx="230.0" cy="311.8" rx="92.0" ry="27.3"/><circle cx="157.5" cy="302.9" r="31.4"/><circle cx="195.8" cy="268.5" r="37.8"/><circle cx="239.7" cy="260.9" r="42.5"/><circle cx="281.5" cy="273.5" r="38.4"/><circle cx="312.4" cy="299.7" r="25.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-51)"><ellipse cx="88.0" cy="472.0" rx="92.9" ry="27.6"/><circle cx="15.8" cy="458.0" r="29.2"/><circle cx="50.4" cy="433.2" r="37.6"/><circle cx="93.7" cy="423.1" r="41.7"/><circle cx="146.0" cy="437.4" r="37.4"/><circle cx="167.5" cy="464.5" r="23.0"/></g>
+<g clip-path="url(#cp-tl-51)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="88.0" cy="472.0" rx="92.9" ry="27.6"/><circle cx="15.8" cy="458.0" r="29.2"/><circle cx="50.4" cy="433.2" r="37.6"/><circle cx="93.7" cy="423.1" r="41.7"/><circle cx="146.0" cy="437.4" r="37.4"/><circle cx="167.5" cy="464.5" r="23.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="88.0" cy="472.0" rx="92.9" ry="27.6"/><circle cx="15.8" cy="458.0" r="29.2"/><circle cx="50.4" cy="433.2" r="37.6"/><circle cx="93.7" cy="423.1" r="41.7"/><circle cx="146.0" cy="437.4" r="37.4"/><circle cx="167.5" cy="464.5" r="23.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-51" gradientUnits="userSpaceOnUse" x1="-13.4" y1="379.1" x2="190.5" y2="499.6">
+<stop offset="0" stop-color="#f3e7d2"/>
+<stop offset="0.5" stop-color="#e5d2b3"/>
+<stop offset="1" stop-color="#c7ae89"/>
+</linearGradient>
+<clipPath id="cp-tl-51"><ellipse cx="88.0" cy="472.0" rx="92.9" ry="27.6"/><circle cx="15.8" cy="458.0" r="29.2"/><circle cx="50.4" cy="433.2" r="37.6"/><circle cx="93.7" cy="423.1" r="41.7"/><circle cx="146.0" cy="437.4" r="37.4"/><circle cx="167.5" cy="464.5" r="23.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-52)"><ellipse cx="336.4" cy="38.5" rx="54.3" ry="17.1"/><circle cx="295.2" cy="31.6" r="17.7"/><circle cx="314.5" cy="15.1" r="24.4"/><circle cx="339.2" cy="6.5" r="25.4"/><circle cx="364.4" cy="16.2" r="21.3"/><circle cx="385.6" cy="31.9" r="15.6"/></g>
+<g clip-path="url(#cp-tl-52)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="336.4" cy="38.5" rx="54.3" ry="17.1"/><circle cx="295.2" cy="31.6" r="17.7"/><circle cx="314.5" cy="15.1" r="24.4"/><circle cx="339.2" cy="6.5" r="25.4"/><circle cx="364.4" cy="16.2" r="21.3"/><circle cx="385.6" cy="31.9" r="15.6"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="336.4" cy="38.5" rx="54.3" ry="17.1"/><circle cx="295.2" cy="31.6" r="17.7"/><circle cx="314.5" cy="15.1" r="24.4"/><circle cx="339.2" cy="6.5" r="25.4"/><circle cx="364.4" cy="16.2" r="21.3"/><circle cx="385.6" cy="31.9" r="15.6"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-52" gradientUnits="userSpaceOnUse" x1="277.5" y1="-19.0" x2="401.2" y2="55.6">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-52"><ellipse cx="336.4" cy="38.5" rx="54.3" ry="17.1"/><circle cx="295.2" cy="31.6" r="17.7"/><circle cx="314.5" cy="15.1" r="24.4"/><circle cx="339.2" cy="6.5" r="25.4"/><circle cx="364.4" cy="16.2" r="21.3"/><circle cx="385.6" cy="31.9" r="15.6"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-53)"><ellipse cx="262.0" cy="41.6" rx="50.6" ry="16.0"/><circle cx="224.5" cy="33.9" r="16.9"/><circle cx="241.6" cy="16.3" r="22.2"/><circle cx="267.3" cy="14.0" r="25.5"/><circle cx="291.7" cy="21.8" r="19.7"/><circle cx="305.3" cy="35.1" r="15.0"/></g>
+<g clip-path="url(#cp-tl-53)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="262.0" cy="41.6" rx="50.6" ry="16.0"/><circle cx="224.5" cy="33.9" r="16.9"/><circle cx="241.6" cy="16.3" r="22.2"/><circle cx="267.3" cy="14.0" r="25.5"/><circle cx="291.7" cy="21.8" r="19.7"/><circle cx="305.3" cy="35.1" r="15.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="262.0" cy="41.6" rx="50.6" ry="16.0"/><circle cx="224.5" cy="33.9" r="16.9"/><circle cx="241.6" cy="16.3" r="22.2"/><circle cx="267.3" cy="14.0" r="25.5"/><circle cx="291.7" cy="21.8" r="19.7"/><circle cx="305.3" cy="35.1" r="15.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-53" gradientUnits="userSpaceOnUse" x1="207.6" y1="-11.5" x2="320.2" y2="57.6">
+<stop offset="0" stop-color="#dfc0b1"/>
+<stop offset="0.5" stop-color="#c8a092"/>
+<stop offset="1" stop-color="#a67968"/>
+</linearGradient>
+<clipPath id="cp-tl-53"><ellipse cx="262.0" cy="41.6" rx="50.6" ry="16.0"/><circle cx="224.5" cy="33.9" r="16.9"/><circle cx="241.6" cy="16.3" r="22.2"/><circle cx="267.3" cy="14.0" r="25.5"/><circle cx="291.7" cy="21.8" r="19.7"/><circle cx="305.3" cy="35.1" r="15.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-54)"><ellipse cx="183.6" cy="35.8" rx="51.5" ry="16.3"/><circle cx="143.3" cy="29.7" r="18.7"/><circle cx="164.2" cy="10.7" r="23.7"/><circle cx="189.9" cy="6.4" r="24.7"/><circle cx="212.7" cy="13.5" r="22.1"/><circle cx="230.6" cy="30.0" r="15.4"/></g>
+<g clip-path="url(#cp-tl-54)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="183.6" cy="35.8" rx="51.5" ry="16.3"/><circle cx="143.3" cy="29.7" r="18.7"/><circle cx="164.2" cy="10.7" r="23.7"/><circle cx="189.9" cy="6.4" r="24.7"/><circle cx="212.7" cy="13.5" r="22.1"/><circle cx="230.6" cy="30.0" r="15.4"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="183.6" cy="35.8" rx="51.5" ry="16.3"/><circle cx="143.3" cy="29.7" r="18.7"/><circle cx="164.2" cy="10.7" r="23.7"/><circle cx="189.9" cy="6.4" r="24.7"/><circle cx="212.7" cy="13.5" r="22.1"/><circle cx="230.6" cy="30.0" r="15.4"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-54" gradientUnits="userSpaceOnUse" x1="124.6" y1="-18.3" x2="246.0" y2="52.1">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-54"><ellipse cx="183.6" cy="35.8" rx="51.5" ry="16.3"/><circle cx="143.3" cy="29.7" r="18.7"/><circle cx="164.2" cy="10.7" r="23.7"/><circle cx="189.9" cy="6.4" r="24.7"/><circle cx="212.7" cy="13.5" r="22.1"/><circle cx="230.6" cy="30.0" r="15.4"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-55)"><ellipse cx="9.6" cy="295.8" rx="51.5" ry="16.3"/><circle cx="-27.7" cy="289.0" r="16.8"/><circle cx="-13.4" cy="271.0" r="23.1"/><circle cx="15.0" cy="265.8" r="26.4"/><circle cx="37.8" cy="275.0" r="20.3"/><circle cx="56.5" cy="288.3" r="16.0"/></g>
+<g clip-path="url(#cp-tl-55)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="9.6" cy="295.8" rx="51.5" ry="16.3"/><circle cx="-27.7" cy="289.0" r="16.8"/><circle cx="-13.4" cy="271.0" r="23.1"/><circle cx="15.0" cy="265.8" r="26.4"/><circle cx="37.8" cy="275.0" r="20.3"/><circle cx="56.5" cy="288.3" r="16.0"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="9.6" cy="295.8" rx="51.5" ry="16.3"/><circle cx="-27.7" cy="289.0" r="16.8"/><circle cx="-13.4" cy="271.0" r="23.1"/><circle cx="15.0" cy="265.8" r="26.4"/><circle cx="37.8" cy="275.0" r="20.3"/><circle cx="56.5" cy="288.3" r="16.0"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-55" gradientUnits="userSpaceOnUse" x1="-44.6" y1="239.4" x2="72.5" y2="312.1">
+<stop offset="0" stop-color="#dfc0b1"/>
+<stop offset="0.5" stop-color="#c8a092"/>
+<stop offset="1" stop-color="#a67968"/>
+</linearGradient>
+<clipPath id="cp-tl-55"><ellipse cx="9.6" cy="295.8" rx="51.5" ry="16.3"/><circle cx="-27.7" cy="289.0" r="16.8"/><circle cx="-13.4" cy="271.0" r="23.1"/><circle cx="15.0" cy="265.8" r="26.4"/><circle cx="37.8" cy="275.0" r="20.3"/><circle cx="56.5" cy="288.3" r="16.0"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-56)"><ellipse cx="-11.2" cy="412.2" rx="53.4" ry="16.8"/><circle cx="-52.5" cy="403.5" r="19.6"/><circle cx="-28.7" cy="389.2" r="24.0"/><circle cx="-8.3" cy="382.6" r="25.4"/><circle cx="21.7" cy="389.6" r="22.4"/><circle cx="36.7" cy="404.7" r="15.5"/></g>
+<g clip-path="url(#cp-tl-56)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="-11.2" cy="412.2" rx="53.4" ry="16.8"/><circle cx="-52.5" cy="403.5" r="19.6"/><circle cx="-28.7" cy="389.2" r="24.0"/><circle cx="-8.3" cy="382.6" r="25.4"/><circle cx="21.7" cy="389.6" r="22.4"/><circle cx="36.7" cy="404.7" r="15.5"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="-11.2" cy="412.2" rx="53.4" ry="16.8"/><circle cx="-52.5" cy="403.5" r="19.6"/><circle cx="-28.7" cy="389.2" r="24.0"/><circle cx="-8.3" cy="382.6" r="25.4"/><circle cx="21.7" cy="389.6" r="22.4"/><circle cx="36.7" cy="404.7" r="15.5"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-56" gradientUnits="userSpaceOnUse" x1="-72.2" y1="357.2" x2="52.2" y2="429.1">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-56"><ellipse cx="-11.2" cy="412.2" rx="53.4" ry="16.8"/><circle cx="-52.5" cy="403.5" r="19.6"/><circle cx="-28.7" cy="389.2" r="24.0"/><circle cx="-8.3" cy="382.6" r="25.4"/><circle cx="21.7" cy="389.6" r="22.4"/><circle cx="36.7" cy="404.7" r="15.5"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-57)"><ellipse cx="118.8" cy="417.3" rx="58.0" ry="18.3"/><circle cx="71.0" cy="411.4" r="21.4"/><circle cx="97.3" cy="389.7" r="26.3"/><circle cx="125.0" cy="383.6" r="28.6"/><circle cx="153.9" cy="391.6" r="23.1"/><circle cx="169.0" cy="408.9" r="16.3"/></g>
+<g clip-path="url(#cp-tl-57)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="118.8" cy="417.3" rx="58.0" ry="18.3"/><circle cx="71.0" cy="411.4" r="21.4"/><circle cx="97.3" cy="389.7" r="26.3"/><circle cx="125.0" cy="383.6" r="28.6"/><circle cx="153.9" cy="391.6" r="23.1"/><circle cx="169.0" cy="408.9" r="16.3"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="118.8" cy="417.3" rx="58.0" ry="18.3"/><circle cx="71.0" cy="411.4" r="21.4"/><circle cx="97.3" cy="389.7" r="26.3"/><circle cx="125.0" cy="383.6" r="28.6"/><circle cx="153.9" cy="391.6" r="23.1"/><circle cx="169.0" cy="408.9" r="16.3"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-57" gradientUnits="userSpaceOnUse" x1="49.6" y1="355.1" x2="185.3" y2="435.6">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-57"><ellipse cx="118.8" cy="417.3" rx="58.0" ry="18.3"/><circle cx="71.0" cy="411.4" r="21.4"/><circle cx="97.3" cy="389.7" r="26.3"/><circle cx="125.0" cy="383.6" r="28.6"/><circle cx="153.9" cy="391.6" r="23.1"/><circle cx="169.0" cy="408.9" r="16.3"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-58)"><ellipse cx="275.2" cy="189.1" rx="57.0" ry="18.0"/><circle cx="230.7" cy="179.7" r="19.9"/><circle cx="251.6" cy="163.6" r="23.9"/><circle cx="281.0" cy="155.2" r="29.3"/><circle cx="308.2" cy="166.0" r="23.4"/><circle cx="325.4" cy="183.5" r="17.2"/></g>
+<g clip-path="url(#cp-tl-58)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="275.2" cy="189.1" rx="57.0" ry="18.0"/><circle cx="230.7" cy="179.7" r="19.9"/><circle cx="251.6" cy="163.6" r="23.9"/><circle cx="281.0" cy="155.2" r="29.3"/><circle cx="308.2" cy="166.0" r="23.4"/><circle cx="325.4" cy="183.5" r="17.2"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="275.2" cy="189.1" rx="57.0" ry="18.0"/><circle cx="230.7" cy="179.7" r="19.9"/><circle cx="251.6" cy="163.6" r="23.9"/><circle cx="281.0" cy="155.2" r="29.3"/><circle cx="308.2" cy="166.0" r="23.4"/><circle cx="325.4" cy="183.5" r="17.2"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-58" gradientUnits="userSpaceOnUse" x1="210.8" y1="125.9" x2="342.6" y2="207.1">
+<stop offset="0" stop-color="#dfc0b1"/>
+<stop offset="0.5" stop-color="#c8a092"/>
+<stop offset="1" stop-color="#a67968"/>
+</linearGradient>
+<clipPath id="cp-tl-58"><ellipse cx="275.2" cy="189.1" rx="57.0" ry="18.0"/><circle cx="230.7" cy="179.7" r="19.9"/><circle cx="251.6" cy="163.6" r="23.9"/><circle cx="281.0" cy="155.2" r="29.3"/><circle cx="308.2" cy="166.0" r="23.4"/><circle cx="325.4" cy="183.5" r="17.2"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-59)"><ellipse cx="444.4" cy="163.5" rx="58.9" ry="18.6"/><circle cx="402.1" cy="156.8" r="21.5"/><circle cx="420.7" cy="136.1" r="26.4"/><circle cx="451.6" cy="129.8" r="28.8"/><circle cx="477.2" cy="141.9" r="23.9"/><circle cx="493.3" cy="157.9" r="18.2"/></g>
+<g clip-path="url(#cp-tl-59)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="444.4" cy="163.5" rx="58.9" ry="18.6"/><circle cx="402.1" cy="156.8" r="21.5"/><circle cx="420.7" cy="136.1" r="26.4"/><circle cx="451.6" cy="129.8" r="28.8"/><circle cx="477.2" cy="141.9" r="23.9"/><circle cx="493.3" cy="157.9" r="18.2"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="444.4" cy="163.5" rx="58.9" ry="18.6"/><circle cx="402.1" cy="156.8" r="21.5"/><circle cx="420.7" cy="136.1" r="26.4"/><circle cx="451.6" cy="129.8" r="28.8"/><circle cx="477.2" cy="141.9" r="23.9"/><circle cx="493.3" cy="157.9" r="18.2"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-59" gradientUnits="userSpaceOnUse" x1="380.6" y1="101.0" x2="511.6" y2="182.1">
+<stop offset="0" stop-color="#fdf6e9"/>
+<stop offset="0.5" stop-color="#f2e4cc"/>
+<stop offset="1" stop-color="#d8c3a2"/>
+</linearGradient>
+<clipPath id="cp-tl-59"><ellipse cx="444.4" cy="163.5" rx="58.9" ry="18.6"/><circle cx="402.1" cy="156.8" r="21.5"/><circle cx="420.7" cy="136.1" r="26.4"/><circle cx="451.6" cy="129.8" r="28.8"/><circle cx="477.2" cy="141.9" r="23.9"/><circle cx="493.3" cy="157.9" r="18.2"/></clipPath>
+</defs>
+</g>
+<g filter="url(#shadow)">
+<g fill="url(#g-tl-60)"><ellipse cx="588.4" cy="108.5" rx="54.3" ry="17.1"/><circle cx="547.7" cy="99.8" r="19.0"/><circle cx="564.1" cy="81.8" r="24.0"/><circle cx="593.1" cy="77.0" r="25.1"/><circle cx="620.5" cy="86.8" r="21.8"/><circle cx="634.7" cy="101.7" r="14.8"/></g>
+<g clip-path="url(#cp-tl-60)">
+<g fill="#fff8ec" opacity="0.34" transform="translate(-3.2,-4.6)"><ellipse cx="588.4" cy="108.5" rx="54.3" ry="17.1"/><circle cx="547.7" cy="99.8" r="19.0"/><circle cx="564.1" cy="81.8" r="24.0"/><circle cx="593.1" cy="77.0" r="25.1"/><circle cx="620.5" cy="86.8" r="21.8"/><circle cx="634.7" cy="101.7" r="14.8"/></g>
+<g fill="#1b1109" opacity="0.13" transform="translate(4.6,6.4)"><ellipse cx="588.4" cy="108.5" rx="54.3" ry="17.1"/><circle cx="547.7" cy="99.8" r="19.0"/><circle cx="564.1" cy="81.8" r="24.0"/><circle cx="593.1" cy="77.0" r="25.1"/><circle cx="620.5" cy="86.8" r="21.8"/><circle cx="634.7" cy="101.7" r="14.8"/></g>
+</g>
+<defs>
+<linearGradient id="g-tl-60" gradientUnits="userSpaceOnUse" x1="528.7" y1="51.9" x2="649.4" y2="125.6">
+<stop offset="0" stop-color="#dfc0b1"/>
+<stop offset="0.5" stop-color="#c8a092"/>
+<stop offset="1" stop-color="#a67968"/>
+</linearGradient>
+<clipPath id="cp-tl-60"><ellipse cx="588.4" cy="108.5" rx="54.3" ry="17.1"/><circle cx="547.7" cy="99.8" r="19.0"/><circle cx="564.1" cy="81.8" r="24.0"/><circle cx="593.1" cy="77.0" r="25.1"/><circle cx="620.5" cy="86.8" r="21.8"/><circle cx="634.7" cy="101.7" r="14.8"/></clipPath>
+</defs>
+</g>
+</svg>
