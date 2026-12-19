@@ -8,6 +8,6 @@ import {
 
 pkgtype(kind: "executable")
 
-// Browser glue only: exposes the engine demo on globalThis for the docs site.
+// Browser glue only: the JS entry exposes the demo on globalThis for the docs site.
 
 supported_targets = "js"
