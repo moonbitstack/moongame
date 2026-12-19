@@ -1,4 +1,5 @@
 ///|
+/// A remainder strictly smaller than the fixed step stays inside its bound.
 pub fn law_fixed_remainder_bound(
   rem : Int32,
   fixed_dt : Int32,
@@ -10,6 +11,7 @@ pub fn law_fixed_remainder_bound(
 }
 
 ///|
+/// A later stage index compares strictly after an earlier one.
 pub fn law_stage_order_strict(
   s1 : Int32,
   s2 : Int32,
@@ -21,6 +23,7 @@ pub fn law_stage_order_strict(
 }
 
 ///|
+/// Reloading an asset always produces a strictly newer generation.
 pub fn law_reload_gen_increases(
   g_old : Int32,
   g_new : Int32,
@@ -32,6 +35,7 @@ pub fn law_reload_gen_increases(
 }
 
 ///|
+/// Registering plugins never reduces the plugin count.
 pub fn law_plugin_count_monotone(
   before : Int32,
   after : Int32,
@@ -43,6 +47,7 @@ pub fn law_plugin_count_monotone(
 }
 
 ///|
+/// The fixed-step count produced by `Time::advance` is never negative.
 pub fn law_substeps_nonneg(
   steps : Int32,
 ) -> Bool where {

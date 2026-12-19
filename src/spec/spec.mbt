@@ -1,4 +1,5 @@
 ///|
+/// Stages of a frame in execution order, from startup to render.
 #derive(Eq, Debug)
 pub(all) enum Stage {
   Startup
@@ -10,6 +11,7 @@ pub(all) enum Stage {
 }
 
 ///|
+/// Numeric position of the stage inside a frame; larger runs later.
 pub fn Stage::order(self : Stage) -> Int32 {
   match self {
     Startup => 0
@@ -22,6 +24,7 @@ pub fn Stage::order(self : Stage) -> Int32 {
 }
 
 ///|
+/// Identity of a loaded asset: stable id, path, and reload generation.
 #derive(Eq, Debug)
 pub(all) struct AssetHandle {
   id : Int32
@@ -30,6 +33,7 @@ pub(all) struct AssetHandle {
 }
 
 ///|
+/// Lifecycle of an asset tracked by an asset server.
 #derive(Eq, Debug)
 pub(all) enum AssetState {
   Pending
@@ -38,6 +42,7 @@ pub(all) enum AssetState {
 }
 
 ///|
+/// Frame and fixed-step clock with a leftover accumulator.
 #derive(Eq, Debug)
 pub(all) struct Time {
   mut dt : Double
@@ -49,6 +54,7 @@ pub(all) struct Time {
 }
 
 ///|
+/// Create a clock with the given fixed timestep in seconds.
 pub fn Time::new(fixed_dt~ : Double = 1.0 / 60.0) -> Time {
   {
     dt: 0.0,
@@ -61,6 +67,7 @@ pub fn Time::new(fixed_dt~ : Double = 1.0 / 60.0) -> Time {
 }
 
 ///|
+/// Advance the clock by `dt` seconds and return how many fixed steps are due.
 pub fn Time::advance(self : Time, dt : Double) -> Int32 {
   self.dt = dt
   self.elapsed += dt
@@ -79,6 +86,7 @@ pub fn Time::advance(self : Time, dt : Double) -> Int32 {
 }
 
 ///|
+/// Position and rotation of a node on the 2D plane.
 #derive(Eq, Debug)
 pub(all) struct Transform2D {
   x : Double
@@ -87,6 +95,7 @@ pub(all) struct Transform2D {
 }
 
 ///|
+/// Hooks contributed by plugins for each stage of the application loop.
 pub(all) struct PluginRegistry {
   registered : Array[String]
   on_startup : Array[() -> Unit]
@@ -96,6 +105,7 @@ pub(all) struct PluginRegistry {
 }
 
 ///|
+/// Create an empty registry with no hooks.
 pub fn PluginRegistry::new() -> PluginRegistry {
   {
     registered: [],
@@ -107,6 +117,7 @@ pub fn PluginRegistry::new() -> PluginRegistry {
 }
 
 ///|
+/// Register a hook that runs once before the first frame.
 pub fn PluginRegistry::add_startup(
   self : PluginRegistry,
   f : () -> Unit,
@@ -115,6 +126,7 @@ pub fn PluginRegistry::add_startup(
 }
 
 ///|
+/// Register a hook that runs once per fixed simulation step.
 pub fn PluginRegistry::add_fixed_update(
   self : PluginRegistry,
   f : (Double) -> Unit,
@@ -123,6 +135,7 @@ pub fn PluginRegistry::add_fixed_update(
 }
 
 ///|
+/// Register a hook that runs once per rendered frame.
 pub fn PluginRegistry::add_update(
   self : PluginRegistry,
   f : (Double) -> Unit,
@@ -131,6 +144,7 @@ pub fn PluginRegistry::add_update(
 }
 
 ///|
+/// Register a hook that runs after transforms are propagated each frame.
 pub fn PluginRegistry::add_render(
   self : PluginRegistry,
   f : () -> Unit,
@@ -139,6 +153,7 @@ pub fn PluginRegistry::add_render(
 }
 
 ///|
+/// Extension point that contributes hooks under a unique name.
 pub(open) trait Plugin {
   fn name(Self) -> String
   fn register(Self, PluginRegistry) -> Unit

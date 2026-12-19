@@ -1,4 +1,5 @@
 ///|
+/// Assembled game application: scene, assets, clock, physics, audio, rollback, and plugins.
 pub(all) struct App {
   scene : @scene.SceneGraph
   assets : @asset.AssetServer
@@ -12,6 +13,7 @@ pub(all) struct App {
 }
 
 ///|
+/// Create an empty application with the given fixed timestep.
 pub fn App::new(fixed_dt~ : Double = 1.0 / 60.0) -> App {
   {
     scene: @scene.SceneGraph::new(),
@@ -27,6 +29,7 @@ pub fn App::new(fixed_dt~ : Double = 1.0 / 60.0) -> App {
 }
 
 ///|
+/// Add a dynamic circle body to the application's 2D physics world.
 pub fn App::add_circle(
   self : App,
   x : Double,
@@ -38,6 +41,7 @@ pub fn App::add_circle(
 }
 
 ///|
+/// Register a plugin unless its name is already present; returns whether it was added.
 pub fn App::add_plugin(self : App, plugin : &@spec.Plugin) -> Bool {
   let pname = plugin.name()
   for existing in self.plugins {
@@ -52,6 +56,7 @@ pub fn App::add_plugin(self : App, plugin : &@spec.Plugin) -> Bool {
 }
 
 ///|
+/// Run startup hooks once, guarding against a second call.
 pub fn App::run_startup(self : App) -> Unit {
   if !self.started {
     self.started = true
@@ -62,6 +67,7 @@ pub fn App::run_startup(self : App) -> Unit {
 }
 
 ///|
+/// Advance the application by `dt` seconds, running every stage in order.
 pub fn App::step(self : App, dt : Double) -> Int32 {
   self.run_startup()
   let substeps = self.time.advance(dt)
@@ -84,12 +90,14 @@ pub fn App::step(self : App, dt : Double) -> Int32 {
 }
 
 ///|
+/// Marker plugin that identifies the packed core stage hooks.
 #derive(Eq, Debug)
 pub(all) struct CorePlugin {
   tag : Int32
 }
 
 ///|
+/// Create the core plugin.
 pub fn CorePlugin::new() -> CorePlugin {
   { tag: 0, }
 }
@@ -106,6 +114,7 @@ pub(all) struct AppConfig {
 }
 
 ///|
+/// Default configuration: 60 Hz steps with all four built-in plugins enabled.
 pub fn AppConfig::default() -> AppConfig {
   {
     fixed_dt: 1.0 / 60.0,
@@ -117,6 +126,7 @@ pub fn AppConfig::default() -> AppConfig {
 }
 
 ///|
+/// Resolve an `AppConfig` from a base record and flat overrides using `@moonknob`.
 #callsite(autofill(loc))
 pub fn AppConfig::resolve(
   config~ : AppConfig = AppConfig::default(),
@@ -169,6 +179,7 @@ pub fn AppConfig::resolve(
 }
 
 ///|
+/// Build an application from a resolved configuration, adding the selected plugins.
 pub fn App::from_config(cfg : AppConfig) -> App {
   let app = App::new(fixed_dt=cfg.fixed_dt)
   if cfg.with_core {
@@ -194,6 +205,7 @@ pub struct GameSession {
 }
 
 ///|
+/// Open a session and run the startup stage of its application.
 pub fn GameSession::open(
   cfg~ : AppConfig = AppConfig::default(),
 ) -> GameSession {
@@ -203,11 +215,13 @@ pub fn GameSession::open(
 }
 
 ///|
+/// Whether the session has been closed.
 pub fn GameSession::is_closed(self : GameSession) -> Bool {
   self.closed
 }
 
 ///|
+/// Closing a session flushes its scene world and is idempotent.
 pub impl @moonsync.Closable for GameSession with fn close_sync(self) {
   if !self.closed {
     self.closed = true
@@ -216,6 +230,7 @@ pub impl @moonsync.Closable for GameSession with fn close_sync(self) {
 }
 
 ///|
+/// The core plugin registers no hooks of its own.
 pub impl @spec.Plugin for CorePlugin with fn name(_self) {
   "moongame.core"
 }
@@ -226,17 +241,20 @@ pub impl @spec.Plugin for CorePlugin with fn register(_self, _reg) {
 }
 
 ///|
+/// Marker plugin that owns the physics subsystem slot.
 #derive(Eq, Debug)
 pub(all) struct PhysicsPlugin {
   tag : Int32
 }
 
 ///|
+/// Create the physics plugin.
 pub fn PhysicsPlugin::new() -> PhysicsPlugin {
   { tag: 0, }
 }
 
 ///|
+/// The physics plugin registers no hooks of its own.
 pub impl @spec.Plugin for PhysicsPlugin with fn name(_self) {
   "moongame.physics"
 }
@@ -247,17 +265,20 @@ pub impl @spec.Plugin for PhysicsPlugin with fn register(_self, _reg) {
 }
 
 ///|
+/// Marker plugin that owns the audio mixer slot.
 #derive(Eq, Debug)
 pub(all) struct AudioPlugin {
   tag : Int32
 }
 
 ///|
+/// Create the audio plugin.
 pub fn AudioPlugin::new() -> AudioPlugin {
   { tag: 0, }
 }
 
 ///|
+/// The audio plugin registers no hooks of its own.
 pub impl @spec.Plugin for AudioPlugin with fn name(_self) {
   "moongame.audio"
 }
@@ -268,17 +289,20 @@ pub impl @spec.Plugin for AudioPlugin with fn register(_self, _reg) {
 }
 
 ///|
+/// Marker plugin that owns the rollback network slot.
 #derive(Eq, Debug)
 pub(all) struct NetRollbackPlugin {
   tag : Int32
 }
 
 ///|
+/// Create the netcode rollback plugin.
 pub fn NetRollbackPlugin::new() -> NetRollbackPlugin {
   { tag: 0, }
 }
 
 ///|
+/// The rollback plugin registers no hooks of its own.
 pub impl @spec.Plugin for NetRollbackPlugin with fn name(_self) {
   "moongame.net_rollback"
 }

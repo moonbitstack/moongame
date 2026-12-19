@@ -1,4 +1,5 @@
 ///|
+/// In-memory asset store keyed by path with hot-reload generation tracking.
 pub(all) struct AssetServer {
   by_path : Map[String, @spec.AssetHandle]
   bytes_store : Map[Int32, Bytes]
@@ -7,11 +8,13 @@ pub(all) struct AssetServer {
 }
 
 ///|
+/// Create an empty asset server.
 pub fn AssetServer::new() -> AssetServer {
   { by_path: Map([]), bytes_store: Map([]), states: Map([]), next_id: 1, }
 }
 
 ///|
+/// Load or reload raw bytes at `path`, bumping the generation on reload.
 pub fn AssetServer::load_bytes(
   self : AssetServer,
   path : String,
@@ -42,6 +45,7 @@ pub fn AssetServer::load_bytes(
 }
 
 ///|
+/// Replace the bytes of an already known path; `None` when the path is unknown.
 pub fn AssetServer::reload(
   self : AssetServer,
   path : String,
@@ -54,6 +58,7 @@ pub fn AssetServer::reload(
 }
 
 ///|
+/// Return the bytes stored for a handle's id.
 pub fn AssetServer::get_bytes(
   self : AssetServer,
   handle : @spec.AssetHandle,
@@ -62,6 +67,7 @@ pub fn AssetServer::get_bytes(
 }
 
 ///|
+/// Return the lifecycle state of a handle, or `Pending` if untracked.
 pub fn AssetServer::state(
   self : AssetServer,
   handle : @spec.AssetHandle,
@@ -73,6 +79,7 @@ pub fn AssetServer::state(
 }
 
 ///|
+/// Validate WAV bytes with the audio decoder before storing them.
 pub fn AssetServer::load_wav(
   self : AssetServer,
   path : String,
@@ -85,6 +92,7 @@ pub fn AssetServer::load_wav(
 }
 
 ///|
+/// Validate GLB bytes with the glTF loader before storing them.
 pub fn AssetServer::load_glb(
   self : AssetServer,
   path : String,

@@ -1,4 +1,5 @@
 ///|
+/// Add a dynamic circle body to a 2D world.
 pub fn add_circle(
   w : @p2d.World2D,
   x : Double,

@@ -1,4 +1,5 @@
 ///|
+/// Entity hierarchy over a component world with cached local and global positions.
 pub(all) struct SceneGraph {
   world : @world.World
   c_name : @spec.ComponentId
@@ -10,6 +11,7 @@ pub(all) struct SceneGraph {
 }
 
 ///|
+/// Create a scene graph with the components it needs registered on its world.
 pub fn SceneGraph::new() -> SceneGraph {
   let world = @world.World::new()
   let c_global = world.register_component("global_pos", default_val="0,0")
@@ -31,6 +33,7 @@ pub fn SceneGraph::new() -> SceneGraph {
 }
 
 ///|
+/// Spawn a named node at a local position, optionally parented to another entity.
 pub fn SceneGraph::spawn_node(
   self : SceneGraph,
   name : String,
@@ -72,6 +75,7 @@ fn propagate_node(
 }
 
 ///|
+/// Recompute global positions down every hierarchy from its roots.
 pub fn SceneGraph::propagate_transforms(self : SceneGraph) -> Unit {
   for e in self.entities {
     if self.world.is_alive(e) {
@@ -84,6 +88,7 @@ pub fn SceneGraph::propagate_transforms(self : SceneGraph) -> Unit {
 }
 
 ///|
+/// Return the last propagated global position of an entity.
 pub fn SceneGraph::global_position(
   self : SceneGraph,
   e : @spec.Entity,

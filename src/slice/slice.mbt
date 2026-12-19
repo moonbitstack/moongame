@@ -36,6 +36,7 @@ pub struct PaddleArena {
 }
 
 ///|
+/// Create a fresh arena with twelve bricks, a centered paddle, and a ball in play.
 pub fn PaddleArena::new(
   config~ : @app.AppConfig = @app.AppConfig::default(),
 ) -> PaddleArena {
@@ -121,6 +122,7 @@ pub fn PaddleArena::step(self : PaddleArena, input_dir : Int32) -> Unit {
 }
 
 ///|
+/// Copy the mutable arena state into a detached deterministic snapshot.
 pub fn PaddleArena::snapshot(self : PaddleArena) -> ArenaSnapshot {
   {
     tick: self.tick,
@@ -135,6 +137,7 @@ pub fn PaddleArena::snapshot(self : PaddleArena) -> ArenaSnapshot {
 }
 
 ///|
+/// Restore the mutable arena state from a snapshot.
 pub fn PaddleArena::restore(self : PaddleArena, snap : ArenaSnapshot) -> Unit {
   self.tick = snap.tick
   self.score = snap.score
@@ -170,6 +173,7 @@ pub fn PaddleArena::state_hash(self : PaddleArena) -> UInt64 {
 }
 
 ///|
+/// Build the logical `Frame` that every rendering backend consumes.
 pub fn PaddleArena::to_frame(self : PaddleArena) -> @surf_spec.Frame {
   let bg = @moonrgba.Color::rgb(16, 20, 32)
   let brick_col = @moonrgba.Color::rgb(96, 180, 255)
@@ -258,6 +262,7 @@ pub fn PaddleArena::to_frame(self : PaddleArena) -> @surf_spec.Frame {
 }
 
 ///|
+/// Render the current arena frame to an SVG document.
 pub fn PaddleArena::render_svg(
   self : PaddleArena,
 ) -> String raise @surf_spec.Refused {
@@ -273,6 +278,7 @@ pub fn PaddleArena::render_svg(
 }
 
 ///|
+/// Render the current arena frame to the text record backend.
 pub fn PaddleArena::render_record(
   self : PaddleArena,
 ) -> String raise @surf_spec.Refused {
@@ -288,6 +294,7 @@ pub fn PaddleArena::render_record(
 }
 
 ///|
+/// Render the current arena frame to an ANSI terminal frame.
 pub fn PaddleArena::render_tty(
   self : PaddleArena,
 ) -> String raise @surf_spec.Refused {
@@ -303,6 +310,7 @@ pub fn PaddleArena::render_tty(
 }
 
 ///|
+/// Render the current arena frame to a software RGBA8888 pixel buffer.
 pub fn PaddleArena::render_rgba(
   self : PaddleArena,
 ) -> Bytes raise @surf_spec.Refused {

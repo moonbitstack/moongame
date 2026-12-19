@@ -92,6 +92,7 @@ pub fn FramePipeline::token(self : FramePipeline) -> @moonsync.CancelToken {
 }
 
 ///|
+/// Closing cancels the frame token, closes the command queue, audio ring and transport.
 pub impl @moonsync.Closable for FramePipeline with fn close_sync(self) {
   self.cancel.cancel()
   self.commands.close()
