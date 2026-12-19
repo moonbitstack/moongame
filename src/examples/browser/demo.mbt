@@ -54,7 +54,10 @@ fn Demo::step(self : Demo, dir : Int32) -> Unit {
 }
 
 ///|
+/// Reload the atlas and deal a fresh arena round, so the same button that
+/// bumps the asset generation also restarts the game after game over.
 fn Demo::reload(self : Demo) -> Unit {
+  self.arena.restart()
   match self.app.assets.reload("hero/rabbit_atlas.pak", self.payload) {
     Some(handle) => {
       self.asset = handle
@@ -111,6 +114,10 @@ fn state_json(d : Demo) -> String {
   sb.write_string(d.arena.ball_vy.to_string())
   sb.write_string(",\"bricks\":")
   sb.write_string(bricks_left.to_string())
+  sb.write_string(",\"lives\":")
+  sb.write_string(d.arena.lives.to_string())
+  sb.write_string(",\"gameOver\":")
+  sb.write_string(if d.arena.game_over { "true" } else { "false" })
   sb.write_string(",\"hash\":\"")
   sb.write_string(d.arena.state_hash().to_string())
   sb.write_string("\",\"bodyAX\":")

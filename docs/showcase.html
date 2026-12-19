@@ -153,10 +153,18 @@ document.documentElement.classList.add("js");
             </div>
             <div class="puppet-screen">
               <div class="screen-live" data-live-view aria-hidden="true"></div>
+            <div class="puppet-over" aria-hidden="true">
+              <div class="over-slip">
+                <span class="over-stamp">Game over</span>
+                <p class="over-score"><span>score</span><b data-bind="score">0</b></p>
+                <p class="over-hint" data-zh="按「重载并重开」再来一局">Press Reload &amp; restart to play again</p>
+              </div>
+            </div>
             </div>
             <div class="puppet-hud" aria-live="off">
               <span class="ticket"><span>tick</span><b data-bind="tick">0</b></span>
               <span class="ticket"><span>score</span><b data-bind="score">0</b></span>
+              <span class="ticket ticket--lives"><span data-zh="生命">lives</span><b data-bind="lives">3</b></span>
               <span class="ticket"><span data-zh="bricks">bricks</span><b data-bind="bricks">12</b></span>
               <span class="ticket"><span>gen</span><b data-bind="assetGen">1</b></span>
             </div>
@@ -166,7 +174,7 @@ document.documentElement.classList.add("js");
               <button class="ctl ctl--toggle" type="button" data-action="auto" aria-pressed="true">
                 <i class="dot" aria-hidden="true"></i><span data-auto-label data-zh="自动操控：开">Auto play: on</span>
               </button>
-              <button class="ctl" type="button" data-action="reload" data-zh="热重载资源">Reload asset</button>
+              <button class="ctl" type="button" data-action="reload" data-zh="重载并重开">Reload &amp; restart</button>
             </div>
             <p class="puppet-note" data-zh-html="焦点在这张卡片上时，也可以按 <code>←</code> / <code>→</code> 操作挡板。画面来自每一帧的 <code>render_svg()</code>，不是贴图。">With focus on this card, <code>←</code> and <code>→</code> also steer the paddle. The picture is each tick's <code>render_svg()</code>, not a sprite.</p>
             <p class="engine-warn" data-engine-warn hidden>Build the browser engine with <code>moon build --target js --release src/examples/browser</code> and copy the bundle to <code>docs/engine/moongame.js</code>.</p>
@@ -175,7 +183,7 @@ document.documentElement.classList.add("js");
         </article>
         <aside class="show-note sheet">
           <b data-zh="卡片为什么会动">Why the card is alive</b>
-          <p data-zh-html="每一次刻度都调用 <code>mgDemo(&quot;step:n&quot;)</code> 推进 MoonBit 里的状态；页面只负责送入按键并把返回值画出来，没有在 JavaScript 里重写任何库逻辑。">Every tick calls <code>mgDemo(&quot;step:n&quot;)</code> to advance the MoonBit state; the page only feeds input and paints what comes back — no library logic is re-implemented in JavaScript.</p>
+          <p data-zh-html="每一次刻度都调用 <code>mgDemo(&quot;step:n&quot;)</code> 推进 MoonBit 里的状态；页面只负责送入按键并把返回值画出来，没有在 JavaScript 里重写任何库逻辑。三次接不住球就 <code>GAME OVER</code>，点「重载并重开」再开一局。">Every tick calls <code>mgDemo(&quot;step:n&quot;)</code> to advance the MoonBit state; the page only feeds input and paints what comes back — no library logic is re-implemented in JavaScript. Three missed balls end in <code>GAME OVER</code>; Reload &amp; restart deals the next round.</p>
         </aside>
       </div>
 
@@ -189,10 +197,13 @@ document.documentElement.classList.add("js");
             <div><dt data-zh="球 x / y">ball x / y</dt><dd><span data-bind="ballX">80</span> / <span data-bind="ballY">88</span></dd></div>
             <div><dt data-zh="球速度">velocity</dt><dd><span data-bind="ballVx">2</span> / <span data-bind="ballVy">-2</span></dd></div>
             <div><dt data-zh="剩余砖块">bricks left</dt><dd data-bind="bricks">12</dd></div>
+            <div><dt data-zh="生命">lives</dt><dd data-bind="lives">3</dd></div>
+            <div><dt data-zh="回合状态">round</dt><dd data-game-state>playing</dd></div>
             <div><dt data-zh="纸偶节点">puppet node</dt><dd>(<span data-bind="puppetX">12</span>, <span data-bind="puppetY">-8</span>)</dd></div>
             <div><dt data-zh="资源">assets</dt><dd>gen <span data-bind="assetGen">1</span> · <span data-bind="assetState">Loaded</span></dd></div>
             <div class="wide"><dt>state_hash</dt><dd data-bind="hash">3647752267480026671</dd></div>
           </dl>
+          <p class="hint" data-zh-html="三次接不住球，回合就以 <code>GAME OVER</code> 结束并冻结状态；按 <code>Reload &amp; restart</code> 会调用 <code>PaddleArena::restart</code> 重开一局，同时热重载资源。">Three missed balls end the round in <code>GAME OVER</code> and freeze the state; <code>Reload &amp; restart</code> calls <code>PaddleArena::restart</code> for a fresh round and hot-reloads the asset.</p>
         </section>
 
         <section class="ledger-sec">
@@ -244,7 +255,7 @@ document.documentElement.classList.add("js");
             <div><dt data-zh="状态">state</dt><dd data-bind="assetState">Loaded</dd></div>
             <div><dt data-zh="重载次数">reloads</dt><dd data-bind="reloads">0</dd></div>
           </dl>
-          <p class="hint" data-zh-html="点“热重载资源”会让 <code>AssetServer::reload</code> 重新登记同一路径：id 不变、generation 递增、状态保持 <code>Loaded</code>。">Press &quot;Reload asset&quot; to call <code>AssetServer::reload</code> on the same path: the id stays put, the generation climbs, and the state stays <code>Loaded</code>.</p>
+          <p class="hint" data-zh-html="按“重载并重开”会重开一局，并让 <code>AssetServer::reload</code> 重新登记同一路径：id 不变、generation 递增、状态保持 <code>Loaded</code>。">Pressing &quot;Reload &amp; restart&quot; deals a fresh round and calls <code>AssetServer::reload</code> on the same path: the id stays put, the generation climbs, and the state stays <code>Loaded</code>.</p>
         </section>
 
         <section class="ledger-sec">

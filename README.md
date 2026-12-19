@@ -78,7 +78,7 @@ test "asset reload generation" {
 }
 ```
 
-**A playable slice with deterministic rollback.** `PaddleArena` keeps only integer state, so snapshots replay bit-for-bit; one logical frame renders through SVG, Record, TTY and software RGBA8888.
+**A playable slice with deterministic rollback.** `PaddleArena` keeps only integer state, so snapshots replay bit-for-bit; one logical frame renders through SVG, Record, TTY and software RGBA8888. A missed ball costs one of three lives, three misses freeze the round in `GAME OVER`, and `restart` deals a fresh board.
 
 ```moonbit
 test "playable slice" {
@@ -89,6 +89,7 @@ test "playable slice" {
   }
   let snap = arena.snapshot()
   assert_eq(snap.tick, 120)
+  assert_eq(snap.lives, 2)
   assert_eq(snap.bricks.length(), 12)
   assert_eq(arena.snapshot(), snap)
   assert_true(arena.state_hash() != 0UL)

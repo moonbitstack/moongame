@@ -15,6 +15,8 @@ fn arena_at(
     ball_y,
     ball_vx,
     ball_vy,
+    lives: 3,
+    game_over: false,
     bricks: Array::make(12, true),
   })
   arena
@@ -93,6 +95,8 @@ test "PaddleArena breaks a brick once and scores ten points" {
     ball_y: 14,
     ball_vx: 0,
     ball_vy: 2,
+    lives: 3,
+    game_over: false,
     bricks: [
       false, true, true, true, true, true, true, true, true, true, true, true,
     ],
@@ -163,4 +167,99 @@ test "PaddleArena renders every backend deterministically" {
     }
   }
   assert_true(varied)
+}
+
+///|
+test "PaddleArena misses spend lives and end the round after three" {
+  let arena = @slice.PaddleArena::new()
+  assert_eq(arena.lives, 3)
+  assert_false(arena.game_over)
+
+  let miss = arena_at(64, 20, 117, 0, 2)
+  miss.step(0)
+  assert_eq(miss.lives, 2)
+  assert_false(miss.game_over)
+  assert_eq(miss.ball_y, 60)
+  assert_eq(miss.ball_vy, -2)
+
+  miss.restore({ ..miss.snapshot(), ball_y: 117, ball_vx: 0, ball_vy: 2, })
+  miss.step(0)
+  assert_eq(miss.lives, 1)
+  assert_false(miss.game_over)
+  assert_eq(miss.ball_y, 60)
+  assert_eq(miss.ball_vy, -2)
+
+  miss.restore({ ..miss.snapshot(), ball_y: 117, ball_vx: 0, ball_vy: 2, })
+  miss.step(0)
+  assert_eq(miss.lives, 0)
+  assert_true(miss.game_over)
+  assert_eq(miss.ball_x, 20)
+  assert_eq(miss.ball_y, 60)
+  assert_eq(miss.ball_vx, 0)
+  assert_eq(miss.ball_vy, 0)
+
+  let frozen = miss.snapshot()
+  let hash = miss.state_hash()
+  miss.step(1)
+  assert_eq(miss.snapshot(), frozen)
+  assert_eq(miss.state_hash(), hash)
+
+  let svg = miss.render_svg() catch { _ => "" }
+  let record = miss.render_record() catch { _ => "" }
+  let tty = miss.render_tty() catch { _ => "" }
+  assert_true(svg.contains("GAME OVER"))
+  assert_true(record.contains("GAME OVER"))
+  assert_true(tty.contains("GAME OVER"))
+
+  let alive = arena.snapshot()
+  arena.restore({ ..alive, lives: 0, game_over: true, ball_vx: 0, ball_vy: 0, })
+  assert_true(arena.game_over)
+  arena.restore(alive)
+  assert_eq(arena.lives, 3)
+  assert_false(arena.game_over)
+  assert_eq(arena.snapshot(), alive)
+}
+
+///|
+test "PaddleArena restart deals a fresh round after game over" {
+  let arena = arena_at(64, 70, 104, 0, 2)
+  arena.step(0)
+  arena.restore({
+    ..arena.snapshot(),
+    score: 40,
+    paddle_x: 4,
+    lives: 0,
+    game_over: true,
+    ball_vx: 0,
+    ball_vy: 0,
+    bricks: Array::make(12, false),
+  })
+  let dead_bricks = arena.snapshot().bricks
+    .iter()
+    .fold(init=0, fn(acc, alive) { if alive { acc + 1 } else { acc } })
+  assert_eq(dead_bricks, 0)
+
+  arena.restart()
+  assert_eq(arena.tick, 0)
+  assert_eq(arena.score, 0)
+  assert_eq(arena.paddle_x, 64)
+  assert_eq(arena.lives, 3)
+  assert_false(arena.game_over)
+  assert_eq(arena.ball_x, 80)
+  assert_eq(arena.ball_y, 88)
+  assert_eq(arena.ball_vx, 2)
+  assert_eq(arena.ball_vy, -2)
+  let live_bricks = arena.snapshot().bricks
+    .iter()
+    .fold(init=0, fn(acc, alive) { if alive { acc + 1 } else { acc } })
+  assert_eq(live_bricks, 12)
+
+  let fresh = @slice.PaddleArena::new()
+  for f = 1; f <= 45; f = f + 1 {
+    let dir = if f % 3 == 0 { 1 } else if f % 5 == 0 { -1 } else { 0 }
+    arena.step(dir)
+    fresh.step(dir)
+  }
+  assert_eq(arena.snapshot(), fresh.snapshot())
+  assert_eq(arena.state_hash(), fresh.state_hash())
 }

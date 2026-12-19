@@ -31,7 +31,7 @@ PACKAGES = [
     ("moonbitstack/moongame/spec", "pkg-spec",
      "Shared contracts: frame stages, the fixed-step clock, asset handles, 2D transforms, the plugin registry and the open Plugin trait."),
     ("moonbitstack/moongame/slice", "pkg-slice",
-     "A deterministic playable PaddleArena slice with snapshots, rollback checks and four render backends."),
+     "A deterministic playable PaddleArena slice with lives, game over, restart, snapshots, rollback checks and four render backends."),
     ("moonbitstack/moongame/laws", "pkg-laws",
      "Proof laws for fixed-step bounds, stage ordering, reload generations, plugin counts and non-negative substeps."),
 ]

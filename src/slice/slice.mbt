@@ -12,8 +12,14 @@ pub(all) struct ArenaSnapshot {
   ball_y : Int32
   ball_vx : Int32
   ball_vy : Int32
+  lives : Int32
+  game_over : Bool
   bricks : Array[Bool]
 }
+
+///|
+/// Lives a fresh round starts with; three missed balls end the round.
+let max_lives : Int32 = 3
 
 ///|
 /// Playable 2D arcade slice (`PaddleArena`) rendering identically across SVG,
@@ -32,6 +38,8 @@ pub struct PaddleArena {
   mut ball_y : Int32
   mut ball_vx : Int32
   mut ball_vy : Int32
+  mut lives : Int32
+  mut game_over : Bool
   bricks : Array[Bool]
 }
 
@@ -57,13 +65,20 @@ pub fn PaddleArena::new(
     ball_y: 88,
     ball_vx: 2,
     ball_vy: -2,
+    lives: max_lives,
+    game_over: false,
     bricks,
   }
 }
 
 ///|
 /// Advance one fixed frame (`input_dir`: -1 left, 0 stay, +1 right).
+/// A missed ball costs one of three lives; at zero lives the round ends in a
+/// frozen game-over state until `restart` is called.
 pub fn PaddleArena::step(self : PaddleArena, input_dir : Int32) -> Unit {
+  if self.game_over {
+    return
+  }
   let _ = self.app.step(self.app.time.fixed_dt)
   self.tick += 1
   if input_dir < 0 {
@@ -95,29 +110,57 @@ pub fn PaddleArena::step(self : PaddleArena, input_dir : Int32) -> Unit {
     self.ball_vy = -self.ball_vy
     self.ball_y = self.height - 15
   }
-  // Bottom miss reset
+  // Bottom miss: spend a life, serve again, or end the round at zero.
   if self.ball_y >= self.height - 2 {
+    self.lives -= 1
     self.ball_y = self.height / 2
-    self.ball_vy = -2
+    if self.lives <= 0 {
+      self.lives = 0
+      self.game_over = true
+      self.ball_vx = 0
+      self.ball_vy = 0
+    } else {
+      self.ball_vy = -2
+    }
   }
-  // Brick grid (6 cols x 2 rows at y=16..36)
-  for row = 0; row < 2; row = row + 1 {
-    for col = 0; col < 6; col = col + 1 {
-      let idx = row * 6 + col
-      if self.bricks[idx] {
-        let bx = 10 + col * 24
-        let by = 16 + row * 10
-        if self.ball_x >= bx &&
-          self.ball_x <= bx + 20 &&
-          self.ball_y >= by &&
-          self.ball_y <= by + 8 {
-          self.bricks[idx] = false
-          self.ball_vy = -self.ball_vy
-          self.score += 10
-          break
+  if !self.game_over {
+    // Brick grid (6 cols x 2 rows at y=16..36)
+    for row = 0; row < 2; row = row + 1 {
+      for col = 0; col < 6; col = col + 1 {
+        let idx = row * 6 + col
+        if self.bricks[idx] {
+          let bx = 10 + col * 24
+          let by = 16 + row * 10
+          if self.ball_x >= bx &&
+            self.ball_x <= bx + 20 &&
+            self.ball_y >= by &&
+            self.ball_y <= by + 8 {
+            self.bricks[idx] = false
+            self.ball_vy = -self.ball_vy
+            self.score += 10
+            break
+          }
         }
       }
     }
+  }
+}
+
+///|
+/// Deal a fresh round: three lives, zero score, twelve bricks and the ball
+/// served from the centre. Use it after game over or to reset the arena.
+pub fn PaddleArena::restart(self : PaddleArena) -> Unit {
+  self.tick = 0
+  self.score = 0
+  self.paddle_x = 64
+  self.ball_x = 80
+  self.ball_y = 88
+  self.ball_vx = 2
+  self.ball_vy = -2
+  self.lives = max_lives
+  self.game_over = false
+  for i = 0; i < self.bricks.length(); i = i + 1 {
+    self.bricks[i] = true
   }
 }
 
@@ -132,6 +175,8 @@ pub fn PaddleArena::snapshot(self : PaddleArena) -> ArenaSnapshot {
     ball_y: self.ball_y,
     ball_vx: self.ball_vx,
     ball_vy: self.ball_vy,
+    lives: self.lives,
+    game_over: self.game_over,
     bricks: self.bricks.copy(),
   }
 }
@@ -146,6 +191,8 @@ pub fn PaddleArena::restore(self : PaddleArena, snap : ArenaSnapshot) -> Unit {
   self.ball_y = snap.ball_y
   self.ball_vx = snap.ball_vx
   self.ball_vy = snap.ball_vy
+  self.lives = snap.lives
+  self.game_over = snap.game_over
   for i = 0; i < self.bricks.length() && i < snap.bricks.length(); i = i + 1 {
     self.bricks[i] = snap.bricks[i]
   }
@@ -166,6 +213,8 @@ pub fn PaddleArena::state_hash(self : PaddleArena) -> UInt64 {
   mix(self.ball_y)
   mix(self.ball_vx)
   mix(self.ball_vy)
+  mix(self.lives)
+  mix(if self.game_over { 1 } else { 0 })
   for b in self.bricks {
     mix(if b { 1 } else { 0 })
   }
@@ -227,15 +276,28 @@ pub fn PaddleArena::to_frame(self : PaddleArena) -> @surf_spec.Frame {
     TextRun(
       x=6.0,
       y=10.0,
-      text="SCORE=\{self.score} T=\{self.tick}",
+      text="SCORE=\{self.score} LIVES=\{self.lives} T=\{self.tick}",
       size=10.0,
       font="mono",
       color=paddle_col,
       align=Start,
     ),
   )
+  if self.game_over {
+    draw.push(
+      TextRun(
+        x=80.0,
+        y=64.0,
+        text="GAME OVER",
+        size=14.0,
+        font="mono",
+        color=ball_col,
+        align=Center,
+      ),
+    )
+  }
   let cells = @surf_spec.CellGrid::new(self.cols, self.rows)
-  cells.put_str(0, 0, "SCORE=\{self.score}")
+  cells.put_str(0, 0, "SCORE=\{self.score} L\{self.lives}")
   let px_col = self.paddle_x * self.cols / self.width
   let pw_col = if self.paddle_w * self.cols / self.width > 1 {
     self.paddle_w * self.cols / self.width

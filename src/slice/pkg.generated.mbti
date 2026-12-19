@@ -21,6 +21,8 @@ pub(all) struct ArenaSnapshot {
   ball_y : Int32
   ball_vx : Int32
   ball_vy : Int32
+  lives : Int32
+  game_over : Bool
   bricks : Array[Bool]
 }
 
@@ -38,6 +40,8 @@ pub struct PaddleArena {
   mut ball_y : Int32
   mut ball_vx : Int32
   mut ball_vy : Int32
+  mut lives : Int32
+  mut game_over : Bool
   bricks : Array[Bool]
 }
 pub fn PaddleArena::new(config? : @app.AppConfig) -> Self
@@ -45,6 +49,7 @@ pub fn PaddleArena::render_record(Self) -> String raise @spec.Refused
 pub fn PaddleArena::render_rgba(Self) -> Bytes raise @spec.Refused
 pub fn PaddleArena::render_svg(Self) -> String raise @spec.Refused
 pub fn PaddleArena::render_tty(Self) -> String raise @spec.Refused
+pub fn PaddleArena::restart(Self) -> Unit
 pub fn PaddleArena::restore(Self, ArenaSnapshot) -> Unit
 pub fn PaddleArena::snapshot(Self) -> ArenaSnapshot
 pub fn PaddleArena::state_hash(Self) -> UInt64

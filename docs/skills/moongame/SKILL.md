@@ -80,6 +80,7 @@ test "slice renders four backends" {
   }
   let snap = arena.snapshot()
   assert_eq(snap.tick, 120)
+  assert_eq(snap.lives, 2)
   let svg = arena.render_svg() catch { _ => "" }
   let record = arena.render_record() catch { _ => "" }
   let tty = arena.render_tty() catch { _ => "" }
@@ -91,7 +92,7 @@ test "slice renders four backends" {
 }
 ```
 
-`PaddleArena::step` takes only `-1`, `0` or `1`; `snapshot` and `restore` round-trip the exact state and `state_hash` gives a deterministic checksum.
+`PaddleArena::step` takes only `-1`, `0` or `1`; `snapshot` and `restore` round-trip the exact state, `state_hash` gives a deterministic checksum, and `restart` resets lives, score, bricks and ball after `game_over`.
 
 ## Gotchas
 
@@ -99,4 +100,4 @@ test "slice renders four backends" {
 - `AppConfig::resolve` gives flat arguments priority over the input record by default; pass `wins=Base` to let the record keep its value.
 - `AssetServer::reload` returns `None` for paths that were never loaded; use `load_bytes`, `load_wav` or `load_glb` first.
 - Close `GameSession` and `FramePipeline` through `@moonsync.Closable::close_sync` (or `@moonsync.with_resource`) so their resources flush even on error.
-- `PaddleArena` coordinates are integers on a 160 by 120 grid; input dir is clamped and the ball resets after a miss.
+- `PaddleArena` coordinates are integers on a 160 by 120 grid; input dir is clamped, each missed ball costs one of three lives, three misses freeze the round in `game_over`, and `restart` deals a fresh round.

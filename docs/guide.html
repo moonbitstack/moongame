@@ -343,7 +343,7 @@ println(&quot;closed=\{session.is_closed()} audio=\{audio} commands=\{commands.j
           <span class="chapter-no" aria-hidden="true">09</span>
           <div>
             <h2 data-zh="一块切片，四种后端">Play one slice on four backends</h2>
-            <p class="chapter-desc" data-zh-html="&lt;code&gt;PaddleArena&lt;/code&gt; 是接入同一套 &lt;code&gt;App&lt;/code&gt; 的可玩示例。跑完 120 个确定帧后，快照给出分数与砖块数；同一份逻辑 &lt;code&gt;Frame&lt;/code&gt; 可分别交给 SVG、Record、TTY 与软件 RGBA8888 后端渲染。">PaddleArena is the playable example wired into the same App. After 120 deterministic frames, its snapshot exposes the score and bricks, and the same logical Frame renders through SVG, Record, TTY and the software RGBA8888 backend.</p>
+            <p class="chapter-desc" data-zh-html="&lt;code&gt;PaddleArena&lt;/code&gt; 是接入同一套 &lt;code&gt;App&lt;/code&gt; 的可玩示例。跑完 120 个确定帧后，快照给出分数、生命与砖块数；同一份逻辑 &lt;code&gt;Frame&lt;/code&gt; 可分别交给 SVG、Record、TTY 与软件 RGBA8888 后端渲染。三次接不住球会冻结成 &lt;code&gt;GAME OVER&lt;/code&gt;，由 &lt;code&gt;restart&lt;/code&gt; 重开。">PaddleArena is the playable example wired into the same App. After 120 deterministic frames, its snapshot exposes the score, lives and bricks, and the same logical Frame renders through SVG, Record, TTY and the software RGBA8888 backend. Three missed balls freeze the round in GAME OVER; restart deals a fresh one.</p>
           </div>
         </div>
         <div class="chapter-body">
@@ -360,11 +360,11 @@ let svg = arena.render_svg() catch { _ =&gt; &quot;&quot; }
 let record = arena.render_record() catch { _ =&gt; &quot;&quot; }
 let tty = arena.render_tty() catch { _ =&gt; &quot;&quot; }
 let rgba = arena.render_rgba() catch { _ =&gt; b&quot;&quot; }
-println(&quot;tick=\{snap.tick} score=\{snap.score} bricks=\{bricks} hash=\{arena.state_hash()}&quot;)
+println(&quot;tick=\{snap.tick} score=\{snap.score} lives=\{snap.lives} bricks=\{bricks} hash=\{arena.state_hash()}&quot;)
 println(&quot;svg=\{svg.length()} record=\{record.length()} tty=\{tty.length()} rgba=\{rgba.length()}&quot;)</code></pre>
           </figure>
-          <div class="run-out" id="out-g-09">tick=120 score=20 bricks=10 hash=11955797348973417395
-svg=2931 record=938 tty=665 rgba=76800</div>
+          <div class="run-out" id="out-g-09">tick=120 score=20 lives=2 bricks=10 hash=13187976754244933741
+svg=3225 record=946 tty=690 rgba=76800</div>
         </div>
       </section>
 

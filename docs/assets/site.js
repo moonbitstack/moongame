@@ -582,10 +582,24 @@
       }
     }
 
+    function syncOver() {
+      var over = state.gameOver === true;
+      var card = root.matches && root.matches(".puppet") ? root : $(".puppet", root);
+      if (card) card.classList.toggle("is-over", over);
+      var layer = $(".puppet-over", root);
+      if (layer) layer.setAttribute("aria-hidden", over ? "false" : "true");
+      $$("[data-game-state]", root).forEach(function (el) {
+        el.textContent = over
+          ? (lang === "zh" ? "结束" : "game over")
+          : (lang === "zh" ? "进行中" : "playing");
+      });
+    }
+
     function draw() {
       bindText(root, state);
       updateArm(root, state);
       updateBodies(root, state);
+      syncOver();
       if (view && mode !== "record" && mode !== "tty") {
         var svg = engine("view:svg");
         if (svg && svg !== lastSvg) {
@@ -613,6 +627,10 @@
         steps++;
       }
       if (steps > 0) draw();
+      if (state.gameOver === true) {
+        raf = 0;
+        return;
+      }
       raf = window.requestAnimationFrame(loop);
     }
 
@@ -699,6 +717,7 @@
       btn.addEventListener("click", function () {
         state = JSON.parse(engine("reload"));
         draw();
+        if (state.gameOver !== true) start();
         var target = btn.closest("[data-demo]") || root;
         var assetCard = $("[data-asset-sec]", target) || target;
         assetCard.classList.remove("pulse-ok");
@@ -743,6 +762,12 @@
           }
         }
       });
+    });
+
+    langHooks.push(function () {
+      if (!state) return;
+      bindText(root, state);
+      syncOver();
     });
 
     draw();

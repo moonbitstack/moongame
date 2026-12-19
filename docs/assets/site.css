@@ -1073,6 +1073,9 @@ html[data-theme="dark"] .kicker {
   --ink: #1f2e38;
   --ink-2: #495a64;
   --ink-3: #78858b;
+  --clay: #b57e5b;
+  --clay-2: #93603f;
+  --clay-hi: #d7a988;
   --line: rgba(31, 46, 56, 0.16);
   --line-soft: rgba(31, 46, 56, 0.09);
   --edge: #fdf8ee;
@@ -1210,9 +1213,93 @@ html[data-theme="dark"] .kicker {
   background: linear-gradient(116deg, rgba(255, 255, 255, 0.11), transparent 28%);
 }
 
+.puppet-over {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: radial-gradient(95% 95% at 50% 46%, rgba(9, 14, 22, 0.46), rgba(9, 14, 22, 0.78));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.puppet.is-over .puppet-over {
+  opacity: 1;
+  visibility: visible;
+}
+
+.over-slip {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  min-width: 176px;
+  padding: 12px 20px 11px;
+  color: var(--ink);
+  background: linear-gradient(168deg, #fdf7eb, #f0e2ca);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 10px;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 3px 0 #cdb591,
+    0 16px 26px -12px rgba(0, 0, 0, 0.72);
+  transform: rotate(-1.4deg);
+}
+
+.over-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clay-2);
+}
+
+.over-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+}
+
+.over-score span {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.over-score b {
+  font-family: var(--font-mono);
+  font-size: 1.42rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.over-hint {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.puppet.is-over .live-dot {
+  background: var(--clay);
+  box-shadow: 0 0 0 3px rgba(181, 126, 91, 0.22);
+  animation: none;
+}
+
 .puppet-hud {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin: 11px 0 9px;
 }
@@ -1243,6 +1330,14 @@ html[data-theme="dark"] .kicker {
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
+}
+
+.ticket--lives b {
+  color: var(--clay-2);
+}
+
+.puppet.is-over .ticket--lives b {
+  color: #a33f2c;
 }
 
 .puppet-ctl {

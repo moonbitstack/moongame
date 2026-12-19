@@ -225,6 +225,8 @@ def check_pages(errors, docs):
                 errors.append(f"{name}: no live demo root")
             if 'data-live-view' not in raw:
                 errors.append(f"{name}: no live view target")
+            if 'data-bind="lives"' not in raw or "puppet-over" not in raw:
+                errors.append(f"{name}: live card lacks the lives counter or game-over slip")
         if "localStorage" in raw:
             errors.append(f"{name}: localStorage is forbidden; use sessionStorage")
 
@@ -267,7 +269,7 @@ def check_index(errors, docs):
         errors.append("index.html: expected three frame specimens")
     if 'id="layer-detail"' not in raw:
         errors.append("index.html: layer detail panel is missing")
-    for bind in ("tick", "score", "assetGen"):
+    for bind in ("tick", "score", "lives", "assetGen"):
         if f'data-bind="{bind}"' not in raw:
             errors.append(f"index.html: live card bind {bind} is missing")
     if "standee" not in raw or "assets/rabbit.svg" not in raw:
@@ -347,6 +349,8 @@ def check_js(errors):
         "LAYERS",
         "data-dir",
         "data-backend-tab",
+        "gameOver",
+        "is-over",
     ):
         if needle not in js:
             errors.append(f"js: missing {needle!r}")
