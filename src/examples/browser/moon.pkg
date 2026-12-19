@@ -1,0 +1,13 @@
+import {
+  "moonbitlang/core/math",
+  "moonbitstack/moongame/app",
+  "moonbitstack/moongame/slice",
+  "moonbitstack/moongame/spec",
+  "moonbitstack/moonskel",
+}
+
+pkgtype(kind: "executable")
+
+// Browser glue only: exposes the engine demo on globalThis for the docs site.
+
+supported_targets = "js"
