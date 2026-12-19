@@ -120,9 +120,9 @@ def check_css(errors):
     m = re.search(r"\.topbar\s*\{([^}]*)\}", css, re.S)
     if not m or "width: 100vw" not in m.group(1):
         errors.append("css: .topbar must span 100vw")
-    m = re.search(r"html\s*\{([^}]*)\}", css, re.S)
-    if not m or "scrollbar-width: none" not in m.group(1):
-        errors.append("css: html must hide the native scrollbar without reserving space")
+    m_fb = re.search(r"@supports not selector\(::-webkit-scrollbar\)\s*\{([^}]*\{[^}]*\}[^}]*)\}", css, re.S)
+    if not m_fb or "scrollbar-width: none" not in m_fb.group(1):
+        errors.append("css: @supports not selector(::-webkit-scrollbar) must hide the native html scrollbar")
     for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
         if re.search(r"border-(left|top)\s*:\s*\d+px solid\s+(?!transparent)", body) and "border-radius" in body:
             errors.append(f"css: {selector.strip()[:40]} mixes a single-side bar with a radius")
