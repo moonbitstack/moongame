@@ -214,10 +214,10 @@ def main():
             ident = f'{anchor_slug}-{slug(entry["key"] or ("impl-" + str(index)))}'
             escaped_sig = html.escape(entry["text"], quote=False)
             rows.append(
-                f'        <div class="decl" id="{ident}">\n'
+                f'        <article class="decl" id="{ident}">\n'
                 f'          <pre class="sig" data-nocheck><code>{escaped_sig}</code></pre>\n'
                 f'          {prose(doc)}\n'
-                f'        </div>'
+                f'        </article>'
             )
         short = pkg.split("/", 1)[1] if "/" in pkg else "moongame"
         nav.append(
@@ -225,13 +225,14 @@ def main():
         )
         sections.append(
             f'    <section class="pkg" id="{anchor_slug}">\n'
-            f'      <div class="pkg-hd">\n'
+            f'      <div class="pkg-head">\n'
             f'        <h2>{html.escape(short)}</h2>\n'
             f'        <span class="pkg-count">{len(entries)} declarations</span>\n'
             f'      </div>\n'
             f'      <p class="pkg-intro">{html.escape(intro)}</p>\n'
+            f'      <div class="decls">\n'
             + "\n".join(rows)
-            + "\n    </section>"
+            + "\n      </div>\n    </section>"
         )
 
     tests = count_tests()
@@ -255,7 +256,7 @@ def main():
         marker for marker in ("<!-- PKG_COUNT -->", "<!-- ITEM_COUNT -->", "<!-- TEST_COUNT -->", "<!-- PKG_NAV -->", "<!-- GENERATED_API -->")
         if marker in out_html
     ]
-    row_count = out_html.count('<div class="decl"')
+    row_count = out_html.count('<article class="decl"')
     if leftovers or row_count != total_items:
         print(
             f"api.html is incomplete: {len(leftovers)} unexpanded markers, {row_count}/{total_items} rows",

@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moongame — a layered game engine assembly for MoonBit</title>
-<meta name="description" content="moongame is a cross-platform 2D and 3D game engine assembly layer in MoonBit: fixed-step loop, plugins, scene graph, physics, hot-reload assets, rollback and four render backends.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%236d8899' stroke='%23f6efe3' stroke-width='5' stroke-linejoin='round' d='M64 117C47 108 22 94 13 69C9 55 16 43 21 25L24 8C24.5 4 29 3.4 33 7C42 18 52 26 64 29C76 26 86 18 95 7C99 3.4 103.5 4 104 8L107 25C112 43 119 55 115 69C106 94 81 108 64 117Z'/%3E%3Cpath fill='none' stroke='%232a353e' stroke-width='4' stroke-linecap='round' d='M35 58C40 65 50 65 55 57M73 57C78 65 88 65 93 58'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="moongame is a cross-platform 2D and 3D game engine assembly layer for MoonBit: fixed-step loop, plugins, scene graph, 2D physics, hot-reload assets, rollback and four render backends.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='58' fill='%2338576a'/%3E%3Ccircle cx='64' cy='60' r='37' fill='%23f2e1c2'/%3E%3Cg fill='%232c4757' stroke='%23fbf4e6' stroke-width='4' stroke-linejoin='round'%3E%3Cellipse cx='70' cy='79' rx='13' ry='11'/%3E%3Ccircle cx='58' cy='68' r='10'/%3E%3Cpath d='M51 62C47.5 51 45.5 40 49.5 33.5 54 29.5 58.5 36 59.5 44 60.5 51 60.5 57 59.5 63Z'/%3E%3Cpath d='M61 61C62 49 65.5 37 70.5 33 75 31 77.5 37 75.5 44 72.5 52 69.5 58 66 63Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 <script>
+document.documentElement.classList.add("js");
 (function () {
   try {
     var s = window.sessionStorage;
     var theme = s.getItem("mg-theme") || "system";
     var tz = s.getItem("mg-tz") || "";
+    var lang = s.getItem("mg-lang");
+    if (["system", "light", "dark", "scheduled"].indexOf(theme) < 0) theme = "system";
     if (tz) {
       try { new Intl.DateTimeFormat("en", { timeZone: tz }).format(new Date()); } catch (e) { tz = ""; }
     }
     var resolved;
-    if (theme === "light" || theme === "dark") {
-      resolved = theme;
-    } else if (theme === "scheduled") {
+    if (theme === "light" || theme === "dark") resolved = theme;
+    else if (theme === "scheduled") {
       try {
         var h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: tz || undefined, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
         resolved = h >= 7 && h < 19 ? "light" : "dark";
@@ -31,12 +31,10 @@
       resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     document.documentElement.setAttribute("data-theme", resolved);
-    var lang = s.getItem("mg-lang");
     if (!lang) {
       var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
       lang = String(nav).toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
     }
-    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
     window.__mgBoot = { theme: theme, tz: tz, lang: lang };
   } catch (e) {
     window.__mgBoot = { theme: "system", tz: "", lang: "en" };
@@ -46,58 +44,56 @@
 </head>
 <body>
 <a class="skip-link" href="#main" data-zh="跳到正文">Skip to content</a>
+<div class="scroll-rail" aria-hidden="true"><div class="scroll-thumb"></div></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="moongame home">
-    <img src="assets/logo.svg" alt="" width="36" height="36">
-    <span class="brand-word">moongame</span>
-  </a>
-  <nav class="topnav" aria-label="Primary">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="moongame home">
+      <img src="assets/logo.svg" width="34" height="34" alt="">
+      <span class="brand-name">moongame</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
     <a href="index.html" aria-current="page" data-zh="首页">Home</a>
     <a href="guide.html" data-zh="指南">Guide</a>
     <a href="api.html" data-zh="API 参考">API</a>
     <a href="showcase.html" data-zh="实机演示">Showcase</a>
-  </nav>
-  <div class="top-actions">
-    <button class="chip-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
-    <button class="knot-btn" id="settings-toggle" type="button" aria-controls="settings-drawer" aria-expanded="false" aria-label="Theme and time zone settings">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c1.7 2.6 1.7 5.1 0 7.7 2.6-1.7 5.1-1.7 7.7 0-2.6 1.7-5.1 1.7-7.7 0 1.7 2.6 1.7 5.1 0 7.7-1.7-2.6-1.7-5.1 0-7.7-2.6 1.7-5.1 1.7-7.7 0 2.6-1.7 5.1-1.7 7.7 0-1.7-2.6-1.7-5.1 0-7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
-    </button>
-    <a class="gh-link" href="https://github.com/moonbitstack/moongame" rel="noopener" aria-label="moongame on GitHub">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      <span>GitHub</span>
-    </a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+      <button class="icon-btn" id="settings-toggle" type="button" aria-controls="settings-drawer" aria-expanded="false" aria-label="Paper settings: theme and time zone"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14.8 4.2a7.6 7.6 0 1 0 5 12.8A8.8 8.8 0 0 1 14.8 4.2Z"/><path d="M18.4 5.2v3M16.9 6.7h3"/></svg></button>
+      <a class="gh-link" href="https://github.com/moonbitstack/moongame" rel="noopener" aria-label="moongame on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+    </div>
   </div>
 </header>
 
+<div class="drawer-veil" id="drawer-veil"></div>
 <aside class="drawer" id="settings-drawer" aria-hidden="true" aria-label="Display settings">
-  <div class="drawer-card sheet">
+  <div class="drawer-sheet">
     <div class="drawer-head">
-      <h2 data-zh="纸面设置">Paper settings</h2>
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close settings">×</button>
+      <div>
+        <p class="kicker" data-zh="纸面设置">Paper settings</p>
+        <h2 data-zh="选择这一页的纸面与语言">Dusk, paper and tongue</h2>
+      </div>
+      <button class="icon-x" id="drawer-close" type="button" aria-label="Close settings"><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
     </div>
     <fieldset class="field">
       <legend data-zh="主题">Theme</legend>
-      <div class="theme-tabs">
-        <button class="theme-tab" type="button" data-theme-opt="system" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
-          <span data-zh="跟随系统">System</span>
+      <div class="theme-grid">
+        <button class="theme-opt" type="button" data-theme-opt="system" aria-pressed="true">
+          <span class="swatch swatch--system" aria-hidden="true"></span><span data-zh="跟随系统">System</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="light" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
-          <span data-zh="浅色纸面">Light</span>
+        <button class="theme-opt" type="button" data-theme-opt="light" aria-pressed="false">
+          <span class="swatch swatch--light" aria-hidden="true"></span><span data-zh="浅色纸面">Light</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="dark" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7l8-3 8 3-8 3-8-3Z"/><path d="M4 12l8 3 8-3M4 17l8 3 8-3"/></svg>
-          <span data-zh="深色纸面">Dark</span>
+        <button class="theme-opt" type="button" data-theme-opt="dark" aria-pressed="false">
+          <span class="swatch swatch--dark" aria-hidden="true"></span><span data-zh="深色纸面">Dark</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="scheduled" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 2"/></svg>
-          <span data-zh="昼夜间轮换">Scheduled</span>
+        <button class="theme-opt" type="button" data-theme-opt="scheduled" aria-pressed="false">
+          <span class="swatch swatch--scheduled" aria-hidden="true"></span><span data-zh="昼夜轮换">Scheduled</span>
         </button>
       </div>
     </fieldset>
     <fieldset class="field">
-      <legend data-zh="IANA 时区">IANA time zone</legend>
+      <legend data-zh="IANA 时区（按本地时间切换昼夜）">IANA time zone</legend>
       <input class="tz-input" id="tz-input" name="tz" type="text" list="tz-list" autocomplete="off" spellcheck="false" aria-describedby="tz-status">
       <datalist id="tz-list">
         <option value="UTC"></option>
@@ -117,319 +113,465 @@
     </fieldset>
     <fieldset class="field">
       <legend data-zh="语言">Language</legend>
-      <div class="lang-tabs">
-        <button class="lang-tab" type="button" data-lang-opt="en" aria-pressed="false">English</button>
-        <button class="lang-tab" type="button" data-lang-opt="zh" aria-pressed="false">中文</button>
+      <div class="lang-grid">
+        <button class="lang-opt" type="button" data-lang-opt="en" aria-pressed="false">English</button>
+        <button class="lang-opt" type="button" data-lang-opt="zh" aria-pressed="false">中文</button>
       </div>
     </fieldset>
-    <p class="drawer-foot" data-zh="主题与语言选择只保留在此次浏览会话中；时区按浏览器支持的 IANA 名称解析。">Theme and language choices last for this browsing session; the time zone is resolved through the IANA database in your browser.</p>
+    <p class="drawer-note" data-zh="主题、时区与语言只保留在这次浏览会话中；时区按浏览器支持的 IANA 名称解析。">Theme, time zone and language last for this browsing session; the zone is resolved through the IANA database in your browser.</p>
   </div>
 </aside>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="theatre" aria-hidden="true">
-    <div class="wash"></div>
-    <div class="cloud-field" data-parallax="0.6">
-      <span class="puff" style="--w:250px;left:-88px;top:70px;--c:var(--dust-deep);--rot:-9deg;--delay:-2s"></span>
-      <span class="puff" style="--w:188px;left:-52px;top:150px;--c:var(--sand);--rot:6deg;--delay:-4s"></span>
-      <span class="puff" style="--w:128px;left:36px;top:112px;--c:var(--card);--rot:-4deg;--delay:-6s"></span>
-      <span class="puff" style="--w:210px;left:-96px;top:300px;--c:var(--dust);--rot:10deg;--delay:-1s"></span>
-      <span class="puff" style="--w:150px;left:-22px;top:392px;--c:var(--sand-2);--rot:-7deg;--delay:-5s"></span>
-      <span class="puff" style="--w:120px;left:48px;top:468px;--c:var(--moss);--rot:3deg;--delay:-3s"></span>
-      <span class="puff" style="--w:270px;right:-98px;top:84px;--c:var(--dust);--rot:9deg;--delay:-3s"></span>
-      <span class="puff" style="--w:196px;right:-58px;top:168px;--c:var(--sand-2);--rot:-6deg;--delay:-5s"></span>
-      <span class="puff" style="--w:136px;right:44px;top:124px;--c:var(--card-2);--rot:4deg;--delay:-1s"></span>
-      <span class="puff" style="--w:220px;right:-92px;top:320px;--c:var(--dust-2);--rot:-10deg;--delay:-6s"></span>
-      <span class="puff" style="--w:156px;right:-24px;top:420px;--c:var(--sand);--rot:7deg;--delay:-2s"></span>
-      <span class="puff" style="--w:118px;right:52px;top:486px;--c:var(--dust-deep);--rot:-3deg;--delay:-4s"></span>
-    </div>
-    <div class="scallop scallop--top" style="--c:var(--dust-deep);--b:34px;height:84px;top:0"></div>
-    <div class="scallop scallop--top" style="--c:var(--dust);--b:28px;height:74px;top:38px"></div>
-    <div class="scallop scallop--top" style="--c:var(--sand-2);--b:24px;height:64px;top:70px"></div>
-    <div class="scallop scallop--top" style="--c:var(--card-2);--b:20px;height:56px;top:98px"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--dust-deep);--b:34px;height:104px;bottom:0"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--dust);--b:30px;height:98px;bottom:28px"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--sand);--b:26px;height:88px;bottom:58px"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--card-2);--b:22px;height:76px;bottom:86px"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <p class="eyebrow" data-zh="MoonBit · 2D 与 3D 游戏引擎总装层">MoonBit · 2D &amp; 3D game engine assembly</p>
-      <h1 data-zh-html="把游戏的每一层，<em>裁成刚好契合。</em>">Every layer of your game, <em>cut to fit.</em></h1>
-      <p class="lede" data-zh="moongame 是面向 MoonBit 的跨平台游戏引擎总装层。一个 App 把定步长循环、插件阶段、场景层级、2D 物理、资源热重载、回滚与渲染拼成一个可玩的整体。">moongame is a cross-platform game engine assembly layer for MoonBit. One <code>App</code> stitches the fixed-step loop, plugin stages, scene graph, 2D physics, hot-reload assets, rollback and rendering into a single playable whole.</p>
-      <div class="cta-row">
-        <a class="btn btn--solid" href="guide.html">
-          <span data-zh="读指南">Read the guide</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg>
-        </a>
-        <a class="btn" href="showcase.html">
-          <span data-zh="在浏览器里拉动纸偶">Play the live card</span>
-        </a>
+<section class="stage hero" id="top">
+  <img class="stage-ink" src="assets/stage-ink.svg" alt="">
+  <div class="stage-veil" aria-hidden="true"></div>
+  <img class="bank bank-tl" src="assets/stage-cloud-tl.svg" alt="" data-depth="0.35">
+  <img class="bank bank-tr" src="assets/stage-cloud-tr.svg" alt="" data-depth="0.25">
+  <img class="bank bank-bl" src="assets/stage-cloud-bl.svg" alt="" data-depth="0.2">
+  <img class="bank bank-br" src="assets/stage-cloud-br.svg" alt="" data-depth="0.3">
+  <img class="stage-waves" src="assets/stage-waves.svg" alt="">
+  <div class="stage-content">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker" data-zh="MoonBit · 2D / 3D 游戏引擎总装层">MoonBit · 2D / 3D engine assembly</p>
+        <h1 class="hero-title" data-zh-html="把游戏的每一层，<em>裁成刚好契合。</em>">Every layer of your game, <em>cut to fit.</em></h1>
+        <p class="hero-lede" data-zh="moongame 是面向 MoonBit 的跨平台游戏引擎总装层。一个 App 把定步长循环、插件阶段、场景层级、2D 物理、资源热重载、回滚会话与渲染拼成一个可玩的整体。">moongame is a cross-platform game engine assembly layer for MoonBit. One <code>App</code> stitches the fixed-step loop, plugin stages, scene graph, 2D physics, hot-reload assets, rollback and rendering into a single playable whole.</p>
+        <div class="hero-cta">
+          <a class="btn btn--clay" href="guide.html"><span data-zh="阅读指南">Read the guide</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+          <a class="btn btn--ghost" href="showcase.html"><span data-zh="在浏览器里玩活体卡片">Play the live card</span></a>
+        </div>
+        <ul class="hero-stats">
+          <li><b data-stat="packages">8</b><span data-zh="个包">packages</span></li>
+          <li><b data-stat="declarations">84</b><span data-zh="条公开声明">public declarations</span></li>
+          <li><b data-stat="tests">34</b><span data-zh="每后端测试">tests per backend</span></li>
+          <li><b data-stat="targets">4</b><span data-zh="个编译目标">compile targets</span></li>
+        </ul>
       </div>
-      <ul class="hero-facts">
-        <li><b data-stat="packages">8</b><span data-zh="个包">packages</span></li>
-        <li><b data-stat="declarations">—</b><span data-zh="个公开声明">public declarations</span></li>
-        <li><b data-stat="tests">—</b><span data-zh="个测试 / 后端">tests per backend</span></li>
-        <li><b data-stat="targets">4</b><span data-zh="个编译目标">compile targets</span></li>
+      <div class="hero-art">
+        <article class="puppet live-card" data-demo="hero" tabindex="0" aria-label="Live moongame card: a PaddleArena game rendered by the real library compiled to JavaScript">
+          <span class="puppet-back puppet-back--blue" aria-hidden="true"></span>
+          <span class="puppet-back puppet-back--sand" aria-hidden="true"></span>
+          <div class="puppet-face">
+            <div class="puppet-bar">
+              <span>Live</span><i class="live-dot" aria-hidden="true"></i>
+              <span data-zh="纸偶剧场">Paper puppet theatre</span>
+              <span class="puppet-api">mgDemo()</span>
+            </div>
+            <div class="puppet-screen">
+              <div class="screen-live" data-live-view aria-hidden="true"></div>
+            </div>
+            <div class="puppet-hud" aria-live="off">
+              <span class="ticket"><span>tick</span><b data-bind="tick">0</b></span>
+              <span class="ticket"><span>score</span><b data-bind="score">0</b></span>
+              <span class="ticket"><span data-zh="bricks">bricks</span><b data-bind="bricks">12</b></span>
+              <span class="ticket"><span>gen</span><b data-bind="assetGen">1</b></span>
+            </div>
+            <div class="puppet-ctl">
+              <button class="ctl" type="button" data-dir="-1" aria-label="Move paddle left"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 3.6 5.4 8l4.4 4.4"/></svg></button>
+              <button class="ctl" type="button" data-dir="1" aria-label="Move paddle right"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.6 10.6 8l-4.4 4.4"/></svg></button>
+              <button class="ctl ctl--toggle" type="button" data-action="auto" aria-pressed="true">
+                <i class="dot" aria-hidden="true"></i><span data-auto-label data-zh="自动操控：开">Auto play: on</span>
+              </button>
+              <button class="ctl" type="button" data-action="reload" data-zh="热重载资源">Reload asset</button>
+            </div>
+            <p class="puppet-note" data-zh-html="真实的 <code>PaddleArena</code> 已编译为 JavaScript —— 画面里的每一帧都由库渲染。">A real <code>PaddleArena</code> compiled to JavaScript — every frame on screen is rendered by the library.</p>
+            <p class="engine-warn" data-engine-warn hidden>Build the browser engine with <code>moon build --target js --release src/examples/browser</code> and copy the bundle to <code>docs/engine/moongame.js</code>.</p>
+          </div>
+          <img class="standee" src="assets/rabbit.svg" alt="" width="186" height="226">
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="layers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker" data-zh="层叠结构">The assembly</p>
+      <h2 data-zh-html="八张纸，叠成一个 <em>App</em>。">Eight sheets, stacked into one <em>App</em>.</h2>
+      <p class="lede" data-zh="每个包只负责引擎的一层。在右侧的纸叠里抽出一张，看看这一层裁进了什么——从入口一直到证明律。">Every package owns one layer of the engine. Pull a sheet from the stack to open what was cut into it — from the facade down to the proof laws.</p>
+    </div>
+    <div class="stack-layout">
+      <div class="stack-info rv">
+        <ol class="layer-list" role="tablist" aria-label="Packages">
+          <li><button class="layer-tab" type="button" role="tab" data-layer="0" aria-selected="true"><span class="no">01</span><span class="pkg">moongame</span><span class="role" data-zh="入口">Facade</span></button></li>
+          <li><button class="layer-tab" type="button" role="tab" data-layer="1" aria-selected="false"><span class="no">02</span><span class="pkg">moongame/app</span><span class="role" data-zh="总装 · 循环">Assembly · loop</span></button></li>
+          <li><button class="layer-tab" type="button" role="tab" data-layer="2" aria-selected="false"><span class="no">03</span><span class="pkg">moongame/scene</span><span class="role" data-zh="场景图">Scene graph</span></button></li>
+          <li><button class="layer-tab" type="button" role="tab" data-layer="3" aria-selected="false"><span class="no">04</span><span class="pkg">moongame/asset</span><span class="role" data-zh="热重载">Hot reload</span></button></li>
+          <li><button class="layer-tab" type="button" role="tab" data-layer="4" aria-selected="false"><span class="no">05</span><span class="pkg">moongame/phys</span><span class="role" data-zh="物理">Physics</span></button></li>
+          <li><button class="layer-tab" type="button" role="tab" data-layer="5" aria-selected="false"><span class="no">06</span><span class="pkg">moongame/spec</span><span class="role" data-zh="契约">Contracts</span></button></li>
+          <li><button class="layer-tab" type="button" role="tab" data-layer="6" aria-selected="false"><span class="no">07</span><span class="pkg">moongame/slice</span><span class="role" data-zh="可玩切片">Playable slice</span></button></li>
+          <li><button class="layer-tab" type="button" role="tab" data-layer="7" aria-selected="false"><span class="no">08</span><span class="pkg">moongame/laws</span><span class="role" data-zh="证明律">Proof laws</span></button></li>
+        </ol>
+        <div class="layer-detail sheet" id="layer-detail" aria-live="polite">
+          <div class="ld-meta"><span class="ld-name">moongame</span><span class="ld-role">Facade</span></div>
+          <p class="ld-desc">One import for the whole engine. new_app hands you an empty shell; default_app preloads the core, physics, audio and rollback plugins so the first step already runs a full frame.</p>
+          <a class="ld-link" href="api.html#pkg-root"><span data-zh="查看这一层的 API">Open this layer in the API</span> <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+      <div class="stack-stage rv">
+<svg class="stack-svg" viewBox="0 0 560 640" role="group" aria-label="Exploded stack of the eight moongame packages">
+<defs>
+<linearGradient id="sg-0" x1="104" y1="46" x2="456" y2="222" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#dead87"/><stop offset="0.55" stop-color="#c88f69"/><stop offset="1" stop-color="#a56d4c"/></linearGradient>
+<linearGradient id="sg-1" x1="104" y1="104" x2="456" y2="280" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#83a5b7"/><stop offset="0.55" stop-color="#608194"/><stop offset="1" stop-color="#446478"/></linearGradient>
+<linearGradient id="sg-2" x1="104" y1="162" x2="456" y2="338" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e8cfa6"/><stop offset="0.55" stop-color="#d2b186"/><stop offset="1" stop-color="#b28e62"/></linearGradient>
+<linearGradient id="sg-3" x1="104" y1="220" x2="456" y2="396" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b3c3aa"/><stop offset="0.55" stop-color="#96a78d"/><stop offset="1" stop-color="#788a70"/></linearGradient>
+<linearGradient id="sg-4" x1="104" y1="278" x2="456" y2="454" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b1c9d6"/><stop offset="0.55" stop-color="#8eaabb"/><stop offset="1" stop-color="#6c899b"/></linearGradient>
+<linearGradient id="sg-5" x1="104" y1="336" x2="456" y2="512" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f5e9d2"/><stop offset="0.55" stop-color="#e6d4b4"/><stop offset="1" stop-color="#cfb891"/></linearGradient>
+<linearGradient id="sg-6" x1="104" y1="394" x2="456" y2="570" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e5c4b5"/><stop offset="0.55" stop-color="#d0a696"/><stop offset="1" stop-color="#b38473"/></linearGradient>
+<linearGradient id="sg-7" x1="104" y1="452" x2="456" y2="628" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5b7d90"/><stop offset="0.55" stop-color="#3d5a6b"/><stop offset="1" stop-color="#2a4252"/></linearGradient>
+<filter id="slabShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#1e140c" flood-opacity="0.30"/></filter>
+</defs>
+<ellipse cx="280" cy="262" rx="196" ry="94" fill="#3a2a1a" opacity="0.06"/>
+<g class="slab" data-layer="0">
+  <title>moongame — layer 01</title>
+  <path d="M 266.6 52.7 Q 280.0 46.0 293.4 52.7 L 442.6 127.3 Q 456.0 134.0 442.6 140.7 L 293.4 215.3 Q 280.0 222.0 266.6 215.3 L 117.4 140.7 Q 104.0 134.0 117.4 127.3 Z" transform="translate(0,15)" fill="#845539"/>
+  <path d="M 266.6 52.7 Q 280.0 46.0 293.4 52.7 L 442.6 127.3 Q 456.0 134.0 442.6 140.7 L 293.4 215.3 Q 280.0 222.0 266.6 215.3 L 117.4 140.7 Q 104.0 134.0 117.4 127.3 Z" fill="#a56d4c" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 52.7 Q 280.0 46.0 293.4 52.7 L 442.6 127.3 Q 456.0 134.0 442.6 140.7 L 293.4 215.3 Q 280.0 222.0 266.6 215.3 L 117.4 140.7 Q 104.0 134.0 117.4 127.3 Z" fill="url(#sg-0)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 134)" fill="#fdf5e8">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">01</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">moongame</text>
+  </g>
+</g>
+<g class="slab" data-layer="1">
+  <title>app — layer 02</title>
+  <path d="M 266.6 110.7 Q 280.0 104.0 293.4 110.7 L 442.6 185.3 Q 456.0 192.0 442.6 198.7 L 293.4 273.3 Q 280.0 280.0 266.6 273.3 L 117.4 198.7 Q 104.0 192.0 117.4 185.3 Z" transform="translate(0,15)" fill="#314f61"/>
+  <path d="M 266.6 110.7 Q 280.0 104.0 293.4 110.7 L 442.6 185.3 Q 456.0 192.0 442.6 198.7 L 293.4 273.3 Q 280.0 280.0 266.6 273.3 L 117.4 198.7 Q 104.0 192.0 117.4 185.3 Z" fill="#446478" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 110.7 Q 280.0 104.0 293.4 110.7 L 442.6 185.3 Q 456.0 192.0 442.6 198.7 L 293.4 273.3 Q 280.0 280.0 266.6 273.3 L 117.4 198.7 Q 104.0 192.0 117.4 185.3 Z" fill="url(#sg-1)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 192)" fill="#fbf3e3">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">02</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">app</text>
+  </g>
+</g>
+<g class="slab" data-layer="2">
+  <title>scene — layer 03</title>
+  <path d="M 266.6 168.7 Q 280.0 162.0 293.4 168.7 L 442.6 243.3 Q 456.0 250.0 442.6 256.7 L 293.4 331.3 Q 280.0 338.0 266.6 331.3 L 117.4 256.7 Q 104.0 250.0 117.4 243.3 Z" transform="translate(0,15)" fill="#8f6e49"/>
+  <path d="M 266.6 168.7 Q 280.0 162.0 293.4 168.7 L 442.6 243.3 Q 456.0 250.0 442.6 256.7 L 293.4 331.3 Q 280.0 338.0 266.6 331.3 L 117.4 256.7 Q 104.0 250.0 117.4 243.3 Z" fill="#b28e62" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 168.7 Q 280.0 162.0 293.4 168.7 L 442.6 243.3 Q 456.0 250.0 442.6 256.7 L 293.4 331.3 Q 280.0 338.0 266.6 331.3 L 117.4 256.7 Q 104.0 250.0 117.4 243.3 Z" fill="url(#sg-2)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 250)" fill="#22313b">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">03</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">scene</text>
+  </g>
+</g>
+<g class="slab" data-layer="3">
+  <title>asset — layer 04</title>
+  <path d="M 266.6 226.7 Q 280.0 220.0 293.4 226.7 L 442.6 301.3 Q 456.0 308.0 442.6 314.7 L 293.4 389.3 Q 280.0 396.0 266.6 389.3 L 117.4 314.7 Q 104.0 308.0 117.4 301.3 Z" transform="translate(0,15)" fill="#5c6e57"/>
+  <path d="M 266.6 226.7 Q 280.0 220.0 293.4 226.7 L 442.6 301.3 Q 456.0 308.0 442.6 314.7 L 293.4 389.3 Q 280.0 396.0 266.6 389.3 L 117.4 314.7 Q 104.0 308.0 117.4 301.3 Z" fill="#788a70" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 226.7 Q 280.0 220.0 293.4 226.7 L 442.6 301.3 Q 456.0 308.0 442.6 314.7 L 293.4 389.3 Q 280.0 396.0 266.6 389.3 L 117.4 314.7 Q 104.0 308.0 117.4 301.3 Z" fill="url(#sg-3)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 308)" fill="#1d2b33">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">04</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">asset</text>
+  </g>
+</g>
+<g class="slab" data-layer="4">
+  <title>phys — layer 05</title>
+  <path d="M 266.6 284.7 Q 280.0 278.0 293.4 284.7 L 442.6 359.3 Q 456.0 366.0 442.6 372.7 L 293.4 447.3 Q 280.0 454.0 266.6 447.3 L 117.4 372.7 Q 104.0 366.0 117.4 359.3 Z" transform="translate(0,15)" fill="#506c7d"/>
+  <path d="M 266.6 284.7 Q 280.0 278.0 293.4 284.7 L 442.6 359.3 Q 456.0 366.0 442.6 372.7 L 293.4 447.3 Q 280.0 454.0 266.6 447.3 L 117.4 372.7 Q 104.0 366.0 117.4 359.3 Z" fill="#6c899b" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 284.7 Q 280.0 278.0 293.4 284.7 L 442.6 359.3 Q 456.0 366.0 442.6 372.7 L 293.4 447.3 Q 280.0 454.0 266.6 447.3 L 117.4 372.7 Q 104.0 366.0 117.4 359.3 Z" fill="url(#sg-4)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 366)" fill="#1b2a33">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">05</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">phys</text>
+  </g>
+</g>
+<g class="slab" data-layer="5">
+  <title>spec — layer 06</title>
+  <path d="M 266.6 342.7 Q 280.0 336.0 293.4 342.7 L 442.6 417.3 Q 456.0 424.0 442.6 430.7 L 293.4 505.3 Q 280.0 512.0 266.6 505.3 L 117.4 430.7 Q 104.0 424.0 117.4 417.3 Z" transform="translate(0,15)" fill="#a58d68"/>
+  <path d="M 266.6 342.7 Q 280.0 336.0 293.4 342.7 L 442.6 417.3 Q 456.0 424.0 442.6 430.7 L 293.4 505.3 Q 280.0 512.0 266.6 505.3 L 117.4 430.7 Q 104.0 424.0 117.4 417.3 Z" fill="#cfb891" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 342.7 Q 280.0 336.0 293.4 342.7 L 442.6 417.3 Q 456.0 424.0 442.6 430.7 L 293.4 505.3 Q 280.0 512.0 266.6 505.3 L 117.4 430.7 Q 104.0 424.0 117.4 417.3 Z" fill="url(#sg-5)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 424)" fill="#22313b">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">06</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">spec</text>
+  </g>
+</g>
+<g class="slab" data-layer="6">
+  <title>slice — layer 07</title>
+  <path d="M 266.6 400.7 Q 280.0 394.0 293.4 400.7 L 442.6 475.3 Q 456.0 482.0 442.6 488.7 L 293.4 563.3 Q 280.0 570.0 266.6 563.3 L 117.4 488.7 Q 104.0 482.0 117.4 475.3 Z" transform="translate(0,15)" fill="#8d6353"/>
+  <path d="M 266.6 400.7 Q 280.0 394.0 293.4 400.7 L 442.6 475.3 Q 456.0 482.0 442.6 488.7 L 293.4 563.3 Q 280.0 570.0 266.6 563.3 L 117.4 488.7 Q 104.0 482.0 117.4 475.3 Z" fill="#b38473" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 400.7 Q 280.0 394.0 293.4 400.7 L 442.6 475.3 Q 456.0 482.0 442.6 488.7 L 293.4 563.3 Q 280.0 570.0 266.6 563.3 L 117.4 488.7 Q 104.0 482.0 117.4 475.3 Z" fill="url(#sg-6)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 482)" fill="#2a1e19">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">07</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">slice</text>
+  </g>
+</g>
+<g class="slab" data-layer="7">
+  <title>laws — layer 08</title>
+  <path d="M 266.6 458.7 Q 280.0 452.0 293.4 458.7 L 442.6 533.3 Q 456.0 540.0 442.6 546.7 L 293.4 621.3 Q 280.0 628.0 266.6 621.3 L 117.4 546.7 Q 104.0 540.0 117.4 533.3 Z" transform="translate(0,15)" fill="#1b2e3a"/>
+  <path d="M 266.6 458.7 Q 280.0 452.0 293.4 458.7 L 442.6 533.3 Q 456.0 540.0 442.6 546.7 L 293.4 621.3 Q 280.0 628.0 266.6 621.3 L 117.4 546.7 Q 104.0 540.0 117.4 533.3 Z" fill="#2a4252" opacity="0.55" transform="translate(0,19)"/>
+  <path class="slab-face" d="M 266.6 458.7 Q 280.0 452.0 293.4 458.7 L 442.6 533.3 Q 456.0 540.0 442.6 546.7 L 293.4 621.3 Q 280.0 628.0 266.6 621.3 L 117.4 546.7 Q 104.0 540.0 117.4 533.3 Z" fill="url(#sg-7)" stroke="rgba(255,250,240,0.42)" stroke-width="1.2"/>
+  <g transform="matrix(0.60 0.30 -0.60 0.30 280 540)" fill="#f4ecdb">
+    <text x="-112" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="17" font-weight="600" opacity="0.62">08</text>
+    <text x="-84" y="-128" font-family="Cascadia Code, JetBrains Mono, Consolas, monospace" font-size="21" font-weight="600">laws</text>
+  </g>
+</g>
+</svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="frame" style="padding-top: 0;">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker" data-zh="一帧之内">Inside a frame</p>
+      <h2 data-zh-html="一帧，裁成<em>五个阶段</em>。">One frame, cut into <em>five stages</em>.</h2>
+      <p class="lede" data-zh-html="<code>Time::advance</code> 把任意帧间隔拆成整数个定步；插件把钩子挂在这些阶段之间。">Time::advance turns any frame delta into whole fixed steps; plugins hang their hooks on the stages between them.</p>
+    </div>
+    <div class="board sheet rv">
+      <ol class="ribbon" aria-label="Frame stages in order">
+        <li><b>Startup</b><i data-zh="一次">once</i></li>
+        <li class="rsep" aria-hidden="true"><span class="sr-only">→</span></li>
+        <li><b>FixedUpdate</b><i>× N</i></li>
+        <li class="rsep" aria-hidden="true"><span class="sr-only">→</span></li>
+        <li><b>Update</b><i data-zh="每帧">per frame</i></li>
+        <li class="rsep" aria-hidden="true"><span class="sr-only">→</span></li>
+        <li><b>PostUpdate</b><i data-zh="定步之后">after fixed</i></li>
+        <li class="rsep" aria-hidden="true"><span class="sr-only">→</span></li>
+        <li><b>Render</b><i data-zh="变换传播之后">after transforms</i></li>
+      </ol>
+      <div class="specimens">
+        <article class="specimen">
+          <p class="spec-label">Time::advance</p>
+          <svg class="spec-art" viewBox="0 0 230 104" aria-hidden="true">
+  <line x1="8" y1="66" x2="222" y2="66" stroke="var(--line)" stroke-width="1.4"/>
+  <g>
+    <rect x="8" y="30" width="64" height="24" rx="5" fill="#b98664"/>
+    <rect x="8" y="30" width="64" height="7" rx="3" fill="#ffffff" opacity="0.25"/>
+    <rect x="75" y="30" width="64" height="24" rx="5" fill="#6f8fa2"/>
+    <rect x="75" y="30" width="64" height="7" rx="3" fill="#ffffff" opacity="0.25"/>
+    <rect x="142" y="30" width="52" height="24" rx="5" fill="#d3b78c"/>
+    <rect x="142" y="30" width="52" height="7" rx="3" fill="#ffffff" opacity="0.35"/>
+    <rect x="197" y="30" width="16" height="24" rx="4" fill="none" stroke="var(--clay-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  </g>
+  <g font-family="Cascadia Code, Consolas, monospace" font-size="7.5" fill="var(--ink-2)" text-anchor="middle">
+    <text x="40" y="21">1/60 s</text>
+    <text x="107" y="21">1/60 s</text>
+    <text x="168" y="21">1/60 s</text>
+    <text x="205" y="21" fill="var(--clay-2)">rem</text>
+    <text x="40" y="82">+</text><text x="107" y="82">+</text><text x="168" y="82">+</text>
+    <text x="115" y="98" text-anchor="middle" fill="var(--ink-3)">frame delta 0.05 s → 3 fixed steps, remainder clamped to 0</text>
+  </g>
+</svg>
+          <h3 data-zh="不漂移的定步长">Fixed steps that never drift</h3>
+          <p data-zh-html="0.05 秒的帧拆成三个 16.67 毫秒定步；余数留在 <code>accumulator</code> 里，<code>1e-12</code> 的容差避免舍入吃掉刚好放得下的一步。">A 50 ms frame splits into three 16.67 ms steps. The remainder waits in <code>accumulator</code>; a 1e-12 tolerance stops rounding from dropping a step that still fits.</p>
+        </article>
+        <article class="specimen">
+          <p class="spec-label">SceneGraph</p>
+          <svg class="spec-art" viewBox="0 0 230 104" aria-hidden="true">
+  <g fill="none" stroke="var(--ink-3)" stroke-width="1.3">
+    <path d="M 56 28 C 56 44 54 44 74 52"/>
+    <path d="M 132 60 C 132 74 130 74 150 80"/>
+  </g>
+  <g font-family="Cascadia Code, Consolas, monospace" font-size="7.5">
+    <rect x="8" y="8" width="96" height="24" rx="6" fill="var(--card)" stroke="var(--sand-2)" stroke-width="1.2"/>
+    <text x="16" y="23" fill="var(--ink)">root (10, 5)</text>
+    <rect x="70" y="46" width="108" height="24" rx="6" fill="var(--card)" stroke="var(--slate-2)" stroke-width="1.2"/>
+    <text x="78" y="61" fill="var(--ink)">child (+3, −2)</text>
+    <rect x="146" y="76" width="78" height="24" rx="6" fill="var(--card)" stroke="var(--clay)" stroke-width="1.3"/>
+    <text x="153" y="91" fill="var(--ink)">grand (+1, +4)</text>
+  </g>
+  <text x="146" y="70" font-family="Cascadia Code, Consolas, monospace" font-size="7.5" fill="var(--clay-2)">global (14, 7)</text>
+</svg>
+          <h3 data-zh="局部偏移沿树相加">Offsets add down the tree</h3>
+          <p data-zh-html="<code>spawn_node</code> 只记录局部偏移；一次 <code>propagate_transforms</code> 把每条父子链累加进缓存的全局位置。">Each <code>spawn_node</code> stores a local offset; one <code>propagate_transforms</code> pass sums every parent chain into cached global positions.</p>
+        </article>
+        <article class="specimen">
+          <p class="spec-label">AssetServer</p>
+          <svg class="spec-art" viewBox="0 0 230 104" aria-hidden="true">
+  <g font-family="Cascadia Code, Consolas, monospace" font-size="7.5">
+    <g>
+      <rect x="6" y="28" width="62" height="42" rx="7" fill="var(--card)" stroke="var(--sand-2)" stroke-width="1.2"/>
+      <text x="16" y="20" fill="var(--ink-3)" font-size="6.5">GEN 1</text>
+      <text x="16" y="48" fill="var(--ink)" font-size="8.5" font-weight="600">fox.pak</text>
+      <text x="16" y="61" fill="var(--moss)" font-size="6.5">Loaded</text>
+    </g>
+    <path d="M 74 49 H 84 M 81 45.5 84.5 49 81 52.5" fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="90" y="28" width="62" height="42" rx="7" fill="var(--card)" stroke="var(--sand-2)" stroke-width="1.2"/>
+      <text x="100" y="20" fill="var(--ink-3)" font-size="6.5">GEN 2</text>
+      <text x="100" y="48" fill="var(--ink)" font-size="8.5" font-weight="600">fox.pak</text>
+      <text x="100" y="61" fill="var(--moss)" font-size="6.5">Loaded</text>
+    </g>
+    <path d="M 158 49 H 168 M 165 45.5 168.5 49 165 52.5" fill="none" stroke="var(--ink-3)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g>
+      <rect x="174" y="24" width="52" height="50" rx="7" fill="var(--card)" stroke="var(--clay)" stroke-width="1.6"/>
+      <text x="184" y="16" fill="var(--clay-2)" font-size="6.5" font-weight="600">GEN 3</text>
+      <text x="182" y="46" fill="var(--ink)" font-size="8.5" font-weight="600">fox.pak</text>
+      <text x="182" y="60" fill="var(--moss)" font-size="6.5">Loaded</text>
+    </g>
+    <text x="6" y="94" fill="var(--ink-3)" text-anchor="start">same id · generation climbs on every reload</text>
+  </g>
+</svg>
+          <h3 data-zh="重载记得第几次">Reloads remember their count</h3>
+          <p data-zh-html="同一路径重载时 id 不变、generation 递增；WAV 与 GLB 必须先通过各自的解码器，才会进入资源表。">Reloading a path keeps its id and bumps the generation; WAV and GLB payloads must pass their decoders before they enter the store.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="slice">
+  <img class="stage-ink" src="assets/stage-ink.svg" alt="">
+  <div class="stage-veil" aria-hidden="true"></div>
+  <img class="bank bank-bl" src="assets/stage-cloud-bl.svg" alt="" data-depth="0.2">
+  <img class="bank bank-br" src="assets/stage-cloud-br.svg" alt="" data-depth="0.25">
+  <div class="band-in wrap">
+    <div class="rv">
+      <p class="kicker" data-zh="可玩切片">Playable slice</p>
+      <h2 data-zh-html="一块切片，<em>四张画布</em>。">One slice, <em>four canvases</em>.</h2>
+      <p class="band-lede" data-zh-html="<code>PaddleArena</code> 把挡板、反弹球与十二块砖装进确定性的整数状态。快照、重放，再把同一份逻辑 <code>Frame</code> 交给库里每一个渲染后端。">PaddleArena packs a paddle, a bouncy ball and twelve bricks into deterministic integer state. Snapshot it, replay it, and render the same logical Frame through every backend the library ships.</p>
+      <ul class="points">
+        <li data-zh-html="<b>快照与恢复</b> —— 第 30 帧可以逐位重放到第 40 帧，<code>state_hash</code> 负责作证。"><b>Snapshot &amp; restore</b> — frame 30 replays bit for bit to frame 40, with a stable state_hash to prove it.</li>
+        <li data-zh-html="<b>四种后端</b> —— 同一份 Frame 输出 SVG、Record 文本、TTY / ANSI 单元格与软件 RGBA8888 缓冲。"><b>Four backends</b> — SVG, Record text, TTY / ANSI cells and a software RGBA8888 buffer from one Frame.</li>
+        <li data-zh-html="<b>真实物理与场景</b> —— 同一个 App 里跑重力圆体、场景传播、资源热重载与两骨 IK。"><b>Real physics &amp; scenes</b> — the same App runs gravity circles, scene propagation, hot-reload assets and two-bone IK.</li>
       </ul>
+      <div class="band-cta">
+        <a class="btn btn--clay" href="showcase.html"><span data-zh="打开实机演示">Open the live showcase</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+        <a class="btn btn--ghost" href="api.html#pkg-slice"><span data-zh="在 API 里看 PaddleArena">PaddleArena in the API</span></a>
+      </div>
     </div>
-    <div class="hero-art">
-      <article class="live-card" data-demo="mini" tabindex="0" aria-label="Live moongame engine card: a PaddleArena game rendered by the real library compiled to JavaScript">
-        <div class="card-back card-back--blue" aria-hidden="true"></div>
-        <div class="card-back card-back--sand" aria-hidden="true"></div>
-        <div class="card-paper">
-          <div class="card-meta">
-            <span>LIVE · PAPER FOX</span>
-            <span class="card-dot" aria-hidden="true"></span>
-            <span>moongame in your browser</span>
-          </div>
-          <div class="stage-frame">
-            <div class="stage-view" data-live-view aria-hidden="true"></div>
-            <div class="stage-clouds" aria-hidden="true"><span></span><span></span><span></span></div>
-          </div>
-          <img class="card-fox" src="assets/fox.svg" alt="" width="185" height="232">
-          <div class="card-hud" aria-live="off">
-            <span class="tag">tick <b data-bind="tick">0</b></span>
-            <span class="tag">score <b data-bind="score">0</b></span>
-            <span class="tag">bricks <b data-bind="bricks">12</b></span>
-            <span class="tag">gen <b data-bind="assetGen">1</b></span>
-          </div>
-          <div class="card-controls">
-            <button class="cut-btn" type="button" data-dir="-1" aria-label="Move left">
-              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
-            </button>
-            <button class="cut-btn" type="button" data-dir="1" aria-label="Move right">
-              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-            </button>
-            <button class="cut-btn cut-btn--wide" type="button" data-action="reload" data-zh="热重载资源">Reload asset</button>
-          </div>
-          <p class="card-caption" data-zh-html="真实的 <code>PaddleArena</code> 已编译为 JavaScript —— 画面里的每一帧都是库渲染出的 <code>Frame</code>。">A real <code>PaddleArena</code> compiled to JavaScript — every frame on screen is a <code>Frame</code> rendered by the library.</p>
-          <p class="engine-warn" data-engine-warn hidden>Build the browser engine with <code>moon build --target js --release src/examples/browser</code> and copy the bundle to <code>docs/engine/moongame.js</code>.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-band" id="assembly">
-  <div class="wrap">
-    <div class="section-head rise">
-      <p class="eyebrow" data-zh="层叠结构">Assembly</p>
-      <h2 data-zh-html="八张纸，叠成一个 <em>App</em>。">Eight papers, stacked into one <em>App</em>.</h2>
-      <p class="lede" data-zh="每个包只负责一层。把它们按顺序铺开，就是 moongame 的全部形状；点开任意一层看它裁了什么。">Each package owns one layer. Lay them out in order and you have the whole shape of moongame — open a sheet to see what was cut into it.</p>
-    </div>
-    <div class="strata rise">
-      <details class="stratum hue-clay" style="--i:0" open>
-        <summary>
-          <span class="stratum-no">01</span>
-          <span class="stratum-name"><code>moongame</code><span class="stratum-role" data-zh="入口 · 最小总装">Facade · smallest assembly</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="整个库只需一次导入。<code>new_app</code> 给你空纸板，<code>default_app</code> 预装 core、physics、audio 与 rollback 四个插件。">
-          One import for the whole library. <code>new_app</code> hands you a blank sheet; <code>default_app</code> pre-assembles the core, physics, audio and rollback plugins.
-        </div>
-      </details>
-      <details class="stratum hue-dust" style="--i:1">
-        <summary>
-          <span class="stratum-no">02</span>
-          <span class="stratum-name"><code>moongame/app</code><span class="stratum-role" data-zh="总装 · 循环 · 插件登记">Assembly · loop · plugin registry</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="<code>App</code> 拥有场景、资源、时钟、物理、混音与回滚会话；<code>App::add_plugin</code> 去重登记插件，<code>App::step</code> 按 Startup → FixedUpdate → Update → Render 顺序推进，<code>AppConfig::resolve</code> 用 moonknob 合并记录与扁平参数，<code>GameSession</code> 以 RAII 管理生命周期，<code>FramePipeline</code> 收齐命令队列、音频环与共享内存传输。">
-          <code>App</code> owns the scene, assets, clock, physics, mixer and rollback session. <code>App::add_plugin</code> registers plugins by unique name, <code>App::step</code> walks Startup → FixedUpdate → Update → Render, <code>AppConfig::resolve</code> merges records and flat arguments through moonknob, <code>GameSession</code> manages lifetime as a resource, and <code>FramePipeline</code> ties together the command queue, audio ring and shared-memory transport. <a href="api.html#pkg-app">API →</a>
-        </div>
-      </details>
-      <details class="stratum hue-sand" style="--i:2">
-        <summary>
-          <span class="stratum-no">03</span>
-          <span class="stratum-name"><code>moongame/scene</code><span class="stratum-role" data-zh="场景图 · 层级变换传播">Scene graph · hierarchical transforms</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="<code>SceneGraph</code> 建立在组件世界之上，以 <code>ChildOf</code> / <code>Children</code> 关系保存父子节点，<code>propagate_transforms</code> 从每个根节点向下累加局部坐标并缓存全局位置。">
-          <code>SceneGraph</code> sits on the component world, stores parent-child links through the <code>ChildOf</code> / <code>Children</code> relation, and <code>propagate_transforms</code> accumulates local positions down every root into cached global positions. <a href="api.html#pkg-scene">API →</a>
-        </div>
-      </details>
-      <details class="stratum hue-moss" style="--i:3">
-        <summary>
-          <span class="stratum-no">04</span>
-          <span class="stratum-name"><code>moongame/asset</code><span class="stratum-role" data-zh="资源 · 代数热重载与校验">Assets · generation-tracked hot reload</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="按路径登记 <code>AssetServer</code>，每次重载递增 generation；<code>load_wav</code> 与 <code>load_glb</code> 先调用音频解码器与 glTF 加载器校验，再写入资源表。">
-          <code>AssetServer</code> indexes bytes by path and bumps the generation on every reload; <code>load_wav</code> and <code>load_glb</code> validate bytes with the audio decoder and glTF loader before storing them. <a href="api.html#pkg-asset">API →</a>
-        </div>
-      </details>
-      <details class="stratum hue-dust-2" style="--i:4">
-        <summary>
-          <span class="stratum-no">05</span>
-          <span class="stratum-name"><code>moongame/phys</code><span class="stratum-role" data-zh="物理 · 动态圆体接入">Physics · dynamic circles</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="<code>add_circle</code> 把一个动态圆体加入共享 2D 世界，由定步长积分、宽相 BVH 与冲量求解推进；<code>App::add_circle</code> 只是它的一层便利入口。">
-          <code>add_circle</code> adds a dynamic circle body to the shared 2D world, advanced by fixed-step integration, a BVH broad phase and impulse resolution; <code>App::add_circle</code> is a thin convenience over it. <a href="api.html#pkg-phys">API →</a>
-        </div>
-      </details>
-      <details class="stratum hue-clay" style="--i:5">
-        <summary>
-          <span class="stratum-no">06</span>
-          <span class="stratum-name"><code>moongame/spec</code><span class="stratum-role" data-zh="契约 · 阶段、时间与插件接口">Contracts · stages, time, plugin trait</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="所有层共用的一组值类型：<code>Stage</code> 的阶段顺序、<code>Time</code> 的定步长累加器、<code>AssetHandle</code> 与 <code>AssetState</code>、<code>Transform2D</code>、<code>PluginRegistry</code>，以及开放的 <code>Plugin</code> trait。">
-          The shared value layer: <code>Stage</code> ordering, the <code>Time</code> fixed-step accumulator, <code>AssetHandle</code> and <code>AssetState</code>, <code>Transform2D</code>, <code>PluginRegistry</code>, and the open <code>Plugin</code> trait. <a href="api.html#pkg-spec">API →</a>
-        </div>
-      </details>
-      <details class="stratum hue-sand" style="--i:6">
-        <summary>
-          <span class="stratum-no">07</span>
-          <span class="stratum-name"><code>moongame/slice</code><span class="stratum-role" data-zh="可玩切片 · PaddleArena">Playable slice · PaddleArena</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="一块 160×120 的确定性街机切片：挡板、反弹球与十二块砖。快照与恢复支持逐位一致的回滚校验，同一份 <code>Frame</code> 同时输出 SVG、Record、TTY 与软件 RGBA8888。">
-          A deterministic 160×120 arcade slice with paddle, bouncy ball and twelve bricks. Snapshot and restore give bit-exact rollback checks, and one <code>Frame</code> renders to SVG, Record, TTY and software RGBA8888 alike. <a href="api.html#pkg-slice">API →</a>
-        </div>
-      </details>
-      <details class="stratum hue-moss" style="--i:7">
-        <summary>
-          <span class="stratum-no">08</span>
-          <span class="stratum-name"><code>moongame/laws</code><span class="stratum-role" data-zh="证明律 · 可机检不变量">Proof laws · machine-checked invariants</span></span>
-          <svg class="stratum-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-        </summary>
-        <div class="stratum-body" data-zh-html="五条带前置与保证的定律：余数不超过定步长、阶段顺序严格递增、重载代数增长、插件计数单调、子步数非负；可用 <code>moon prove src/laws</code> 交给 Z3 检查。">
-          Five laws with preconditions and guarantees: the remainder stays below the fixed step, stage order strictly increases, reload generations grow, plugin counts only rise, and substeps stay non-negative. Check them with <code>moon prove src/laws</code>. <a href="api.html#pkg-laws">API →</a>
-        </div>
-      </details>
+    <div class="slice-plate rv" style="--d:0.08s">
+      <div class="plate-frame">
+        <svg viewBox="0 0 320 240" role="img" aria-label="Papercut illustration of the PaddleArena slice: twelve bricks, a paddle and a golden ball on a night stage">
+  <defs>
+    <radialGradient id="arenaGlow" cx="50%" cy="42%" r="62%">
+      <stop offset="0" stop-color="#22344a"/>
+      <stop offset="0.6" stop-color="#142030"/>
+      <stop offset="1" stop-color="#0d141f"/>
+    </radialGradient>
+    <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93c1e8"/>
+      <stop offset="0.55" stop-color="#6097c6"/>
+      <stop offset="1" stop-color="#41749f"/>
+    </linearGradient>
+    <linearGradient id="paddle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf6e7"/>
+      <stop offset="1" stop-color="#d8c3a1"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="36%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#fff0c2"/>
+      <stop offset="0.5" stop-color="#f6c766"/>
+      <stop offset="1" stop-color="#d29a3c"/>
+    </radialGradient>
+    <radialGradient id="ballGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="tileShadow" x="-20%" y="-30%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="2.4" stdDeviation="2" flood-color="#040912" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect width="320" height="240" fill="url(#arenaGlow)"/>
+  <g opacity="0.55">
+    <circle cx="44" cy="196" r="1.6" fill="#9db7cc"/><circle cx="282" cy="176" r="1.4" fill="#9db7cc"/>
+    <circle cx="262" cy="106" r="1.2" fill="#9db7cc"/><circle cx="30" cy="112" r="1.2" fill="#9db7cc"/>
+    <circle cx="158" cy="98" r="1.3" fill="#e8cfa4"/>
+  </g>
+  <g filter="url(#tileShadow)"><g><rect x="20" y="36" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="20" y="34" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 24 37.2 H 56" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="68" y="36" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="68" y="34" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 72 37.2 H 104" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="116" y="36" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="116" y="34" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 120 37.2 H 152" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="164" y="36" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="164" y="34" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 168 37.2 H 200" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="212" y="36" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="212" y="34" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 216 37.2 H 248" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="260" y="36" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="260" y="34" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 264 37.2 H 296" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="20" y="58" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="20" y="56" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 24 59.2 H 56" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="68" y="58" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="68" y="56" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 72 59.2 H 104" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="116" y="58" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="116" y="56" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 120 59.2 H 152" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="164" y="58" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="164" y="56" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 168 59.2 H 200" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="212" y="58" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="212" y="56" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 216 59.2 H 248" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g><g><rect x="260" y="58" width="40" height="16" rx="4" fill="#050a12" opacity="0.45"/><rect x="260" y="56" width="40" height="16" rx="4" fill="url(#brick)"/><path d="M 264 59.2 H 296" stroke="#d7ebfa" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/></g></g>
+  <g filter="url(#tileShadow)">
+    <rect x="128" y="214" width="64" height="12" rx="5" fill="url(#paddle)"/>
+    <path d="M 134 217.2 H 186" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <circle cx="160" cy="176" r="26" fill="url(#ballGlow)"/>
+  <g filter="url(#tileShadow)">
+    <circle cx="160" cy="176" r="7" fill="url(#ball)"/>
+  </g>
+  <circle cx="158" cy="173.6" r="2.2" fill="#fff8e4" opacity="0.8"/>
+</svg>
+      </div>
+      <div class="plate-bar">
+        <span>SVG Frames</span><span>Record</span><span>TTY · ANSI</span><span>RGBA8888</span>
+      </div>
+      <p class="plate-cap" data-zh="同一份逻辑 Frame · 每次回滚都以 state_hash 校验">One logical Frame · checked with state_hash on every rollback</p>
     </div>
   </div>
+  <img class="stage-waves" src="assets/stage-waves.svg" alt="">
 </section>
 
-<section class="section" id="capabilities">
+<section class="section" id="start">
   <div class="wrap">
-    <div class="section-head rise">
-      <p class="eyebrow" data-zh="引擎里有什么">Inside the engine</p>
-      <h2 data-zh-html="纸面之下，<em>持续运转</em>的几层。">Under the paper, a few layers <em>keep moving.</em></h2>
-      <p class="lede" data-zh="不是一叠静态封装：每一层都在帧里露出自己的接缝，也都留给调用者重新剪纸的空位。">Not a stack of static wrappers: every layer shows its seam inside a frame and leaves room for the caller to cut it differently.</p>
+    <div class="sec-head rv">
+      <p class="kicker" data-zh="快速开始">Quick start</p>
+      <h2 data-zh-html="从一张纸开始，<em>三刀裁完</em>。">Begin with one sheet, <em>in three cuts</em>.</h2>
     </div>
-    <div class="pieces">
-      <article class="piece piece--wide sheet piece--tilt-a rise">
-        <span class="piece-kicker">01 · Fixed step</span>
-        <h3 data-zh="画面在变，循环的步长不动">The frame moves; the step does not</h3>
-        <p data-zh-html="<code>Time::advance</code> 把任意帧间隔累积成固定子步，并在减法后把微小负数夹回 0；<code>App::step</code> 在每帧依次跑固定步物理与回调，再传播场景变换并触发渲染钩子。">
-          <code>Time::advance</code> accumulates any frame delta into fixed substeps and clamps tiny negatives back to zero after subtraction. <code>App::step</code> then runs each fixed physics step and hook before propagating transforms and firing render hooks.
-        </p>
-        <div class="loop-flow" aria-hidden="true">
-          <span class="loop-step" style="--r:-1.4deg">Startup</span>
-          <span class="loop-sep"></span>
-          <span class="loop-step loop-step--accent" style="--r:0.8deg">FixedUpdate × N</span>
-          <span class="loop-sep"></span>
-          <span class="loop-step" style="--r:-0.6deg">Update</span>
-          <span class="loop-sep"></span>
-          <span class="loop-step" style="--r:1.2deg">PostUpdate</span>
-          <span class="loop-sep"></span>
-          <span class="loop-step" style="--r:-1deg">Render</span>
-        </div>
-      </article>
-      <article class="piece piece--slim sheet piece--tilt-b rise">
-        <span class="piece-kicker">02 · Scene graph</span>
-        <h3 data-zh="知道自己站在哪的节点">Nodes that know where they stand</h3>
-        <p data-zh="父子关系存进组件世界，一次传播就把局部坐标累加成全局位置；空节点安静地返回 None。">Parentage lives in the component world, so one propagation turns local offsets into global positions; a stray entity quietly answers None.</p>
-        <div class="nest" aria-hidden="true">
-          root <b>(10, 5)</b>
-          <div class="nest">
-            child <b>(+3, −2) → (13, 3)</b>
-            <div class="nest">grand <b>(+1, +4) → (14, 7)</b></div>
-          </div>
-        </div>
-      </article>
-      <article class="piece piece--slim sheet rise">
-        <span class="piece-kicker">03 · Assets</span>
-        <h3 data-zh="会记住第几次重载">Reloads that remember their count</h3>
-        <p data-zh-html="同一个路径反复重载时 id 不变、generation 递增；未知路径返回 <code>None</code>，损坏的 WAV 或 GLB 在入库前就被拦下。">
-          Reloading one path keeps its id and increments its generation; unknown paths return <code>None</code>, and broken WAV or GLB bytes are refused before they enter the store.
-        </p>
-        <div class="gen-row" aria-hidden="true">
-          <span class="gen-tab">sheet-v1 · gen 1</span>
-          <span class="gen-arrow">→</span>
-          <span class="gen-tab">sheet-v2 · gen 2</span>
-          <span class="gen-arrow">→</span>
-          <span class="gen-tab gen-tab--live">gen 3 · Loaded</span>
-        </div>
-      </article>
-      <article class="piece piece--wide sheet piece--tilt-b rise">
-        <span class="piece-kicker">04 · Playable slice</span>
-        <h3 data-zh="一块切片，四种画布">One slice, four canvases</h3>
-        <p data-zh-html="<code>PaddleArena</code> 的每一次 <code>step</code> 都只改确定性整数状态；<code>snapshot</code> 与 <code>restore</code> 可以把第 30 帧重放回第 40 帧并逐位对齐 <code>state_hash</code>。同一份逻辑帧还能分别交给四种后端输出。">
-          Every <code>PaddleArena::step</code> touches only deterministic integer state; <code>snapshot</code> and <code>restore</code> replay frame 30 back to frame 40 with a bit-exact <code>state_hash</code>. The same logical frame then reaches four backends.
-        </p>
-        <div class="backend-row" aria-hidden="true">
-          <span>SVG</span><span>Record</span><span>TTY / ANSI</span><span>RGBA8888</span><span>Snapshot rollback</span><span>Parallel kinetic energy</span>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-band" id="quickstart">
-  <div class="wrap">
-    <div class="section-head rise">
-      <p class="eyebrow" data-zh="快速开始">Quick start</p>
-      <h2 data-zh-html="从一张纸开始，<em>三步</em>。">Begin with one sheet, in <em>three cuts.</em></h2>
-    </div>
-    <div class="quickstart">
-      <div class="sheet sheet--taped rise">
-        <div class="shell-line"><code>moon add moonbitstack/moongame</code></div>
-        <div class="code-block" data-label="first_app_test.mbt">
+    <div class="start-grid">
+      <div class="start-code sheet rv">
+        <div class="shell"><code>moon add moonbitstack/moongame</code></div>
+        <figure class="code-card">
+          <figcaption>first_app_test.mbt</figcaption>
           <pre><code>test "first app" {
   let app = @moongame.default_app(fixed_dt=0.02)
   let steps = app.step(0.05)
   assert_eq(steps, 2)
   assert_eq(app.plugins.length(), 4)
 }</code></pre>
-        </div>
-        <div class="output-block">steps = 2 · plugins = 4 · fixed_steps = 2</div>
-        <p class="hint-line" data-zh-html="这段测试在四个目标上都能通过；把 <code>dt</code> 改成 0.05 秒，累加器会一次给出两个 20 毫秒定步。">This test passes on all four targets; feeding a 0.05 s frame makes the accumulator yield two 20 ms fixed steps at once.</p>
+        </figure>
+        <div class="run-out">steps=2 · plugins=4 · fixed_steps=2</div>
+        <p class="start-note" data-zh-html="这段测试不改一字即可在 wasm、wasm-gc、js 与 native 上通过 —— 每个包都在这四个目标上验证。">This test passes unchanged on wasm, wasm-gc, js and native — the four targets every package is verified on.</p>
       </div>
-      <ul class="steps-list rise">
-        <li><a href="guide.html#g-01"><span class="step-no">01</span><span data-zh="装好并跑出第一帧">Install and run the first frame</span></a></li>
-        <li><a href="guide.html#g-04"><span class="step-no">02</span><span data-zh="搭出场景、物理与资源">Wire scenes, physics and assets</span></a></li>
-        <li><a href="guide.html#g-09"><span class="step-no">03</span><span data-zh="玩切片并比较四种后端">Play the slice across four backends</span></a></li>
-        <li><a href="showcase.html"><span class="step-no">→</span><span data-zh="在活体卡片里亲手驱动">Drive the living card yourself</span></a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="curtain-call rise">
-      <p class="eyebrow" data-zh="舞台已经搭好">The stage is open</p>
-      <h2 data-zh-html="把引擎裁开，<em>看它每一层如何动。</em>">Cut the engine open and <em>watch each layer move.</em></h2>
-      <p data-zh="演示页在浏览器里加载由 MoonBit 现编的 moongame.js：纸偶手臂由两骨 IK 实时求解，重力圆体互相碰撞，资源代数随热重载递增，同一帧还能换成 Record 与 TTY 输出。">The showcase loads <code>moongame.js</code> compiled from MoonBit: the paper puppet's arm is solved live by two-bone IK, gravity circles collide, the asset generation climbs on hot reload, and the same frame can switch to Record and TTY output.</p>
-      <div class="cta-row">
-        <a class="btn btn--solid" href="showcase.html"><span data-zh="打开实机演示">Open the showcase</span></a>
-        <a class="btn" href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener"><span data-zh="在 mooncakes 查看">See it on mooncakes</span></a>
-      </div>
+      <ol class="steps rv" style="--d:0.08s">
+        <li><a href="guide.html#g-01"><span class="step-no">01</span><span class="step-text"><b data-zh="装好并跑出第一帧">Install and run the first frame</b><span data-zh="一次导入，default_app 与第一个 step">One import, default_app and a first step</span></span><span class="step-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></span></a></li>
+        <li><a href="guide.html#g-04"><span class="step-no">02</span><span class="step-text"><b data-zh="接上场景、物理与资源">Wire scenes, physics and assets</b><span data-zh="层级传播、重力圆体、热重载代数">Hierarchy, gravity circles, reload generations</span></span><span class="step-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></span></a></li>
+        <li><a href="guide.html#g-09"><span class="step-no">03</span><span class="step-text"><b data-zh="在四种后端上玩切片">Play the slice across four backends</b><span data-zh="PaddleArena、快照回滚、从 SVG 到 RGBA">PaddleArena, snapshots, SVG to RGBA</span></span><span class="step-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></span></a></li>
+        <li><a href="showcase.html"><span class="step-no">04</span><span class="step-text"><b data-zh="在浏览器里驱动引擎">Drive the engine in your browser</b><span data-zh="加载由 MoonBit 现编的活体纸偶卡片">The live puppet card, compiled from MoonBit</span></span><span class="step-arrow"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></span></a></li>
+      </ol>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="f-brand">
-      <img src="assets/logo.svg" alt="" width="44" height="44">
-      <p data-zh="moongame：MoonBit 的 2D 与 3D 游戏引擎总装层，把循环、场景、物理、资源、回滚与多后端渲染裁进同一条纸路。">moongame: a 2D and 3D game engine assembly layer for MoonBit that cuts the loop, scenes, physics, assets, rollback and multi-backend rendering into one path of paper.</p>
+<footer class="site-foot">
+  <div class="foot-banks" aria-hidden="true">
+    <img class="bank bank-tl" src="assets/stage-cloud-tl.svg" alt="">
+    <img class="bank bank-tr" src="assets/stage-cloud-tr.svg" alt="">
+    <div class="foot-glow"></div>
+  </div>
+  <div class="foot-in wrap">
+    <div class="foot-cta rv">
+      <p class="kicker" data-zh="舞台已经搭好">The stage is open</p>
+      <h2 data-zh-html="把引擎裁开，<em>看每一层如何动。</em>">Cut the engine open and <em>watch every layer move.</em></h2>
+      <p data-zh="演示页加载由 MoonBit 现编的 moongame.js：挡板游戏逐帧由库渲染，纸偶手臂用两骨 IK 实时求解，重力圆体互相碰撞，资源代数随热重载递增。">The showcase loads moongame.js compiled from MoonBit: the paddle game is rendered by the library frame by frame, the puppet arm is solved live with two-bone IK, gravity circles collide, and the asset generation climbs on every reload.</p>
+      <div class="foot-cta-row">
+        <a class="btn btn--clay" href="showcase.html"><span data-zh="打开实机演示">Open the live showcase</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+        <a class="btn btn--ghost" href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener"><span data-zh="在 mooncakes 查看">See it on mooncakes</span></a>
+      </div>
     </div>
-    <nav class="f-links" aria-label="Footer">
-      <a href="index.html" data-zh="主页">Home</a>
-      <a href="guide.html" data-zh="指南">Guide</a>
-      <a href="api.html" data-zh="API 参考">API</a>
-      <a href="showcase.html" data-zh="实机演示">Showcase</a>
-      <a href="https://github.com/moonbitstack/moongame" rel="noopener">GitHub ↗</a>
-      <a href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener">mooncakes ↗</a>
-    </nav>
-    <p class="f-note">© 2026 moonbitstack · Apache-2.0 · <span data-zh="用纸片与 MoonBit 拼成">cut from paper and MoonBit</span></p>
+    <img class="foot-rabbit" src="assets/rabbit.svg" alt="" width="140" height="170">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.svg" alt="" width="38" height="38">
+        <p data-zh="moongame 是 MoonBit 的 2D 与 3D 游戏引擎总装层：把定步循环、插件阶段、场景层级、物理、资源热重载、回滚与多后端渲染裁进同一条纸路。">moongame is a 2D &amp; 3D game engine assembly layer for MoonBit: it cuts the fixed-step loop, plugin stages, scene hierarchy, physics, hot-reload assets, rollback and multi-backend rendering into one path of paper.</p>
+      </div>
+      <nav class="foot-col" aria-label="Site">
+        <h3 data-zh="站点">Site</h3>
+        <ul>
+          <li><a href="index.html" data-zh="主页">Home</a></li>
+          <li><a href="guide.html" data-zh="指南">Guide</a></li>
+          <li><a href="api.html" data-zh="API 参考">API reference</a></li>
+          <li><a href="showcase.html" data-zh="实机演示">Showcase</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Project">
+        <h3 data-zh="项目">Project</h3>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moongame" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener">mooncakes ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/issues" rel="noopener" data-zh="问题反馈 ↗">Issues ↗</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Docs">
+        <h3 data-zh="文档">Docs</h3>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/README.md" rel="noopener">README ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/docs/skills/moongame/SKILL.md" rel="noopener">SKILL.md ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/LICENSE" rel="noopener">Apache-2.0 ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 moonbitstack · Apache-2.0</span>
+      <span data-zh="用纸片与 MoonBit 拼成">cut from paper and MoonBit</span>
+    </div>
   </div>
 </footer>
 

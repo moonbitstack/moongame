@@ -1,29 +1,28 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moongame API reference — every public declaration by package</title>
 <meta name="description" content="The complete moongame API reference, generated from each package's pkg.generated.mbti interface file and its source documentation comments.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%236d8899' stroke='%23f6efe3' stroke-width='5' stroke-linejoin='round' d='M64 117C47 108 22 94 13 69C9 55 16 43 21 25L24 8C24.5 4 29 3.4 33 7C42 18 52 26 64 29C76 26 86 18 95 7C99 3.4 103.5 4 104 8L107 25C112 43 119 55 115 69C106 94 81 108 64 117Z'/%3E%3Cpath fill='none' stroke='%232a353e' stroke-width='4' stroke-linecap='round' d='M35 58C40 65 50 65 55 57M73 57C78 65 88 65 93 58'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='58' fill='%2338576a'/%3E%3Ccircle cx='64' cy='60' r='37' fill='%23f2e1c2'/%3E%3Cg fill='%232c4757' stroke='%23fbf4e6' stroke-width='4' stroke-linejoin='round'%3E%3Cellipse cx='70' cy='79' rx='13' ry='11'/%3E%3Ccircle cx='58' cy='68' r='10'/%3E%3Cpath d='M51 62C47.5 51 45.5 40 49.5 33.5 54 29.5 58.5 36 59.5 44 60.5 51 60.5 57 59.5 63Z'/%3E%3Cpath d='M61 61C62 49 65.5 37 70.5 33 75 31 77.5 37 75.5 44 72.5 52 69.5 58 66 63Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 <script>
+document.documentElement.classList.add("js");
 (function () {
   try {
     var s = window.sessionStorage;
     var theme = s.getItem("mg-theme") || "system";
     var tz = s.getItem("mg-tz") || "";
+    var lang = s.getItem("mg-lang");
+    if (["system", "light", "dark", "scheduled"].indexOf(theme) < 0) theme = "system";
     if (tz) {
       try { new Intl.DateTimeFormat("en", { timeZone: tz }).format(new Date()); } catch (e) { tz = ""; }
     }
     var resolved;
-    if (theme === "light" || theme === "dark") {
-      resolved = theme;
-    } else if (theme === "scheduled") {
+    if (theme === "light" || theme === "dark") resolved = theme;
+    else if (theme === "scheduled") {
       try {
         var h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: tz || undefined, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
         resolved = h >= 7 && h < 19 ? "light" : "dark";
@@ -32,74 +31,69 @@
       resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     document.documentElement.setAttribute("data-theme", resolved);
-    var lang = s.getItem("mg-lang");
     if (!lang) {
       var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
       lang = String(nav).toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
     }
-    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
     window.__mgBoot = { theme: theme, tz: tz, lang: lang };
   } catch (e) {
     window.__mgBoot = { theme: "system", tz: "", lang: "en" };
   }
 })();
 </script>
-
 </head>
 <body>
 <a class="skip-link" href="#main" data-zh="跳到正文">Skip to content</a>
+<div class="scroll-rail" aria-hidden="true"><div class="scroll-thumb"></div></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="moongame home">
-    <img src="assets/logo.svg" alt="" width="36" height="36">
-    <span class="brand-word">moongame</span>
-  </a>
-  <nav class="topnav" aria-label="Primary">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="moongame home">
+      <img src="assets/logo.svg" width="34" height="34" alt="">
+      <span class="brand-name">moongame</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
     <a href="index.html" data-zh="首页">Home</a>
     <a href="guide.html" data-zh="指南">Guide</a>
     <a href="api.html" aria-current="page" data-zh="API 参考">API</a>
     <a href="showcase.html" data-zh="实机演示">Showcase</a>
-  </nav>
-  <div class="top-actions">
-    <button class="chip-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
-    <button class="knot-btn" id="settings-toggle" type="button" aria-controls="settings-drawer" aria-expanded="false" aria-label="Theme and time zone settings">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c1.7 2.6 1.7 5.1 0 7.7 2.6-1.7 5.1-1.7 7.7 0-2.6 1.7-5.1 1.7-7.7 0 1.7 2.6 1.7 5.1 0 7.7-1.7-2.6-1.7-5.1 0-7.7-2.6 1.7-5.1 1.7-7.7 0 2.6-1.7 5.1-1.7 7.7 0-1.7-2.6-1.7-5.1 0-7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
-    </button>
-    <a class="gh-link" href="https://github.com/moonbitstack/moongame" rel="noopener" aria-label="moongame on GitHub">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      <span>GitHub</span>
-    </a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+      <button class="icon-btn" id="settings-toggle" type="button" aria-controls="settings-drawer" aria-expanded="false" aria-label="Paper settings: theme and time zone"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14.8 4.2a7.6 7.6 0 1 0 5 12.8A8.8 8.8 0 0 1 14.8 4.2Z"/><path d="M18.4 5.2v3M16.9 6.7h3"/></svg></button>
+      <a class="gh-link" href="https://github.com/moonbitstack/moongame" rel="noopener" aria-label="moongame on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+    </div>
   </div>
 </header>
 
+<div class="drawer-veil" id="drawer-veil"></div>
 <aside class="drawer" id="settings-drawer" aria-hidden="true" aria-label="Display settings">
-  <div class="drawer-card sheet">
+  <div class="drawer-sheet">
     <div class="drawer-head">
-      <h2 data-zh="纸面设置">Paper settings</h2>
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close settings">×</button>
+      <div>
+        <p class="kicker" data-zh="纸面设置">Paper settings</p>
+        <h2 data-zh="选择这一页的纸面与语言">Dusk, paper and tongue</h2>
+      </div>
+      <button class="icon-x" id="drawer-close" type="button" aria-label="Close settings"><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
     </div>
     <fieldset class="field">
       <legend data-zh="主题">Theme</legend>
-      <div class="theme-tabs">
-        <button class="theme-tab" type="button" data-theme-opt="system" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
-          <span data-zh="跟随系统">System</span>
+      <div class="theme-grid">
+        <button class="theme-opt" type="button" data-theme-opt="system" aria-pressed="true">
+          <span class="swatch swatch--system" aria-hidden="true"></span><span data-zh="跟随系统">System</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="light" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
-          <span data-zh="浅色纸面">Light</span>
+        <button class="theme-opt" type="button" data-theme-opt="light" aria-pressed="false">
+          <span class="swatch swatch--light" aria-hidden="true"></span><span data-zh="浅色纸面">Light</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="dark" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7l8-3 8 3-8 3-8-3Z"/><path d="M4 12l8 3 8-3M4 17l8 3 8-3"/></svg>
-          <span data-zh="深色纸面">Dark</span>
+        <button class="theme-opt" type="button" data-theme-opt="dark" aria-pressed="false">
+          <span class="swatch swatch--dark" aria-hidden="true"></span><span data-zh="深色纸面">Dark</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="scheduled" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 2"/></svg>
-          <span data-zh="昼夜间轮换">Scheduled</span>
+        <button class="theme-opt" type="button" data-theme-opt="scheduled" aria-pressed="false">
+          <span class="swatch swatch--scheduled" aria-hidden="true"></span><span data-zh="昼夜轮换">Scheduled</span>
         </button>
       </div>
     </fieldset>
     <fieldset class="field">
-      <legend data-zh="IANA 时区">IANA time zone</legend>
+      <legend data-zh="IANA 时区（按本地时间切换昼夜）">IANA time zone</legend>
       <input class="tz-input" id="tz-input" name="tz" type="text" list="tz-list" autocomplete="off" spellcheck="false" aria-describedby="tz-status">
       <datalist id="tz-list">
         <option value="UTC"></option>
@@ -119,47 +113,34 @@
     </fieldset>
     <fieldset class="field">
       <legend data-zh="语言">Language</legend>
-      <div class="lang-tabs">
-        <button class="lang-tab" type="button" data-lang-opt="en" aria-pressed="false">English</button>
-        <button class="lang-tab" type="button" data-lang-opt="zh" aria-pressed="false">中文</button>
+      <div class="lang-grid">
+        <button class="lang-opt" type="button" data-lang-opt="en" aria-pressed="false">English</button>
+        <button class="lang-opt" type="button" data-lang-opt="zh" aria-pressed="false">中文</button>
       </div>
     </fieldset>
-    <p class="drawer-foot" data-zh="主题与语言选择只保留在此次浏览会话中；时区按浏览器支持的 IANA 名称解析。">Theme and language choices last for this browsing session; the time zone is resolved through the IANA database in your browser.</p>
+    <p class="drawer-note" data-zh="主题、时区与语言只保留在这次浏览会话中；时区按浏览器支持的 IANA 名称解析。">Theme, time zone and language last for this browsing session; the zone is resolved through the IANA database in your browser.</p>
   </div>
 </aside>
 
 <main id="main">
-<section class="page-banner">
-  <div class="theatre" aria-hidden="true">
-    <div class="wash"></div>
-    <div class="cloud-field" data-parallax="0.6">
-      <span class="puff" style="--w:210px;left:-82px;top:54px;--c:var(--dust-deep);--rot:-8deg;--delay:-2s"></span>
-      <span class="puff" style="--w:150px;left:-30px;top:126px;--c:var(--sand);--rot:6deg;--delay:-4s"></span>
-      <span class="puff" style="--w:104px;left:40px;top:96px;--c:var(--card);--rot:-4deg;--delay:-6s"></span>
-      <span class="puff" style="--w:226px;right:-88px;top:64px;--c:var(--dust);--rot:9deg;--delay:-3s"></span>
-      <span class="puff" style="--w:158px;right:-36px;top:138px;--c:var(--sand-2);--rot:-6deg;--delay:-5s"></span>
-      <span class="puff" style="--w:100px;right:44px;top:106px;--c:var(--card-2);--rot:4deg;--delay:-1s"></span>
+<header class="stage stage--banner">
+  <img class="stage-ink" src="assets/stage-ink.svg" alt="">
+  <div class="stage-veil" aria-hidden="true"></div>
+  <img class="bank bank-tl" src="assets/stage-cloud-tl.svg" alt="" data-depth="0.3">
+  <img class="bank bank-tr" src="assets/stage-cloud-tr.svg" alt="" data-depth="0.22">
+  <img class="stage-waves" src="assets/stage-waves.svg" alt="">
+  <div class="stage-content">
+    <div class="wrap banner-in">
+      <p class="kicker" data-zh="API 参考 · 按包铺开">API reference · by package</p>
+      <h1 data-zh-html="每一份声明，<em>摊在同一张纸上。</em>">Every declaration, <em>laid out on one sheet.</em></h1>
+      <p class="lede" data-zh-html="这一页由 <code>scripts/gen_api.py</code> 从各包的 <code>pkg.generated.mbti</code> 与源码 <code>///</code> 注释生成，Windows、macOS 与 Linux 上重跑逐字节一致。当前共 <span data-stat=&quot;packages&quot;>8</span> 个包、<span data-stat=&quot;declarations&quot;>84</span> 条公开声明，每后端 <span data-stat=&quot;tests&quot;>34</span> 个测试。">This page is generated by <code>scripts/gen_api.py</code> from every package's <code>pkg.generated.mbti</code> and its source <code>///</code> comments, byte-identical on Windows, macOS and Linux. It lists <span data-stat="packages">8</span> packages and <span data-stat="declarations">84</span> public declarations, with <span data-stat="tests">34</span> tests per backend.</p>
     </div>
-    <div class="scallop scallop--top" style="--c:var(--dust-deep);--b:30px;height:70px;top:0"></div>
-    <div class="scallop scallop--top" style="--c:var(--dust);--b:25px;height:62px;top:32px"></div>
-    <div class="scallop scallop--top" style="--c:var(--sand-2);--b:21px;height:54px;top:58px"></div>
-    <div class="scallop scallop--top" style="--c:var(--card-2);--b:18px;height:48px;top:82px"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--dust-deep);--b:28px;height:82px;bottom:0"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--dust);--b:24px;height:74px;bottom:24px"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--sand);--b:21px;height:66px;bottom:46px"></div>
   </div>
-  <div class="page-banner-inner">
-    <p class="eyebrow" data-zh="API 参考 · 按包铺开">API reference · by package</p>
-    <h1 data-zh-html="每一份声明，<em>摊在同一张纸上。</em>">Every declaration, <em>laid out on one sheet.</em></h1>
-    <p class="lede" data-zh-html="这一页由 <code>scripts/gen_api.py</code> 从各包的 <code>pkg.generated.mbti</code> 与源码 <code>///</code> 注释生成，Windows、macOS 与 Linux 上重跑逐字节一致。当前共 <span id='api-pkg-count'>8</span> 个包、<span id='api-item-count'>84</span> 条声明，每后端 <span id='api-test-count'>34</span> 个测试。">
-      This page is generated by <code>scripts/gen_api.py</code> from every package's <code>pkg.generated.mbti</code> and its source <code>///</code> comments, byte-identical on Windows, macOS and Linux. It lists <span id="api-pkg-count">8</span> packages and <span id="api-item-count">84</span> declarations, with <span id="api-test-count">34</span> tests per backend.
-    </p>
-  </div>
-</section>
+</header>
 
-<div class="api-shell">
-  <aside class="api-side" aria-label="Packages">
-    <p class="api-side-title" data-zh-html="包 · <span id='api-side-count'>8</span>">Packages · <span id="api-side-count">8</span></p>
+<div class="wrap api-shell">
+  <aside class="api-nav" aria-label="Packages">
+    <p class="toc-label" data-zh="包">Packages</p>
     <ul>
       <li><a href="#pkg-root">moongame<span>2</span></a></li>
       <li><a href="#pkg-app">moongame/app<span>36</span></a></li>
@@ -172,28 +153,32 @@
     </ul>
   </aside>
   <div class="api-main">
+    <p class="api-stamp" data-zh-html="全部 <span data-stat=&quot;declarations&quot;>84</span> 条声明，按 <code>moongame</code> 的八个包排列；未公开的实现细节不在其中。">All <span data-stat="declarations">84</span> declarations, grouped by the eight <code>moongame</code> packages; private implementation details stay out of it.</p>
     <section class="pkg" id="pkg-root">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame</h2>
         <span class="pkg-count">2 declarations</span>
       </div>
       <p class="pkg-intro">The facade: create an empty application or one preloaded with the four built-in plugins.</p>
-        <div class="decl" id="pkg-root-default-app">
+      <div class="decls">
+        <article class="decl" id="pkg-root-default-app">
           <pre class="sig" data-nocheck><code>pub fn default_app(fixed_dt? : Double) -&gt; @app.App</code></pre>
           <p class="decl-doc">Create an application with the core, physics, audio, and rollback plugins.</p>
-        </div>
-        <div class="decl" id="pkg-root-new-app">
+        </article>
+        <article class="decl" id="pkg-root-new-app">
           <pre class="sig" data-nocheck><code>pub fn new_app(fixed_dt? : Double) -&gt; @app.App</code></pre>
           <p class="decl-doc">Create an empty application that has no plugins registered yet.</p>
-        </div>
+        </article>
+      </div>
     </section>
     <section class="pkg" id="pkg-app">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame/app</h2>
         <span class="pkg-count">36 declarations</span>
       </div>
       <p class="pkg-intro">Application assembly: the App runtime, plugins, fixed-step loop, config resolution, session lifetime and frame pipeline.</p>
-        <div class="decl" id="pkg-app-app">
+      <div class="decls">
+        <article class="decl" id="pkg-app-app">
           <pre class="sig" data-nocheck><code>pub(all) struct App {
   scene : @scene.SceneGraph
   assets : @asset.AssetServer
@@ -206,40 +191,40 @@
   mut started : Bool
 }</code></pre>
           <p class="decl-doc">Assembled game application: scene, assets, clock, physics, audio, rollback, and plugins.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-add-circle">
+        </article>
+        <article class="decl" id="pkg-app-app-add-circle">
           <pre class="sig" data-nocheck><code>pub fn App::add_circle(Self, Double, Double, Double, Double) -&gt; Int32</code></pre>
           <p class="decl-doc">Add a dynamic circle body to the application's 2D physics world.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-add-plugin">
+        </article>
+        <article class="decl" id="pkg-app-app-add-plugin">
           <pre class="sig" data-nocheck><code>pub fn App::add_plugin(Self, &amp;@spec.Plugin) -&gt; Bool</code></pre>
           <p class="decl-doc">Register a plugin unless its name is already present; returns whether it was added.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-from-config">
+        </article>
+        <article class="decl" id="pkg-app-app-from-config">
           <pre class="sig" data-nocheck><code>pub fn App::from_config(AppConfig) -&gt; Self</code></pre>
           <p class="decl-doc">Build an application from a resolved configuration, adding the selected plugins.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-kinetic-energy-det">
+        </article>
+        <article class="decl" id="pkg-app-app-kinetic-energy-det">
           <pre class="sig" data-nocheck><code>pub fn App::kinetic_energy_det(Self, workers? : Int32) -&gt; Double</code></pre>
           <p class="decl-doc">Compute deterministic total physics kinetic energy across worker counts.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-new">
+        </article>
+        <article class="decl" id="pkg-app-app-new">
           <pre class="sig" data-nocheck><code>pub fn App::new(fixed_dt? : Double) -&gt; Self</code></pre>
           <p class="decl-doc">Create an empty application with the given fixed timestep.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-run-startup">
+        </article>
+        <article class="decl" id="pkg-app-app-run-startup">
           <pre class="sig" data-nocheck><code>pub fn App::run_startup(Self) -&gt; Unit</code></pre>
           <p class="decl-doc">Run startup hooks once, guarding against a second call.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-step">
+        </article>
+        <article class="decl" id="pkg-app-app-step">
           <pre class="sig" data-nocheck><code>pub fn App::step(Self, Double) -&gt; Int32</code></pre>
           <p class="decl-doc">Advance the application by <code>dt</code> seconds, running every stage in order.</p>
-        </div>
-        <div class="decl" id="pkg-app-app-step-parallel">
+        </article>
+        <article class="decl" id="pkg-app-app-step-parallel">
           <pre class="sig" data-nocheck><code>pub fn App::step_parallel(Self, Double, schedule? : @par.ParSchedule) -&gt; Int32</code></pre>
           <p class="decl-doc">Step the game loop with parallel physics integration via <code>@par.par_for</code>.</p>
-        </div>
-        <div class="decl" id="pkg-app-appconfig">
+        </article>
+        <article class="decl" id="pkg-app-appconfig">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct AppConfig {
   fixed_dt : Double
@@ -249,47 +234,47 @@ pub(all) struct AppConfig {
   with_rollback : Bool
 }</code></pre>
           <p class="decl-doc">Declarative <code>App</code> configuration resolved via <code>@moonknob</code>.</p>
-        </div>
-        <div class="decl" id="pkg-app-appconfig-default">
+        </article>
+        <article class="decl" id="pkg-app-appconfig-default">
           <pre class="sig" data-nocheck><code>pub fn AppConfig::default() -&gt; Self</code></pre>
           <p class="decl-doc">Default configuration: 60 Hz steps with all four built-in plugins enabled.</p>
-        </div>
-        <div class="decl" id="pkg-app-appconfig-resolve">
+        </article>
+        <article class="decl" id="pkg-app-appconfig-resolve">
           <pre class="sig" data-nocheck><code>#callsite(autofill(loc))
 pub fn AppConfig::resolve(config? : Self, fixed_dt? : Double, with_core? : Bool, with_physics? : Bool, with_audio? : Bool, with_rollback? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</code></pre>
           <p class="decl-doc">Resolve an <code>AppConfig</code> from a base record and flat overrides using <code>@moonknob</code>.</p>
-        </div>
-        <div class="decl" id="pkg-app-audioplugin">
+        </article>
+        <article class="decl" id="pkg-app-audioplugin">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct AudioPlugin {
   tag : Int32
 }</code></pre>
           <p class="decl-doc">Marker plugin that owns the audio mixer slot.</p>
-        </div>
-        <div class="decl" id="pkg-app-audioplugin-new">
+        </article>
+        <article class="decl" id="pkg-app-audioplugin-new">
           <pre class="sig" data-nocheck><code>pub fn AudioPlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the audio plugin.</p>
-        </div>
-        <div class="decl" id="pkg-app-impl-14">
+        </article>
+        <article class="decl" id="pkg-app-impl-14">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for AudioPlugin</code></pre>
           <p class="decl-doc">The audio plugin registers no hooks of its own.</p>
-        </div>
-        <div class="decl" id="pkg-app-coreplugin">
+        </article>
+        <article class="decl" id="pkg-app-coreplugin">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct CorePlugin {
   tag : Int32
 }</code></pre>
           <p class="decl-doc">Marker plugin that identifies the packed core stage hooks.</p>
-        </div>
-        <div class="decl" id="pkg-app-coreplugin-new">
+        </article>
+        <article class="decl" id="pkg-app-coreplugin-new">
           <pre class="sig" data-nocheck><code>pub fn CorePlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the core plugin.</p>
-        </div>
-        <div class="decl" id="pkg-app-impl-17">
+        </article>
+        <article class="decl" id="pkg-app-impl-17">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for CorePlugin</code></pre>
           <p class="decl-doc">The core plugin registers no hooks of its own.</p>
-        </div>
-        <div class="decl" id="pkg-app-framepipeline">
+        </article>
+        <article class="decl" id="pkg-app-framepipeline">
           <pre class="sig" data-nocheck><code>pub struct FramePipeline {
   commands : @chan.Mpmc[String]
   audio_out : @out.SpscAudioOutput
@@ -297,92 +282,94 @@ pub(all) struct CorePlugin {
   cancel : @moonsync.CancelToken
 }</code></pre>
           <p class="decl-doc">Unified frame pipeline combining a bounded command queue, wait-free SPSC audio output, zero-copy rollback <code>ShmTransport</code>, and hierarchical <code>CancelToken</code>.</p>
-        </div>
-        <div class="decl" id="pkg-app-framepipeline-audio">
+        </article>
+        <article class="decl" id="pkg-app-framepipeline-audio">
           <pre class="sig" data-nocheck><code>pub fn FramePipeline::audio(Self) -&gt; @out.SpscAudioOutput</code></pre>
           <p class="decl-doc">Access the wait-free SPSC audio output ring.</p>
-        </div>
-        <div class="decl" id="pkg-app-framepipeline-drain-commands">
+        </article>
+        <article class="decl" id="pkg-app-framepipeline-drain-commands">
           <pre class="sig" data-nocheck><code>pub fn FramePipeline::drain_commands(Self, max? : Int32) -&gt; Array[String]</code></pre>
           <p class="decl-doc">Drain up to <code>max</code> queued frame commands in FIFO order.</p>
-        </div>
-        <div class="decl" id="pkg-app-framepipeline-new">
+        </article>
+        <article class="decl" id="pkg-app-framepipeline-new">
           <pre class="sig" data-nocheck><code>pub fn FramePipeline::new(audio_cap? : Int32, net_cap? : Int32) -&gt; Self raise @moonsync.SyncError</code></pre>
           <p class="decl-doc">Create a <code>FramePipeline</code> with the given audio and network ring capacities.</p>
-        </div>
-        <div class="decl" id="pkg-app-framepipeline-push-command">
+        </article>
+        <article class="decl" id="pkg-app-framepipeline-push-command">
           <pre class="sig" data-nocheck><code>pub fn FramePipeline::push_command(Self, String) -&gt; Bool</code></pre>
           <p class="decl-doc">Enqueue a frame command if not cancelled, closed, or full.</p>
-        </div>
-        <div class="decl" id="pkg-app-framepipeline-token">
+        </article>
+        <article class="decl" id="pkg-app-framepipeline-token">
           <pre class="sig" data-nocheck><code>pub fn FramePipeline::token(Self) -&gt; @moonsync.CancelToken</code></pre>
           <p class="decl-doc">Return the root <code>CancelToken</code> for frame subtasks.</p>
-        </div>
-        <div class="decl" id="pkg-app-framepipeline-transport">
+        </article>
+        <article class="decl" id="pkg-app-framepipeline-transport">
           <pre class="sig" data-nocheck><code>pub fn FramePipeline::transport(Self) -&gt; @net.ShmTransport</code></pre>
           <p class="decl-doc">Access the zero-copy shared-memory rollback transport.</p>
-        </div>
-        <div class="decl" id="pkg-app-impl-25">
+        </article>
+        <article class="decl" id="pkg-app-impl-25">
           <pre class="sig" data-nocheck><code>pub impl @moonsync.Closable for FramePipeline</code></pre>
           <p class="decl-doc">Closing cancels the frame token, closes the command queue, audio ring and transport.</p>
-        </div>
-        <div class="decl" id="pkg-app-gamesession">
+        </article>
+        <article class="decl" id="pkg-app-gamesession">
           <pre class="sig" data-nocheck><code>pub struct GameSession {
   app : App
   mut closed : Bool
 }</code></pre>
           <p class="decl-doc">RAII-managed game session implementing <code>@moonsync.Closable</code>.</p>
-        </div>
-        <div class="decl" id="pkg-app-gamesession-is-closed">
+        </article>
+        <article class="decl" id="pkg-app-gamesession-is-closed">
           <pre class="sig" data-nocheck><code>pub fn GameSession::is_closed(Self) -&gt; Bool</code></pre>
           <p class="decl-doc">Whether the session has been closed.</p>
-        </div>
-        <div class="decl" id="pkg-app-gamesession-open">
+        </article>
+        <article class="decl" id="pkg-app-gamesession-open">
           <pre class="sig" data-nocheck><code>pub fn GameSession::open(cfg? : AppConfig) -&gt; Self</code></pre>
           <p class="decl-doc">Open a session and run the startup stage of its application.</p>
-        </div>
-        <div class="decl" id="pkg-app-impl-29">
+        </article>
+        <article class="decl" id="pkg-app-impl-29">
           <pre class="sig" data-nocheck><code>pub impl @moonsync.Closable for GameSession</code></pre>
           <p class="decl-doc">Closing a session flushes its scene world and is idempotent.</p>
-        </div>
-        <div class="decl" id="pkg-app-netrollbackplugin">
+        </article>
+        <article class="decl" id="pkg-app-netrollbackplugin">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct NetRollbackPlugin {
   tag : Int32
 }</code></pre>
           <p class="decl-doc">Marker plugin that owns the rollback network slot.</p>
-        </div>
-        <div class="decl" id="pkg-app-netrollbackplugin-new">
+        </article>
+        <article class="decl" id="pkg-app-netrollbackplugin-new">
           <pre class="sig" data-nocheck><code>pub fn NetRollbackPlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the netcode rollback plugin.</p>
-        </div>
-        <div class="decl" id="pkg-app-impl-32">
+        </article>
+        <article class="decl" id="pkg-app-impl-32">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for NetRollbackPlugin</code></pre>
           <p class="decl-doc">The rollback plugin registers no hooks of its own.</p>
-        </div>
-        <div class="decl" id="pkg-app-physicsplugin">
+        </article>
+        <article class="decl" id="pkg-app-physicsplugin">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct PhysicsPlugin {
   tag : Int32
 }</code></pre>
           <p class="decl-doc">Marker plugin that owns the physics subsystem slot.</p>
-        </div>
-        <div class="decl" id="pkg-app-physicsplugin-new">
+        </article>
+        <article class="decl" id="pkg-app-physicsplugin-new">
           <pre class="sig" data-nocheck><code>pub fn PhysicsPlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the physics plugin.</p>
-        </div>
-        <div class="decl" id="pkg-app-impl-35">
+        </article>
+        <article class="decl" id="pkg-app-impl-35">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for PhysicsPlugin</code></pre>
           <p class="decl-doc">The physics plugin registers no hooks of its own.</p>
-        </div>
+        </article>
+      </div>
     </section>
     <section class="pkg" id="pkg-asset">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame/asset</h2>
         <span class="pkg-count">8 declarations</span>
       </div>
       <p class="pkg-intro">Path-keyed asset store with generation-tracked hot reload and validated WAV / GLB loading.</p>
-        <div class="decl" id="pkg-asset-assetserver">
+      <div class="decls">
+        <article class="decl" id="pkg-asset-assetserver">
           <pre class="sig" data-nocheck><code>pub(all) struct AssetServer {
   by_path : Map[String, @spec.AssetHandle]
   bytes_store : Map[Int32, Bytes]
@@ -390,43 +377,45 @@ pub(all) struct PhysicsPlugin {
   mut next_id : Int32
 }</code></pre>
           <p class="decl-doc">In-memory asset store keyed by path with hot-reload generation tracking.</p>
-        </div>
-        <div class="decl" id="pkg-asset-assetserver-get-bytes">
+        </article>
+        <article class="decl" id="pkg-asset-assetserver-get-bytes">
           <pre class="sig" data-nocheck><code>pub fn AssetServer::get_bytes(Self, @spec.AssetHandle) -&gt; Bytes?</code></pre>
           <p class="decl-doc">Return the bytes stored for a handle's id.</p>
-        </div>
-        <div class="decl" id="pkg-asset-assetserver-load-bytes">
+        </article>
+        <article class="decl" id="pkg-asset-assetserver-load-bytes">
           <pre class="sig" data-nocheck><code>pub fn AssetServer::load_bytes(Self, String, Bytes) -&gt; @spec.AssetHandle</code></pre>
           <p class="decl-doc">Load or reload raw bytes at <code>path</code>, bumping the generation on reload.</p>
-        </div>
-        <div class="decl" id="pkg-asset-assetserver-load-glb">
+        </article>
+        <article class="decl" id="pkg-asset-assetserver-load-glb">
           <pre class="sig" data-nocheck><code>pub fn AssetServer::load_glb(Self, String, Bytes) -&gt; Result[@spec.AssetHandle, String]</code></pre>
           <p class="decl-doc">Validate GLB bytes with the glTF loader before storing them.</p>
-        </div>
-        <div class="decl" id="pkg-asset-assetserver-load-wav">
+        </article>
+        <article class="decl" id="pkg-asset-assetserver-load-wav">
           <pre class="sig" data-nocheck><code>pub fn AssetServer::load_wav(Self, String, Bytes) -&gt; Result[@spec.AssetHandle, String]</code></pre>
           <p class="decl-doc">Validate WAV bytes with the audio decoder before storing them.</p>
-        </div>
-        <div class="decl" id="pkg-asset-assetserver-new">
+        </article>
+        <article class="decl" id="pkg-asset-assetserver-new">
           <pre class="sig" data-nocheck><code>pub fn AssetServer::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create an empty asset server.</p>
-        </div>
-        <div class="decl" id="pkg-asset-assetserver-reload">
+        </article>
+        <article class="decl" id="pkg-asset-assetserver-reload">
           <pre class="sig" data-nocheck><code>pub fn AssetServer::reload(Self, String, Bytes) -&gt; @spec.AssetHandle?</code></pre>
           <p class="decl-doc">Replace the bytes of an already known path; <code>None</code> when the path is unknown.</p>
-        </div>
-        <div class="decl" id="pkg-asset-assetserver-state">
+        </article>
+        <article class="decl" id="pkg-asset-assetserver-state">
           <pre class="sig" data-nocheck><code>pub fn AssetServer::state(Self, @spec.AssetHandle) -&gt; @spec.AssetState</code></pre>
           <p class="decl-doc">Return the lifecycle state of a handle, or <code>Pending</code> if untracked.</p>
-        </div>
+        </article>
+      </div>
     </section>
     <section class="pkg" id="pkg-scene">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame/scene</h2>
         <span class="pkg-count">5 declarations</span>
       </div>
       <p class="pkg-intro">Scene graph over the component world with hierarchical transform propagation.</p>
-        <div class="decl" id="pkg-scene-scenegraph">
+      <div class="decls">
+        <article class="decl" id="pkg-scene-scenegraph">
           <pre class="sig" data-nocheck><code>pub(all) struct SceneGraph {
   world : @world.World
   c_name : @spec.ComponentId
@@ -437,42 +426,46 @@ pub(all) struct PhysicsPlugin {
   global_pos : Map[Int32, (Double, Double)]
 }</code></pre>
           <p class="decl-doc">Entity hierarchy over a component world with cached local and global positions.</p>
-        </div>
-        <div class="decl" id="pkg-scene-scenegraph-global-position">
+        </article>
+        <article class="decl" id="pkg-scene-scenegraph-global-position">
           <pre class="sig" data-nocheck><code>pub fn SceneGraph::global_position(Self, @spec.Entity) -&gt; (Double, Double)?</code></pre>
           <p class="decl-doc">Return the last propagated global position of an entity.</p>
-        </div>
-        <div class="decl" id="pkg-scene-scenegraph-new">
+        </article>
+        <article class="decl" id="pkg-scene-scenegraph-new">
           <pre class="sig" data-nocheck><code>pub fn SceneGraph::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create a scene graph with the components it needs registered on its world.</p>
-        </div>
-        <div class="decl" id="pkg-scene-scenegraph-propagate-transforms">
+        </article>
+        <article class="decl" id="pkg-scene-scenegraph-propagate-transforms">
           <pre class="sig" data-nocheck><code>pub fn SceneGraph::propagate_transforms(Self) -&gt; Unit</code></pre>
           <p class="decl-doc">Recompute global positions down every hierarchy from its roots.</p>
-        </div>
-        <div class="decl" id="pkg-scene-scenegraph-spawn-node">
+        </article>
+        <article class="decl" id="pkg-scene-scenegraph-spawn-node">
           <pre class="sig" data-nocheck><code>pub fn SceneGraph::spawn_node(Self, String, Double, Double, parent? : @spec.Entity) -&gt; @spec.Entity</code></pre>
           <p class="decl-doc">Spawn a named node at a local position, optionally parented to another entity.</p>
-        </div>
+        </article>
+      </div>
     </section>
     <section class="pkg" id="pkg-phys">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame/phys</h2>
         <span class="pkg-count">1 declarations</span>
       </div>
       <p class="pkg-intro">Add dynamic circle bodies to the shared 2D physics world.</p>
-        <div class="decl" id="pkg-phys-add-circle">
+      <div class="decls">
+        <article class="decl" id="pkg-phys-add-circle">
           <pre class="sig" data-nocheck><code>pub fn add_circle(@p2d.World2D, Double, Double, Double, Double) -&gt; Int32</code></pre>
           <p class="decl-doc">Add a dynamic circle body to a 2D world.</p>
-        </div>
+        </article>
+      </div>
     </section>
     <section class="pkg" id="pkg-spec">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame/spec</h2>
         <span class="pkg-count">15 declarations</span>
       </div>
       <p class="pkg-intro">Shared contracts: frame stages, the fixed-step clock, asset handles, 2D transforms, the plugin registry and the open Plugin trait.</p>
-        <div class="decl" id="pkg-spec-assethandle">
+      <div class="decls">
+        <article class="decl" id="pkg-spec-assethandle">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct AssetHandle {
   id : Int32
@@ -480,8 +473,8 @@ pub(all) struct AssetHandle {
   generation : Int32
 }</code></pre>
           <p class="decl-doc">Identity of a loaded asset: stable id, path, and reload generation.</p>
-        </div>
-        <div class="decl" id="pkg-spec-assetstate">
+        </article>
+        <article class="decl" id="pkg-spec-assetstate">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum AssetState {
   Pending
@@ -489,8 +482,8 @@ pub(all) enum AssetState {
   Failed
 }</code></pre>
           <p class="decl-doc">Lifecycle of an asset tracked by an asset server.</p>
-        </div>
-        <div class="decl" id="pkg-spec-pluginregistry">
+        </article>
+        <article class="decl" id="pkg-spec-pluginregistry">
           <pre class="sig" data-nocheck><code>pub(all) struct PluginRegistry {
   registered : Array[String]
   on_startup : Array[() -&gt; Unit]
@@ -499,28 +492,28 @@ pub(all) enum AssetState {
   on_render : Array[() -&gt; Unit]
 }</code></pre>
           <p class="decl-doc">Hooks contributed by plugins for each stage of the application loop.</p>
-        </div>
-        <div class="decl" id="pkg-spec-pluginregistry-add-fixed-update">
+        </article>
+        <article class="decl" id="pkg-spec-pluginregistry-add-fixed-update">
           <pre class="sig" data-nocheck><code>pub fn PluginRegistry::add_fixed_update(Self, (Double) -&gt; Unit) -&gt; Unit</code></pre>
           <p class="decl-doc">Register a hook that runs once per fixed simulation step.</p>
-        </div>
-        <div class="decl" id="pkg-spec-pluginregistry-add-render">
+        </article>
+        <article class="decl" id="pkg-spec-pluginregistry-add-render">
           <pre class="sig" data-nocheck><code>pub fn PluginRegistry::add_render(Self, () -&gt; Unit) -&gt; Unit</code></pre>
           <p class="decl-doc">Register a hook that runs after transforms are propagated each frame.</p>
-        </div>
-        <div class="decl" id="pkg-spec-pluginregistry-add-startup">
+        </article>
+        <article class="decl" id="pkg-spec-pluginregistry-add-startup">
           <pre class="sig" data-nocheck><code>pub fn PluginRegistry::add_startup(Self, () -&gt; Unit) -&gt; Unit</code></pre>
           <p class="decl-doc">Register a hook that runs once before the first frame.</p>
-        </div>
-        <div class="decl" id="pkg-spec-pluginregistry-add-update">
+        </article>
+        <article class="decl" id="pkg-spec-pluginregistry-add-update">
           <pre class="sig" data-nocheck><code>pub fn PluginRegistry::add_update(Self, (Double) -&gt; Unit) -&gt; Unit</code></pre>
           <p class="decl-doc">Register a hook that runs once per rendered frame.</p>
-        </div>
-        <div class="decl" id="pkg-spec-pluginregistry-new">
+        </article>
+        <article class="decl" id="pkg-spec-pluginregistry-new">
           <pre class="sig" data-nocheck><code>pub fn PluginRegistry::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create an empty registry with no hooks.</p>
-        </div>
-        <div class="decl" id="pkg-spec-stage">
+        </article>
+        <article class="decl" id="pkg-spec-stage">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum Stage {
   Startup
@@ -531,12 +524,12 @@ pub(all) enum Stage {
   Render
 }</code></pre>
           <p class="decl-doc">Stages of a frame in execution order, from startup to render.</p>
-        </div>
-        <div class="decl" id="pkg-spec-stage-order">
+        </article>
+        <article class="decl" id="pkg-spec-stage-order">
           <pre class="sig" data-nocheck><code>pub fn Stage::order(Self) -&gt; Int32</code></pre>
           <p class="decl-doc">Numeric position of the stage inside a frame; larger runs later.</p>
-        </div>
-        <div class="decl" id="pkg-spec-time">
+        </article>
+        <article class="decl" id="pkg-spec-time">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct Time {
   mut dt : Double
@@ -547,16 +540,16 @@ pub(all) struct Time {
   mut fixed_steps : Int32
 }</code></pre>
           <p class="decl-doc">Frame and fixed-step clock with a leftover accumulator.</p>
-        </div>
-        <div class="decl" id="pkg-spec-time-advance">
+        </article>
+        <article class="decl" id="pkg-spec-time-advance">
           <pre class="sig" data-nocheck><code>pub fn Time::advance(Self, Double) -&gt; Int32</code></pre>
           <p class="decl-doc">Advance the clock by <code>dt</code> seconds and return how many fixed steps are due.</p>
-        </div>
-        <div class="decl" id="pkg-spec-time-new">
+        </article>
+        <article class="decl" id="pkg-spec-time-new">
           <pre class="sig" data-nocheck><code>pub fn Time::new(fixed_dt? : Double) -&gt; Self</code></pre>
           <p class="decl-doc">Create a clock with the given fixed timestep in seconds.</p>
-        </div>
-        <div class="decl" id="pkg-spec-transform2d">
+        </article>
+        <article class="decl" id="pkg-spec-transform2d">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct Transform2D {
   x : Double
@@ -564,22 +557,24 @@ pub(all) struct Transform2D {
   rot : Double
 }</code></pre>
           <p class="decl-doc">Position and rotation of a node on the 2D plane.</p>
-        </div>
-        <div class="decl" id="pkg-spec-plugin">
+        </article>
+        <article class="decl" id="pkg-spec-plugin">
           <pre class="sig" data-nocheck><code>pub(open) trait Plugin {
   fn name(Self) -&gt; String
   fn register(Self, PluginRegistry) -&gt; Unit
 }</code></pre>
           <p class="decl-doc">Extension point that contributes hooks under a unique name.</p>
-        </div>
+        </article>
+      </div>
     </section>
     <section class="pkg" id="pkg-slice">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame/slice</h2>
         <span class="pkg-count">12 declarations</span>
       </div>
       <p class="pkg-intro">A deterministic playable PaddleArena slice with snapshots, rollback checks and four render backends.</p>
-        <div class="decl" id="pkg-slice-arenasnapshot">
+      <div class="decls">
+        <article class="decl" id="pkg-slice-arenasnapshot">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct ArenaSnapshot {
   tick : Int32
@@ -592,8 +587,8 @@ pub(all) struct ArenaSnapshot {
   bricks : Array[Bool]
 }</code></pre>
           <p class="decl-doc">Deterministic snapshot for rollback &amp; cross-target parity checks.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena">
           <pre class="sig" data-nocheck><code>pub struct PaddleArena {
   app : @app.App
   width : Int32
@@ -611,94 +606,134 @@ pub(all) struct ArenaSnapshot {
   bricks : Array[Bool]
 }</code></pre>
           <p class="decl-doc">Playable 2D arcade slice (<code>PaddleArena</code>) rendering identically across SVG, Record, TTY, and software RGBA8888 backends.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-new">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-new">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::new(config? : @app.AppConfig) -&gt; Self</code></pre>
           <p class="decl-doc">Create a fresh arena with twelve bricks, a centered paddle, and a ball in play.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-render-record">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-render-record">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::render_record(Self) -&gt; String raise @spec.Refused</code></pre>
           <p class="decl-doc">Render the current arena frame to the text record backend.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-render-rgba">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-render-rgba">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::render_rgba(Self) -&gt; Bytes raise @spec.Refused</code></pre>
           <p class="decl-doc">Render the current arena frame to a software RGBA8888 pixel buffer.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-render-svg">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-render-svg">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::render_svg(Self) -&gt; String raise @spec.Refused</code></pre>
           <p class="decl-doc">Render the current arena frame to an SVG document.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-render-tty">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-render-tty">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::render_tty(Self) -&gt; String raise @spec.Refused</code></pre>
           <p class="decl-doc">Render the current arena frame to an ANSI terminal frame.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-restore">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-restore">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::restore(Self, ArenaSnapshot) -&gt; Unit</code></pre>
           <p class="decl-doc">Restore the mutable arena state from a snapshot.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-snapshot">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-snapshot">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::snapshot(Self) -&gt; ArenaSnapshot</code></pre>
           <p class="decl-doc">Copy the mutable arena state into a detached deterministic snapshot.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-state-hash">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-state-hash">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::state_hash(Self) -&gt; UInt64</code></pre>
           <p class="decl-doc">Deterministic 64-bit FNV-1a checksum of the arena state.</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-step">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-step">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::step(Self, Int32) -&gt; Unit</code></pre>
           <p class="decl-doc">Advance one fixed frame (<code>input_dir</code>: -1 left, 0 stay, +1 right).</p>
-        </div>
-        <div class="decl" id="pkg-slice-paddlearena-to-frame">
+        </article>
+        <article class="decl" id="pkg-slice-paddlearena-to-frame">
           <pre class="sig" data-nocheck><code>pub fn PaddleArena::to_frame(Self) -&gt; @spec.Frame</code></pre>
           <p class="decl-doc">Build the logical <code>Frame</code> that every rendering backend consumes.</p>
-        </div>
+        </article>
+      </div>
     </section>
     <section class="pkg" id="pkg-laws">
-      <div class="pkg-hd">
+      <div class="pkg-head">
         <h2>moongame/laws</h2>
         <span class="pkg-count">5 declarations</span>
       </div>
       <p class="pkg-intro">Proof laws for fixed-step bounds, stage ordering, reload generations, plugin counts and non-negative substeps.</p>
-        <div class="decl" id="pkg-laws-law-fixed-remainder-bound">
+      <div class="decls">
+        <article class="decl" id="pkg-laws-law-fixed-remainder-bound">
           <pre class="sig" data-nocheck><code>pub fn law_fixed_remainder_bound(Int32, Int32) -&gt; Bool</code></pre>
           <p class="decl-doc">A remainder strictly smaller than the fixed step stays inside its bound.</p>
-        </div>
-        <div class="decl" id="pkg-laws-law-plugin-count-monotone">
+        </article>
+        <article class="decl" id="pkg-laws-law-plugin-count-monotone">
           <pre class="sig" data-nocheck><code>pub fn law_plugin_count_monotone(Int32, Int32) -&gt; Bool</code></pre>
           <p class="decl-doc">Registering plugins never reduces the plugin count.</p>
-        </div>
-        <div class="decl" id="pkg-laws-law-reload-gen-increases">
+        </article>
+        <article class="decl" id="pkg-laws-law-reload-gen-increases">
           <pre class="sig" data-nocheck><code>pub fn law_reload_gen_increases(Int32, Int32) -&gt; Bool</code></pre>
           <p class="decl-doc">Reloading an asset always produces a strictly newer generation.</p>
-        </div>
-        <div class="decl" id="pkg-laws-law-stage-order-strict">
+        </article>
+        <article class="decl" id="pkg-laws-law-stage-order-strict">
           <pre class="sig" data-nocheck><code>pub fn law_stage_order_strict(Int32, Int32) -&gt; Bool</code></pre>
           <p class="decl-doc">A later stage index compares strictly after an earlier one.</p>
-        </div>
-        <div class="decl" id="pkg-laws-law-substeps-nonneg">
+        </article>
+        <article class="decl" id="pkg-laws-law-substeps-nonneg">
           <pre class="sig" data-nocheck><code>pub fn law_substeps_nonneg(Int32) -&gt; Bool</code></pre>
           <p class="decl-doc">The fixed-step count produced by <code>Time::advance</code> is never negative.</p>
-        </div>
+        </article>
+      </div>
     </section>
   </div>
 </div>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="f-brand">
-      <img src="assets/logo.svg" alt="" width="44" height="44">
-      <p data-zh="moongame：MoonBit 的 2D 与 3D 游戏引擎总装层，把循环、场景、物理、资源、回滚与多后端渲染裁进同一条纸路。">moongame: a 2D and 3D game engine assembly layer for MoonBit that cuts the loop, scenes, physics, assets, rollback and multi-backend rendering into one path of paper.</p>
+<footer class="site-foot">
+  <div class="foot-banks" aria-hidden="true">
+    <img class="bank bank-tl" src="assets/stage-cloud-tl.svg" alt="">
+    <img class="bank bank-tr" src="assets/stage-cloud-tr.svg" alt="">
+    <div class="foot-glow"></div>
+  </div>
+  <div class="foot-in wrap">
+    <div class="foot-cta rv">
+      <p class="kicker" data-zh="舞台已经搭好">The stage is open</p>
+      <h2 data-zh-html="把引擎裁开，<em>看每一层如何动。</em>">Cut the engine open and <em>watch every layer move.</em></h2>
+      <p data-zh="演示页加载由 MoonBit 现编的 moongame.js：挡板游戏逐帧由库渲染，纸偶手臂用两骨 IK 实时求解，重力圆体互相碰撞，资源代数随热重载递增。">The showcase loads moongame.js compiled from MoonBit: the paddle game is rendered by the library frame by frame, the puppet arm is solved live with two-bone IK, gravity circles collide, and the asset generation climbs on every reload.</p>
+      <div class="foot-cta-row">
+        <a class="btn btn--clay" href="showcase.html"><span data-zh="打开实机演示">Open the live showcase</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+        <a class="btn btn--ghost" href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener"><span data-zh="在 mooncakes 查看">See it on mooncakes</span></a>
+      </div>
     </div>
-    <nav class="f-links" aria-label="Footer">
-      <a href="index.html" data-zh="主页">Home</a>
-      <a href="guide.html" data-zh="指南">Guide</a>
-      <a href="api.html" data-zh="API 参考">API</a>
-      <a href="showcase.html" data-zh="实机演示">Showcase</a>
-      <a href="https://github.com/moonbitstack/moongame" rel="noopener">GitHub ↗</a>
-      <a href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener">mooncakes ↗</a>
-    </nav>
-    <p class="f-note">© 2026 moonbitstack · Apache-2.0 · <span data-zh="用纸片与 MoonBit 拼成">cut from paper and MoonBit</span></p>
+    <img class="foot-rabbit" src="assets/rabbit.svg" alt="" width="140" height="170">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.svg" alt="" width="38" height="38">
+        <p data-zh="moongame 是 MoonBit 的 2D 与 3D 游戏引擎总装层：把定步循环、插件阶段、场景层级、物理、资源热重载、回滚与多后端渲染裁进同一条纸路。">moongame is a 2D &amp; 3D game engine assembly layer for MoonBit: it cuts the fixed-step loop, plugin stages, scene hierarchy, physics, hot-reload assets, rollback and multi-backend rendering into one path of paper.</p>
+      </div>
+      <nav class="foot-col" aria-label="Site">
+        <h3 data-zh="站点">Site</h3>
+        <ul>
+          <li><a href="index.html" data-zh="主页">Home</a></li>
+          <li><a href="guide.html" data-zh="指南">Guide</a></li>
+          <li><a href="api.html" data-zh="API 参考">API reference</a></li>
+          <li><a href="showcase.html" data-zh="实机演示">Showcase</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Project">
+        <h3 data-zh="项目">Project</h3>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moongame" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener">mooncakes ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/issues" rel="noopener" data-zh="问题反馈 ↗">Issues ↗</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Docs">
+        <h3 data-zh="文档">Docs</h3>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/README.md" rel="noopener">README ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/docs/skills/moongame/SKILL.md" rel="noopener">SKILL.md ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/LICENSE" rel="noopener">Apache-2.0 ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 moonbitstack · Apache-2.0</span>
+      <span data-zh="用纸片与 MoonBit 拼成">cut from paper and MoonBit</span>
+    </div>
   </div>
 </footer>
 

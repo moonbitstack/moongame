@@ -1,29 +1,28 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moongame showcase — drive the engine in your browser</title>
 <meta name="description" content="Drive the real moongame library compiled to JavaScript: play PaddleArena, watch two-bone IK, collide gravity bodies, hot-reload an asset and compare Record and TTY backends.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%236d8899' stroke='%23f6efe3' stroke-width='5' stroke-linejoin='round' d='M64 117C47 108 22 94 13 69C9 55 16 43 21 25L24 8C24.5 4 29 3.4 33 7C42 18 52 26 64 29C76 26 86 18 95 7C99 3.4 103.5 4 104 8L107 25C112 43 119 55 115 69C106 94 81 108 64 117Z'/%3E%3Cpath fill='none' stroke='%232a353e' stroke-width='4' stroke-linecap='round' d='M35 58C40 65 50 65 55 57M73 57C78 65 88 65 93 58'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='58' fill='%2338576a'/%3E%3Ccircle cx='64' cy='60' r='37' fill='%23f2e1c2'/%3E%3Cg fill='%232c4757' stroke='%23fbf4e6' stroke-width='4' stroke-linejoin='round'%3E%3Cellipse cx='70' cy='79' rx='13' ry='11'/%3E%3Ccircle cx='58' cy='68' r='10'/%3E%3Cpath d='M51 62C47.5 51 45.5 40 49.5 33.5 54 29.5 58.5 36 59.5 44 60.5 51 60.5 57 59.5 63Z'/%3E%3Cpath d='M61 61C62 49 65.5 37 70.5 33 75 31 77.5 37 75.5 44 72.5 52 69.5 58 66 63Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 <script>
+document.documentElement.classList.add("js");
 (function () {
   try {
     var s = window.sessionStorage;
     var theme = s.getItem("mg-theme") || "system";
     var tz = s.getItem("mg-tz") || "";
+    var lang = s.getItem("mg-lang");
+    if (["system", "light", "dark", "scheduled"].indexOf(theme) < 0) theme = "system";
     if (tz) {
       try { new Intl.DateTimeFormat("en", { timeZone: tz }).format(new Date()); } catch (e) { tz = ""; }
     }
     var resolved;
-    if (theme === "light" || theme === "dark") {
-      resolved = theme;
-    } else if (theme === "scheduled") {
+    if (theme === "light" || theme === "dark") resolved = theme;
+    else if (theme === "scheduled") {
       try {
         var h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: tz || undefined, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
         resolved = h >= 7 && h < 19 ? "light" : "dark";
@@ -32,74 +31,69 @@
       resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
     document.documentElement.setAttribute("data-theme", resolved);
-    var lang = s.getItem("mg-lang");
     if (!lang) {
       var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
       lang = String(nav).toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
     }
-    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
     window.__mgBoot = { theme: theme, tz: tz, lang: lang };
   } catch (e) {
     window.__mgBoot = { theme: "system", tz: "", lang: "en" };
   }
 })();
 </script>
-
 </head>
 <body>
 <a class="skip-link" href="#main" data-zh="跳到正文">Skip to content</a>
+<div class="scroll-rail" aria-hidden="true"><div class="scroll-thumb"></div></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="moongame home">
-    <img src="assets/logo.svg" alt="" width="36" height="36">
-    <span class="brand-word">moongame</span>
-  </a>
-  <nav class="topnav" aria-label="Primary">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="moongame home">
+      <img src="assets/logo.svg" width="34" height="34" alt="">
+      <span class="brand-name">moongame</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
     <a href="index.html" data-zh="首页">Home</a>
     <a href="guide.html" data-zh="指南">Guide</a>
     <a href="api.html" data-zh="API 参考">API</a>
     <a href="showcase.html" aria-current="page" data-zh="实机演示">Showcase</a>
-  </nav>
-  <div class="top-actions">
-    <button class="chip-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
-    <button class="knot-btn" id="settings-toggle" type="button" aria-controls="settings-drawer" aria-expanded="false" aria-label="Theme and time zone settings">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c1.7 2.6 1.7 5.1 0 7.7 2.6-1.7 5.1-1.7 7.7 0-2.6 1.7-5.1 1.7-7.7 0 1.7 2.6 1.7 5.1 0 7.7-1.7-2.6-1.7-5.1 0-7.7-2.6 1.7-5.1 1.7-7.7 0 2.6-1.7 5.1-1.7 7.7 0-1.7-2.6-1.7-5.1 0-7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
-    </button>
-    <a class="gh-link" href="https://github.com/moonbitstack/moongame" rel="noopener" aria-label="moongame on GitHub">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      <span>GitHub</span>
-    </a>
+    </nav>
+    <div class="top-actions">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+      <button class="icon-btn" id="settings-toggle" type="button" aria-controls="settings-drawer" aria-expanded="false" aria-label="Paper settings: theme and time zone"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M14.8 4.2a7.6 7.6 0 1 0 5 12.8A8.8 8.8 0 0 1 14.8 4.2Z"/><path d="M18.4 5.2v3M16.9 6.7h3"/></svg></button>
+      <a class="gh-link" href="https://github.com/moonbitstack/moongame" rel="noopener" aria-label="moongame on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+    </div>
   </div>
 </header>
 
+<div class="drawer-veil" id="drawer-veil"></div>
 <aside class="drawer" id="settings-drawer" aria-hidden="true" aria-label="Display settings">
-  <div class="drawer-card sheet">
+  <div class="drawer-sheet">
     <div class="drawer-head">
-      <h2 data-zh="纸面设置">Paper settings</h2>
-      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close settings">×</button>
+      <div>
+        <p class="kicker" data-zh="纸面设置">Paper settings</p>
+        <h2 data-zh="选择这一页的纸面与语言">Dusk, paper and tongue</h2>
+      </div>
+      <button class="icon-x" id="drawer-close" type="button" aria-label="Close settings"><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
     </div>
     <fieldset class="field">
       <legend data-zh="主题">Theme</legend>
-      <div class="theme-tabs">
-        <button class="theme-tab" type="button" data-theme-opt="system" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
-          <span data-zh="跟随系统">System</span>
+      <div class="theme-grid">
+        <button class="theme-opt" type="button" data-theme-opt="system" aria-pressed="true">
+          <span class="swatch swatch--system" aria-hidden="true"></span><span data-zh="跟随系统">System</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="light" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
-          <span data-zh="浅色纸面">Light</span>
+        <button class="theme-opt" type="button" data-theme-opt="light" aria-pressed="false">
+          <span class="swatch swatch--light" aria-hidden="true"></span><span data-zh="浅色纸面">Light</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="dark" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7l8-3 8 3-8 3-8-3Z"/><path d="M4 12l8 3 8-3M4 17l8 3 8-3"/></svg>
-          <span data-zh="深色纸面">Dark</span>
+        <button class="theme-opt" type="button" data-theme-opt="dark" aria-pressed="false">
+          <span class="swatch swatch--dark" aria-hidden="true"></span><span data-zh="深色纸面">Dark</span>
         </button>
-        <button class="theme-tab" type="button" data-theme-opt="scheduled" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 2"/></svg>
-          <span data-zh="昼夜间轮换">Scheduled</span>
+        <button class="theme-opt" type="button" data-theme-opt="scheduled" aria-pressed="false">
+          <span class="swatch swatch--scheduled" aria-hidden="true"></span><span data-zh="昼夜轮换">Scheduled</span>
         </button>
       </div>
     </fieldset>
     <fieldset class="field">
-      <legend data-zh="IANA 时区">IANA time zone</legend>
+      <legend data-zh="IANA 时区（按本地时间切换昼夜）">IANA time zone</legend>
       <input class="tz-input" id="tz-input" name="tz" type="text" list="tz-list" autocomplete="off" spellcheck="false" aria-describedby="tz-status">
       <datalist id="tz-list">
         <option value="UTC"></option>
@@ -119,166 +113,142 @@
     </fieldset>
     <fieldset class="field">
       <legend data-zh="语言">Language</legend>
-      <div class="lang-tabs">
-        <button class="lang-tab" type="button" data-lang-opt="en" aria-pressed="false">English</button>
-        <button class="lang-tab" type="button" data-lang-opt="zh" aria-pressed="false">中文</button>
+      <div class="lang-grid">
+        <button class="lang-opt" type="button" data-lang-opt="en" aria-pressed="false">English</button>
+        <button class="lang-opt" type="button" data-lang-opt="zh" aria-pressed="false">中文</button>
       </div>
     </fieldset>
-    <p class="drawer-foot" data-zh="主题与语言选择只保留在此次浏览会话中；时区按浏览器支持的 IANA 名称解析。">Theme and language choices last for this browsing session; the time zone is resolved through the IANA database in your browser.</p>
+    <p class="drawer-note" data-zh="主题、时区与语言只保留在这次浏览会话中；时区按浏览器支持的 IANA 名称解析。">Theme, time zone and language last for this browsing session; the zone is resolved through the IANA database in your browser.</p>
   </div>
 </aside>
 
 <main id="main">
-<section class="page-banner">
-  <div class="theatre " aria-hidden="true">
-    <div class="wash"></div>
-    <div class="cloud-field" data-parallax="0.6">
-      <span class="puff" style="--w:210px;left:-82px;top:54px;--c:var(--dust-deep);--rot:-8deg;--delay:-2s"></span>
-      <span class="puff" style="--w:150px;left:-30px;top:126px;--c:var(--sand);--rot:6deg;--delay:-4s"></span>
-      <span class="puff" style="--w:104px;left:40px;top:96px;--c:var(--card);--rot:-4deg;--delay:-6s"></span>
-      <span class="puff" style="--w:226px;right:-88px;top:64px;--c:var(--dust);--rot:9deg;--delay:-3s"></span>
-      <span class="puff" style="--w:158px;right:-36px;top:138px;--c:var(--sand-2);--rot:-6deg;--delay:-5s"></span>
-      <span class="puff" style="--w:100px;right:44px;top:106px;--c:var(--card-2);--rot:4deg;--delay:-1s"></span>
+<header class="stage stage--banner">
+  <img class="stage-ink" src="assets/stage-ink.svg" alt="">
+  <div class="stage-veil" aria-hidden="true"></div>
+  <img class="bank bank-tl" src="assets/stage-cloud-tl.svg" alt="" data-depth="0.3">
+  <img class="bank bank-tr" src="assets/stage-cloud-tr.svg" alt="" data-depth="0.22">
+  <img class="stage-waves" src="assets/stage-waves.svg" alt="">
+  <div class="stage-content">
+    <div class="wrap banner-in">
+      <p class="kicker" data-zh="实机演示 · MoonBit 现编">Live showcase · built from MoonBit</p>
+      <h1 data-zh-html="把引擎放上纸面，<em>亲手拉动它。</em>">Put the engine on paper and <em>pull it yourself.</em></h1>
+      <p class="lede" data-zh-html="这一页加载 <code>docs/engine/moongame.js</code>，由 <code>src/examples/browser</code> 现编得到，调用的就是真实的 <code>PaddleArena</code>、<code>App</code>、<code>AssetServer</code>、<code>SceneGraph</code> 与两骨 IK。下面每一个数字都来自库的返回值。">This page loads <code>docs/engine/moongame.js</code>, built from <code>src/examples/browser</code>. Every number below comes from the real <code>PaddleArena</code>, <code>App</code>, <code>AssetServer</code>, <code>SceneGraph</code> and two-bone IK — nothing is a scripted mock.</p>
     </div>
-    <div class="scallop scallop--top" style="--c:var(--dust-deep);--b:30px;height:70px;top:0"></div>
-    <div class="scallop scallop--top" style="--c:var(--dust);--b:25px;height:62px;top:32px"></div>
-    <div class="scallop scallop--top" style="--c:var(--sand-2);--b:21px;height:54px;top:58px"></div>
-    <div class="scallop scallop--top" style="--c:var(--card-2);--b:18px;height:48px;top:82px"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--dust-deep);--b:28px;height:82px;bottom:0"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--dust);--b:24px;height:74px;bottom:24px"></div>
-    <div class="scallop scallop--bottom" style="--c:var(--sand);--b:21px;height:66px;bottom:46px"></div>
   </div>
-  <div class="page-banner-inner">
-    <p class="eyebrow" data-zh="实机演示 · 由 MoonBit 现编">Live showcase · compiled from MoonBit</p>
-    <h1 data-zh-html="把引擎放在纸面上，<em>亲手拉动它。</em>">Put the engine on paper and <em>pull it yourself.</em></h1>
-    <p class="lede" data-zh-html="这一页加载的 <code>docs/engine/moongame.js</code> 由 <code>src/examples/browser</code> 现编得到，调用的是真实的 <code>PaddleArena</code>、<code>App</code>、<code>AssetServer</code> 与两骨 IK。所有数字都来自库的返回值。">
-      This page loads <code>docs/engine/moongame.js</code>, built from <code>src/examples/browser</code>. Every number below comes from the real <code>PaddleArena</code>, <code>App</code>, <code>AssetServer</code> and two-bone IK — nothing is a scripted mock.
-    </p>
-  </div>
-</section>
+</header>
 
-<section class="section" style="padding-top: 0; margin-top: -46px; position: relative; z-index: 3;">
+<section class="section section--tight">
   <div class="wrap">
-    <div class="showcase-grid" data-demo="full">
-      <div class="showcase-stage">
-        <article class="live-card" tabindex="0" aria-label="Live moongame showcase card">
-          <div class="card-back card-back--blue" aria-hidden="true"></div>
-          <div class="card-back card-back--sand" aria-hidden="true"></div>
-          <div class="card-paper">
-            <div class="card-meta">
-              <span>LIVE · PAPER FOX STAGE</span>
-              <span class="card-dot" aria-hidden="true"></span>
-              <span>real moongame.js</span>
+    <div class="show-grid" data-demo="full">
+      <div class="show-stage">
+        <article class="puppet live-card" tabindex="0" aria-label="Live moongame showcase card">
+          <span class="puppet-back puppet-back--blue" aria-hidden="true"></span>
+          <span class="puppet-back puppet-back--sand" aria-hidden="true"></span>
+          <div class="puppet-face">
+            <div class="puppet-bar">
+              <span>Live</span><i class="live-dot" aria-hidden="true"></i>
+              <span data-zh="纸偶剧场 · 实机">Paper puppet theatre</span>
+              <span class="puppet-api">mgDemo()</span>
             </div>
-            <div class="stage-frame">
-              <div class="stage-view" data-live-view aria-hidden="true"></div>
-              <div class="stage-clouds" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="puppet-screen">
+              <div class="screen-live" data-live-view aria-hidden="true"></div>
             </div>
-            <img class="card-fox" src="assets/fox.svg" alt="" width="220" height="276">
-            <div class="card-hud" aria-live="off">
-              <span class="tag">tick <b data-bind="tick">0</b></span>
-              <span class="tag">score <b data-bind="score">0</b></span>
-              <span class="tag">bricks <b data-bind="bricks">12</b></span>
-              <span class="tag">gen <b data-bind="assetGen">1</b></span>
+            <div class="puppet-hud" aria-live="off">
+              <span class="ticket"><span>tick</span><b data-bind="tick">0</b></span>
+              <span class="ticket"><span>score</span><b data-bind="score">0</b></span>
+              <span class="ticket"><span data-zh="bricks">bricks</span><b data-bind="bricks">12</b></span>
+              <span class="ticket"><span>gen</span><b data-bind="assetGen">1</b></span>
             </div>
-            <div class="showcase-controls">
-              <button class="cut-btn" type="button" data-dir="-1" aria-label="Move left">
-                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>
-                <span data-zh="向左">Left</span>
+            <div class="show-ctl">
+              <button class="ctl" type="button" data-dir="-1" aria-label="Move paddle left"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 3.6 5.4 8l4.4 4.4"/></svg></button>
+              <button class="ctl" type="button" data-dir="1" aria-label="Move paddle right"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.6 10.6 8l-4.4 4.4"/></svg></button>
+              <button class="ctl ctl--toggle" type="button" data-action="auto" aria-pressed="true">
+                <i class="dot" aria-hidden="true"></i><span data-auto-label data-zh="自动操控：开">Auto play: on</span>
               </button>
-              <button class="cut-btn" type="button" data-dir="1" aria-label="Move right">
-                <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg>
-                <span data-zh="向右">Right</span>
-              </button>
-              <button class="toggle-btn" type="button" data-action="auto" aria-pressed="true">
-                <span class="dot" aria-hidden="true"></span>
-                <span data-auto-label data-zh="自动操控：开">Auto play: on</span>
-              </button>
-              <button class="cut-btn cut-btn--wide" type="button" data-action="reload" data-zh="热重载资源">Reload asset</button>
+              <button class="ctl" type="button" data-action="reload" data-zh="热重载资源">Reload asset</button>
             </div>
-            <p class="card-caption" data-zh-html="焦点在这张卡片上时，也可以按 <code>←</code> / <code>→</code> 操作挡板。画面来自每帧的 <code>render_svg()</code>，而不是贴图。">
-              With focus on this card, <code>←</code> and <code>→</code> also steer the paddle. The picture is each tick's <code>render_svg()</code>, not a sprite.
-            </p>
+            <p class="puppet-note" data-zh-html="焦点在这张卡片上时，也可以按 <code>←</code> / <code>→</code> 操作挡板。画面来自每一帧的 <code>render_svg()</code>，不是贴图。">With focus on this card, <code>←</code> and <code>→</code> also steer the paddle. The picture is each tick's <code>render_svg()</code>, not a sprite.</p>
             <p class="engine-warn" data-engine-warn hidden>Build the browser engine with <code>moon build --target js --release src/examples/browser</code> and copy the bundle to <code>docs/engine/moongame.js</code>.</p>
           </div>
+          <img class="standee" src="assets/rabbit.svg" alt="" width="172" height="209">
         </article>
-        <aside class="stage-note sheet" data-zh-html="每一帧都调用 <code>mgDemo(&quot;step:n&quot;)</code> 推进 MoonBit 里的状态；页面只负责送入输入并绘制返回值，没有重写任何库逻辑。">
-          <b>How the card is alive.</b> Every tick calls <code>mgDemo("step:n")</code> to advance the MoonBit state; the page only feeds input and paints what comes back — no library logic is re-implemented in JavaScript.
+        <aside class="show-note sheet">
+          <b data-zh="卡片为什么会动">Why the card is alive</b>
+          <p data-zh-html="每一次刻度都调用 <code>mgDemo(&quot;step:n&quot;)</code> 推进 MoonBit 里的状态；页面只负责送入按键并把返回值画出来，没有在 JavaScript 里重写任何库逻辑。">Every tick calls <code>mgDemo(&quot;step:n&quot;)</code> to advance the MoonBit state; the page only feeds input and paints what comes back — no library logic is re-implemented in JavaScript.</p>
         </aside>
       </div>
 
-      <div class="panel-stack">
-        <section class="panel sheet rise">
-          <h3>SYS · <span class="panel-tag">readouts</span></h3>
+      <div class="ledger sheet">
+        <section class="ledger-sec">
+          <h3><span class="no">01</span> <span data-zh="状态读数">State readouts</span></h3>
           <dl class="readouts">
             <div><dt>frame</dt><dd data-bind="frame">0</dd></div>
             <div><dt>tick</dt><dd data-bind="tick">0</dd></div>
-            <div><dt>paddle x</dt><dd data-bind="paddle">64</dd></div>
-            <div><dt>ball x / y</dt><dd><span data-bind="ballX">80</span> / <span data-bind="ballY">88</span></dd></div>
-            <div><dt>velocity</dt><dd><span data-bind="ballVx">2</span> / <span data-bind="ballVy">-2</span></dd></div>
-            <div><dt>bricks left</dt><dd data-bind="bricks">12</dd></div>
-            <div><dt>puppet node</dt><dd>(<span data-bind="puppetX">52</span>, <span data-bind="puppetY">48</span>)</dd></div>
-            <div><dt>assets</dt><dd>gen <span data-bind="assetGen">1</span> · <span data-bind="assetState">Loaded</span></dd></div>
-            <div class="wide"><dt>state_hash</dt><dd data-bind="hash">—</dd></div>
+            <div><dt data-zh="挡板 x">paddle x</dt><dd data-bind="paddle">64</dd></div>
+            <div><dt data-zh="球 x / y">ball x / y</dt><dd><span data-bind="ballX">80</span> / <span data-bind="ballY">88</span></dd></div>
+            <div><dt data-zh="球速度">velocity</dt><dd><span data-bind="ballVx">2</span> / <span data-bind="ballVy">-2</span></dd></div>
+            <div><dt data-zh="剩余砖块">bricks left</dt><dd data-bind="bricks">12</dd></div>
+            <div><dt data-zh="纸偶节点">puppet node</dt><dd>(<span data-bind="puppetX">12</span>, <span data-bind="puppetY">-8</span>)</dd></div>
+            <div><dt data-zh="资源">assets</dt><dd>gen <span data-bind="assetGen">1</span> · <span data-bind="assetState">Loaded</span></dd></div>
+            <div class="wide"><dt>state_hash</dt><dd data-bind="hash">3647752267480026671</dd></div>
           </dl>
         </section>
 
-        <section class="panel sheet rise">
-          <h3>Skeleton · <span class="panel-tag">two-bone IK</span></h3>
-          <div class="panel-grid">
-            <svg class="arm-svg" viewBox="0 0 150 110" role="img" aria-label="Paper puppet arm solved by two-bone IK">
-              <path d="M18 86C38 92 54 88 66 78" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 4"/>
-              <line class="arm-bone" data-arm="upper" x1="42" y1="56" x2="70" y2="40"/>
-              <line class="arm-bone" data-arm="fore" x1="70" y1="40" x2="80" y2="66"/>
-              <circle class="arm-joint" cx="42" cy="56" r="5"/>
-              <circle class="arm-joint" data-arm="elbow" cx="70" cy="40" r="4.2"/>
-              <circle class="arm-joint arm-joint--hand" data-arm="hand" cx="80" cy="66" r="5.2"/>
-              <text x="90" y="102" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--ink-3)">l1=20 · l2=18</text>
-            </svg>
+        <section class="ledger-sec">
+          <h3><span class="no">02</span> <span data-zh="两骨 IK">Two-bone IK</span> <em>moonskel</em></h3>
+          <div class="instrument">
+            <svg class="arm-svg" viewBox="0 0 150 110" role="img" aria-label="Two-bone arm solved by two-bone IK every frame">
+  <path class="arm-aux" d="M 24 86 C 38 94 56 92 70 82"/>
+  <line class="arm-bone" data-arm="upper" x1="38" y1="64" x2="66.2" y2="48.1"/>
+  <line class="arm-bone" data-arm="fore" x1="66.2" y1="48.1" x2="70.4" y2="77"/>
+  <circle class="arm-joint" cx="38" cy="64" r="6.4"/>
+  <circle class="arm-joint" data-arm="elbow" cx="66.2" cy="48.1" r="4.6"/>
+  <circle class="arm-joint arm-joint--hand" data-arm="hand" cx="70.4" cy="77" r="5.4"/>
+  <text x="86" y="103">l1 20 · l2 18</text>
+</svg>
             <dl class="readouts">
-              <div><dt>target</dt><dd>sway + <span data-bind="paddle">64</span></dd></div>
-              <div><dt>elbow</dt><dd><span data-bind="elbowX">17.4</span>, <span data-bind="elbowY">-9.8</span></dd></div>
+              <div><dt data-zh="目标">target</dt><dd data-zh-html="摆动 + <span data-bind=&quot;paddle&quot;>64</span>">sway + <span data-bind="paddle">64</span></dd></div>
+              <div><dt>elbow</dt><dd><span data-bind="elbowX">17.426</span>, <span data-bind="elbowY">-9.815</span></dd></div>
               <div><dt>hand</dt><dd><span data-bind="handX">20</span>, <span data-bind="handY">8</span></dd></div>
               <div><dt>solver</dt><dd>moonskel</dd></div>
             </dl>
           </div>
-          <p class="hint-line" data-zh="目标点随挡板方向来回摆动，纸偶手臂的肘与手位置每帧由两骨 IK 重新解出。">The target sways with the paddle direction; the elbow and hand points are re-solved by two-bone IK every frame.</p>
+          <p class="hint" data-zh="目标点随挡板方向摆动，肘与手的位置每帧由两骨 IK 重新解出。">The target sways with the paddle direction; the elbow and hand are re-solved by two-bone IK every frame.</p>
         </section>
 
-        <section class="panel sheet rise">
-          <h3>Physics · <span class="panel-tag">moonphys 2D</span></h3>
-          <div class="panel-grid">
-            <svg class="phys-svg" viewBox="0 0 144 96" role="img" aria-label="Two colliding circles under gravity">
-              <line class="phys-stage-line" x1="8" y1="90" x2="136" y2="90"/>
-              <circle class="phys-disc" data-body="a" cx="51" cy="16" r="9"/>
-              <circle class="phys-disc phys-disc--b" data-body="b" cx="93" cy="16" r="9"/>
-              <text x="10" y="12" font-family="IBM Plex Mono, monospace" font-size="7" fill="var(--ink-3)">g = −9.80665</text>
-            </svg>
+        <section class="ledger-sec">
+          <h3><span class="no">03</span> <span data-zh="重力圆体">Gravity circles</span> <em>moonphys 2D</em></h3>
+          <div class="instrument">
+            <svg class="phys-svg" viewBox="0 0 144 100" role="img" aria-label="Two dynamic circles colliding under gravity">
+  <line class="phys-floor" x1="8" y1="90" x2="136" y2="90"/>
+  <circle class="phys-disc" data-body="a" cx="49" cy="14" r="9"/>
+  <circle class="phys-disc phys-disc--b" data-body="b" cx="95" cy="14" r="9"/>
+  <text x="8" y="12">g = −9.80665</text>
+</svg>
             <dl class="readouts">
               <div><dt>body A</dt><dd><span data-bind="bodyAX">-0.5</span>, <span data-bind="bodyAY">20</span></dd></div>
               <div><dt>body B</dt><dd><span data-bind="bodyBX">0.5</span>, <span data-bind="bodyBY">20</span></dd></div>
-              <div><dt>kinetic energy</dt><dd data-bind="energy">0</dd></div>
-              <div><dt>workers</dt><dd>4 · deterministic</dd></div>
+              <div><dt data-zh="动能">kinetic energy</dt><dd data-bind="energy">0</dd></div>
+              <div><dt data-zh="工作线程">workers</dt><dd>4 · <span data-zh="确定性">deterministic</span></dd></div>
             </dl>
           </div>
-          <p class="hint-line" data-zh="两个重叠的动态圆体在重力下边分离边下落；落到底部后由胶水代码复位，能量由 App::kinetic_energy_det 计算。">Two overlapping dynamic circles separate as they fall under gravity; the glue resets them at the bottom and <code>App::kinetic_energy_det</code> reports their energy.</p>
+          <p class="hint" data-zh-html="两个重叠的动态圆体在重力下边分离边下落，触底后由胶水代码复位；动能由 <code>App::kinetic_energy_det</code> 计算。">Two overlapping dynamic circles separate as they fall under gravity and reset at the floor; <code>App::kinetic_energy_det</code> reports their energy.</p>
         </section>
 
-        <section class="panel sheet rise" data-asset-card>
-          <h3>Assets · <span class="panel-tag">hot reload</span></h3>
+        <section class="ledger-sec" data-asset-sec>
+          <h3><span class="no">04</span> <span data-zh="资源热重载">Asset hot reload</span> <em>asset server</em></h3>
           <dl class="readouts">
-            <div><dt>path</dt><dd>hero/fox_atlas.pak</dd></div>
-            <div><dt>generation</dt><dd data-bind="assetGen">1</dd></div>
-            <div><dt>state</dt><dd data-bind="assetState">Loaded</dd></div>
-            <div><dt>reloads</dt><dd data-bind="reloads">0</dd></div>
+            <div><dt data-zh="路径">path</dt><dd>hero/rabbit_atlas.pak</dd></div>
+            <div><dt data-zh="代数">generation</dt><dd data-bind="assetGen">1</dd></div>
+            <div><dt data-zh="状态">state</dt><dd data-bind="assetState">Loaded</dd></div>
+            <div><dt data-zh="重载次数">reloads</dt><dd data-bind="reloads">0</dd></div>
           </dl>
-          <p class="hint-line" data-zh-html="点“热重载资源”会让 <code>AssetServer::reload</code> 重新登记同一路径：id 不变、generation 递增、状态保持 <code>Loaded</code>。">
-            Press "Reload asset" to call <code>AssetServer::reload</code> on the same path: the id stays put, the generation climbs, and the state remains <code>Loaded</code>.
-          </p>
+          <p class="hint" data-zh-html="点“热重载资源”会让 <code>AssetServer::reload</code> 重新登记同一路径：id 不变、generation 递增、状态保持 <code>Loaded</code>。">Press &quot;Reload asset&quot; to call <code>AssetServer::reload</code> on the same path: the id stays put, the generation climbs, and the state stays <code>Loaded</code>.</p>
         </section>
 
-        <section class="panel sheet rise" data-backend-card>
-          <h3>Backends · <span class="panel-tag">one Frame</span></h3>
+        <section class="ledger-sec">
+          <h3><span class="no">05</span> <span data-zh="同一帧的另外两个后端">Two more backends, one frame</span></h3>
           <div class="backend-tabs" role="tablist" aria-label="Render backend preview">
             <button class="backend-tab" type="button" role="tab" data-backend-tab="record" aria-selected="false">Record</button>
             <button class="backend-tab" type="button" role="tab" data-backend-tab="tty" aria-selected="false">TTY · ANSI</button>
@@ -286,7 +256,7 @@
           <div class="backend-view" data-backend-view>
             <p class="backend-empty" data-zh="选择 Record 阅读文本快照，或选择 TTY 查看与左侧卡片同一帧的 ANSI 单元格。">Choose Record to read the text snapshot, or TTY to view the ANSI cells from the same Frame as the card on the left.</p>
           </div>
-          <p class="hint-line" data-zh="左边卡片是 SVG 后端；这里可以随时切换同一帧的 Record 文本快照或 TTY / ANSI 单元格输出。">The card on the left is the SVG backend; switch here to read the same Frame as a Record text snapshot or TTY / ANSI cells.</p>
+          <p class="hint" data-zh="左侧卡片使用 SVG 后端；这里是同一份逻辑帧的另外两种输出。">The card on the left uses the SVG backend; here are two other outputs of the same logical frame.</p>
         </section>
       </div>
     </div>
@@ -294,21 +264,58 @@
 </section>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="f-brand">
-      <img src="assets/logo.svg" alt="" width="44" height="44">
-      <p data-zh="moongame：MoonBit 的 2D 与 3D 游戏引擎总装层，把循环、场景、物理、资源、回滚与多后端渲染裁进同一条纸路。">moongame: a 2D and 3D game engine assembly layer for MoonBit that cuts the loop, scenes, physics, assets, rollback and multi-backend rendering into one path of paper.</p>
+<footer class="site-foot">
+  <div class="foot-banks" aria-hidden="true">
+    <img class="bank bank-tl" src="assets/stage-cloud-tl.svg" alt="">
+    <img class="bank bank-tr" src="assets/stage-cloud-tr.svg" alt="">
+    <div class="foot-glow"></div>
+  </div>
+  <div class="foot-in wrap">
+    <div class="foot-cta rv">
+      <p class="kicker" data-zh="舞台已经搭好">The stage is open</p>
+      <h2 data-zh-html="把引擎裁开，<em>看每一层如何动。</em>">Cut the engine open and <em>watch every layer move.</em></h2>
+      <p data-zh="演示页加载由 MoonBit 现编的 moongame.js：挡板游戏逐帧由库渲染，纸偶手臂用两骨 IK 实时求解，重力圆体互相碰撞，资源代数随热重载递增。">The showcase loads moongame.js compiled from MoonBit: the paddle game is rendered by the library frame by frame, the puppet arm is solved live with two-bone IK, gravity circles collide, and the asset generation climbs on every reload.</p>
+      <div class="foot-cta-row">
+        <a class="btn btn--clay" href="showcase.html"><span data-zh="打开实机演示">Open the live showcase</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10M8.5 4l4 4-4 4"/></svg></a>
+        <a class="btn btn--ghost" href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener"><span data-zh="在 mooncakes 查看">See it on mooncakes</span></a>
+      </div>
     </div>
-    <nav class="f-links" aria-label="Footer">
-      <a href="index.html" data-zh="主页">Home</a>
-      <a href="guide.html" data-zh="指南">Guide</a>
-      <a href="api.html" data-zh="API 参考">API</a>
-      <a href="showcase.html" data-zh="实机演示">Showcase</a>
-      <a href="https://github.com/moonbitstack/moongame" rel="noopener">GitHub ↗</a>
-      <a href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener">mooncakes ↗</a>
-    </nav>
-    <p class="f-note">© 2026 moonbitstack · Apache-2.0 · <span data-zh="用纸片与 MoonBit 拼成">cut from paper and MoonBit</span></p>
+    <img class="foot-rabbit" src="assets/rabbit.svg" alt="" width="140" height="170">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.svg" alt="" width="38" height="38">
+        <p data-zh="moongame 是 MoonBit 的 2D 与 3D 游戏引擎总装层：把定步循环、插件阶段、场景层级、物理、资源热重载、回滚与多后端渲染裁进同一条纸路。">moongame is a 2D &amp; 3D game engine assembly layer for MoonBit: it cuts the fixed-step loop, plugin stages, scene hierarchy, physics, hot-reload assets, rollback and multi-backend rendering into one path of paper.</p>
+      </div>
+      <nav class="foot-col" aria-label="Site">
+        <h3 data-zh="站点">Site</h3>
+        <ul>
+          <li><a href="index.html" data-zh="主页">Home</a></li>
+          <li><a href="guide.html" data-zh="指南">Guide</a></li>
+          <li><a href="api.html" data-zh="API 参考">API reference</a></li>
+          <li><a href="showcase.html" data-zh="实机演示">Showcase</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Project">
+        <h3 data-zh="项目">Project</h3>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moongame" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener">mooncakes ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/issues" rel="noopener" data-zh="问题反馈 ↗">Issues ↗</a></li>
+        </ul>
+      </nav>
+      <nav class="foot-col" aria-label="Docs">
+        <h3 data-zh="文档">Docs</h3>
+        <ul>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/README.md" rel="noopener">README ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/docs/skills/moongame/SKILL.md" rel="noopener">SKILL.md ↗</a></li>
+          <li><a href="https://github.com/moonbitstack/moongame/blob/master/LICENSE" rel="noopener">Apache-2.0 ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 moonbitstack · Apache-2.0</span>
+      <span data-zh="用纸片与 MoonBit 拼成">cut from paper and MoonBit</span>
+    </div>
   </div>
 </footer>
 

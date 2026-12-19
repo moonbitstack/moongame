@@ -23,8 +23,8 @@ fn Demo::new() -> Demo {
   let _ = app.add_circle(0.5, 20.0, 1.0, 0.6)
   let root = app.scene.spawn_node("root", 40.0, 56.0)
   let _ = app.scene.spawn_node("puppet", 12.0, -8.0, parent=root)
-  let payload = b"moongame-paper-fox-atlas-v1"
-  let asset = app.assets.load_bytes("hero/fox_atlas.pak", payload)
+  let payload = b"moongame-paper-rabbit-atlas-v1"
+  let asset = app.assets.load_bytes("hero/rabbit_atlas.pak", payload)
   { arena, app, asset, frame: 0, dir: 0, reloads: 0, payload, }
 }
 
@@ -39,7 +39,7 @@ fn Demo::reset(self : Demo) -> Unit {
   let _ = self.app.add_circle(0.5, 20.0, 1.0, 0.6)
   let root = self.app.scene.spawn_node("root", 40.0, 56.0)
   let _ = self.app.scene.spawn_node("puppet", 12.0, -8.0, parent=root)
-  self.asset = self.app.assets.load_bytes("hero/fox_atlas.pak", self.payload)
+  self.asset = self.app.assets.load_bytes("hero/rabbit_atlas.pak", self.payload)
   self.frame = 0
   self.dir = 0
   self.reloads = 0
@@ -55,7 +55,7 @@ fn Demo::step(self : Demo, dir : Int32) -> Unit {
 
 ///|
 fn Demo::reload(self : Demo) -> Unit {
-  match self.app.assets.reload("hero/fox_atlas.pak", self.payload) {
+  match self.app.assets.reload("hero/rabbit_atlas.pak", self.payload) {
     Some(handle) => {
       self.asset = handle
       self.reloads += 1

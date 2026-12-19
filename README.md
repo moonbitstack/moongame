@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" width="96" height="96" alt="moongame — a folded paper fox">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="moongame — a paper rabbit on a paper moon">
   <h1>moongame</h1>
   <p><strong>A layered 2D &amp; 3D game engine assembly for MoonBit.</strong></p>
   <p>
@@ -70,8 +70,8 @@ test "scene hierarchy" {
 ```moonbit
 test "asset reload generation" {
   let app = @moongame.new_app()
-  let first = app.assets.load_bytes("hero/fox.pak", b"sheet-v1")
-  let second = app.assets.reload("hero/fox.pak", b"sheet-v2").unwrap()
+  let first = app.assets.load_bytes("hero/rabbit.pak", b"sheet-v1")
+  let second = app.assets.reload("hero/rabbit.pak", b"sheet-v2").unwrap()
   assert_eq(second.id, first.id)
   assert_eq(second.generation, 2)
   assert_eq(app.assets.reload("hero/none.pak", b"x") is None, true)
