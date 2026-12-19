@@ -3,3 +3,6 @@
 !.moonignore
 _*
 target/
+
+# Built in the Docs workflow from src/examples/browser; never committed.
+docs/engine/

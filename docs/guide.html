@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moongame guide — cut through the engine layer by layer</title>
+<meta name="description" content="A progressive MoonBit guide to moongame: the first frame, plugins, fixed-step time, scene hierarchy, physics, hot-reload assets, configuration, sessions and the playable PaddleArena slice.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%236d8899' stroke='%23f6efe3' stroke-width='5' stroke-linejoin='round' d='M64 117C47 108 22 94 13 69C9 55 16 43 21 25L24 8C24.5 4 29 3.4 33 7C42 18 52 26 64 29C76 26 86 18 95 7C99 3.4 103.5 4 104 8L107 25C112 43 119 55 115 69C106 94 81 108 64 117Z'/%3E%3Cpath fill='none' stroke='%232a353e' stroke-width='4' stroke-linecap='round' d='M35 58C40 65 50 65 55 57M73 57C78 65 88 65 93 58'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function () {
+  try {
+    var s = window.sessionStorage;
+    var theme = s.getItem("mg-theme") || "system";
+    var tz = s.getItem("mg-tz") || "";
+    if (tz) {
+      try { new Intl.DateTimeFormat("en", { timeZone: tz }).format(new Date()); } catch (e) { tz = ""; }
+    }
+    var resolved;
+    if (theme === "light" || theme === "dark") {
+      resolved = theme;
+    } else if (theme === "scheduled") {
+      try {
+        var h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: tz || undefined, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10);
+        resolved = h >= 7 && h < 19 ? "light" : "dark";
+      } catch (e) { resolved = "light"; }
+    } else {
+      resolved = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", resolved);
+    var lang = s.getItem("mg-lang");
+    if (!lang) {
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+      lang = String(nav).toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+    }
+    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+    window.__mgBoot = { theme: theme, tz: tz, lang: lang };
+  } catch (e) {
+    window.__mgBoot = { theme: "system", tz: "", lang: "en" };
+  }
+})();
+</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main" data-zh="跳到正文">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="moongame home">
+    <img src="assets/logo.svg" alt="" width="36" height="36">
+    <span class="brand-word">moongame</span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="index.html" data-zh="首页">Home</a>
+    <a href="guide.html" aria-current="page" data-zh="指南">Guide</a>
+    <a href="api.html" data-zh="API 参考">API</a>
+    <a href="showcase.html" data-zh="实机演示">Showcase</a>
+  </nav>
+  <div class="top-actions">
+    <button class="chip-btn" id="lang-toggle" type="button" aria-label="Switch language">中文</button>
+    <button class="knot-btn" id="settings-toggle" type="button" aria-controls="settings-drawer" aria-expanded="false" aria-label="Theme and time zone settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c1.7 2.6 1.7 5.1 0 7.7 2.6-1.7 5.1-1.7 7.7 0-2.6 1.7-5.1 1.7-7.7 0 1.7 2.6 1.7 5.1 0 7.7-1.7-2.6-1.7-5.1 0-7.7-2.6 1.7-5.1 1.7-7.7 0 2.6-1.7 5.1-1.7 7.7 0-1.7-2.6-1.7-5.1 0-7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+    </button>
+    <a class="gh-link" href="https://github.com/moonbitstack/moongame" rel="noopener" aria-label="moongame on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<aside class="drawer" id="settings-drawer" aria-hidden="true" aria-label="Display settings">
+  <div class="drawer-card sheet">
+    <div class="drawer-head">
+      <h2 data-zh="纸面设置">Paper settings</h2>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close settings">×</button>
+    </div>
+    <fieldset class="field">
+      <legend data-zh="主题">Theme</legend>
+      <div class="theme-tabs">
+        <button class="theme-tab" type="button" data-theme-opt="system" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
+          <span data-zh="跟随系统">System</span>
+        </button>
+        <button class="theme-tab" type="button" data-theme-opt="light" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>
+          <span data-zh="浅色纸面">Light</span>
+        </button>
+        <button class="theme-tab" type="button" data-theme-opt="dark" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7l8-3 8 3-8 3-8-3Z"/><path d="M4 12l8 3 8-3M4 17l8 3 8-3"/></svg>
+          <span data-zh="深色纸面">Dark</span>
+        </button>
+        <button class="theme-tab" type="button" data-theme-opt="scheduled" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.4V12l3 2"/></svg>
+          <span data-zh="昼夜间轮换">Scheduled</span>
+        </button>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend data-zh="IANA 时区">IANA time zone</legend>
+      <input class="tz-input" id="tz-input" name="tz" type="text" list="tz-list" autocomplete="off" spellcheck="false" aria-describedby="tz-status">
+      <datalist id="tz-list">
+        <option value="UTC"></option>
+        <option value="Asia/Shanghai"></option>
+        <option value="Asia/Tokyo"></option>
+        <option value="Asia/Singapore"></option>
+        <option value="Asia/Kolkata"></option>
+        <option value="Europe/London"></option>
+        <option value="Europe/Berlin"></option>
+        <option value="Europe/Paris"></option>
+        <option value="America/New_York"></option>
+        <option value="America/Chicago"></option>
+        <option value="America/Los_Angeles"></option>
+        <option value="Australia/Sydney"></option>
+      </datalist>
+      <p class="field-hint" id="tz-status"></p>
+    </fieldset>
+    <fieldset class="field">
+      <legend data-zh="语言">Language</legend>
+      <div class="lang-tabs">
+        <button class="lang-tab" type="button" data-lang-opt="en" aria-pressed="false">English</button>
+        <button class="lang-tab" type="button" data-lang-opt="zh" aria-pressed="false">中文</button>
+      </div>
+    </fieldset>
+    <p class="drawer-foot" data-zh="主题与语言选择只保留在此次浏览会话中；时区按浏览器支持的 IANA 名称解析。">Theme and language choices last for this browsing session; the time zone is resolved through the IANA database in your browser.</p>
+  </div>
+</aside>
+
+<main id="main">
+<section class="page-banner">
+  <div class="theatre" aria-hidden="true">
+    <div class="wash"></div>
+    <div class="cloud-field" data-parallax="0.6">
+      <span class="puff" style="--w:210px;left:-82px;top:54px;--c:var(--dust-deep);--rot:-8deg;--delay:-2s"></span>
+      <span class="puff" style="--w:150px;left:-30px;top:126px;--c:var(--sand);--rot:6deg;--delay:-4s"></span>
+      <span class="puff" style="--w:104px;left:40px;top:96px;--c:var(--card);--rot:-4deg;--delay:-6s"></span>
+      <span class="puff" style="--w:226px;right:-88px;top:64px;--c:var(--dust);--rot:9deg;--delay:-3s"></span>
+      <span class="puff" style="--w:158px;right:-36px;top:138px;--c:var(--sand-2);--rot:-6deg;--delay:-5s"></span>
+      <span class="puff" style="--w:100px;right:44px;top:106px;--c:var(--card-2);--rot:4deg;--delay:-1s"></span>
+    </div>
+    <div class="scallop scallop--top" style="--c:var(--dust-deep);--b:30px;height:70px;top:0"></div>
+    <div class="scallop scallop--top" style="--c:var(--dust);--b:25px;height:62px;top:32px"></div>
+    <div class="scallop scallop--top" style="--c:var(--sand-2);--b:21px;height:54px;top:58px"></div>
+    <div class="scallop scallop--top" style="--c:var(--card-2);--b:18px;height:48px;top:82px"></div>
+    <div class="scallop scallop--bottom" style="--c:var(--dust-deep);--b:28px;height:82px;bottom:0"></div>
+    <div class="scallop scallop--bottom" style="--c:var(--dust);--b:24px;height:74px;bottom:24px"></div>
+    <div class="scallop scallop--bottom" style="--c:var(--sand);--b:21px;height:66px;bottom:46px"></div>
+  </div>
+  <div class="page-banner-inner">
+    <p class="eyebrow" data-zh="递进式指南 · 九刀裁完">Progressive guide · nine cuts</p>
+    <h1 data-zh-html="沿着接缝，<em>一层层裁开引擎。</em>">Follow the seams and <em>cut the engine open.</em></h1>
+    <p class="lede" data-zh-html="每一章都从可运行的最小片段出发，代码块由 <code>scripts/check_snippets.py</code> 编译检查，下面的输出是运行该片段的真实打印结果。">
+      Each chapter starts from the smallest runnable piece. Every block is compiled by <code>scripts/check_snippets.py</code>, and the strip beneath prints what the snippet really outputs when run.
+    </p>
+  </div>
+</section>
+
+<div class="guide-shell">
+  <nav class="toc" aria-label="Guide chapters">
+    <p class="toc-title" data-zh="章节">Chapters</p>
+        <a href="#g-01"><span class="toc-no">01</span><span data-zh="装好并跑出第一帧">Install and run the first frame</span></a>
+        <a href="#g-02"><span class="toc-no">02</span><span data-zh="插件与它们挂接的阶段">Plugins and the stages they hook</span></a>
+        <a href="#g-03"><span class="toc-no">03</span><span data-zh="不漂移的定步长">Fixed steps that never drift</span></a>
+        <a href="#g-04"><span class="toc-no">04</span><span data-zh="在层级里安放节点">Ships in a hierarchy</span></a>
+        <a href="#g-05"><span class="toc-no">05</span><span data-zh="重力、圆体与接触">Gravity, circles and contact</span></a>
+        <a href="#g-06"><span class="toc-no">06</span><span data-zh="记得自己第几次重载的资源">Assets that know their generation</span></a>
+        <a href="#g-07"><span class="toc-no">07</span><span data-zh="合并一份配置">Resolve a configuration</span></a>
+        <a href="#g-08"><span class="toc-no">08</span><span data-zh="会话、帧管线与取消">Sessions, pipelines and cancellation</span></a>
+        <a href="#g-09"><span class="toc-no">09</span><span data-zh="一块切片，四种后端">Play one slice on four backends</span></a>
+  </nav>
+  <div class="guide-main">
+      <section class="chapter sheet rise" id="g-01">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">01</span>
+          <div>
+            <h2 data-zh="装好并跑出第一帧">Install and run the first frame</h2>
+            <p data-zh-html="从一次导入开始。<code>default_app</code> 已登记 core、physics、audio、rollback 四个插件，第一次 <code>step</code> 就完整走完一帧，并返回这帧间隔拆出的定步数。">Start with one import. <code>default_app</code> already registers the core, physics, audio and rollback plugins, so the first call to <code>step</code> walks a complete frame and reports how many fixed steps the delta produced.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="shell-line"><code>moon add moonbitstack/moongame</code></div>
+      <div class="code-block" data-label="first_app.mbt"><pre data-lang="mbt"><code>let app = @moongame.default_app(fixed_dt=0.02)
+let steps = app.step(0.05)
+println("steps=\{steps} plugins=\{app.plugins.length()} started=\{app.started}")</code></pre></div>
+      <div class="output-block" id="out-g-01">steps=2 plugins=4 started=true</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-02">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">02</span>
+          <div>
+            <h2 data-zh="插件与它们挂接的阶段">Plugins and the stages they hook</h2>
+            <p data-zh-html="插件就是实现了 <code>@spec.Plugin</code> 的任意值：唯一的 <code>name()</code>，加上往注册表追加钩子的 <code>register(reg)</code>。同名重复登记会被拒绝，startup 只跑一次。">A plugin is any value implementing <code>@spec.Plugin</code>: a unique <code>name()</code> plus a <code>register(reg)</code> that appends hooks. Registering the same name twice is refused, and startup only runs once.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="plugin.mbt"><pre data-lang="mbt"><code>struct TracePlugin {
+  log : Array[String]
+}
+
+impl @spec.Plugin for TracePlugin with fn name(_self) {
+  "guide.trace"
+}
+
+impl @spec.Plugin for TracePlugin with fn register(self, reg) {
+  reg.add_startup(fn() { self.log.push("startup") })
+  reg.add_fixed_update(fn(_dt) { self.log.push("fixed") })
+  reg.add_update(fn(_dt) { self.log.push("update") })
+  reg.add_render(fn() { self.log.push("render") })
+}</code></pre></div>
+      <div class="code-block" data-label="plugin_run.mbt"><pre data-lang="mbt"><code>let log : Array[String] = []
+let app = @app.App::new(fixed_dt=0.02)
+let added = app.add_plugin({ log, })
+let again = app.add_plugin({ log, })
+let substeps = app.step(0.05)
+println("added=\{added} again=\{again} substeps=\{substeps} log=\{log.join(" → ")}")</code></pre></div>
+      <div class="output-block" id="out-g-02">added=true again=false substeps=2 log=startup → fixed → fixed → update → render</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-03">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">03</span>
+          <div>
+            <h2 data-zh="不漂移的定步长">Fixed steps that never drift</h2>
+            <p data-zh-html="<code>Time::advance</code> 把余量留在 <code>accumulator</code> 里；比较前先减去极小容差，并把减成负数的余量夹回 0，所以略小于三步的帧照样给出三步且不留下尾巴。"><code>Time::advance</code> keeps the leftover inside <code>accumulator</code>. The guard subtracts a tiny tolerance before comparing and clamps a negative remainder back to zero, so a frame just under three steps still yields three and leaves nothing behind.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="fixed_step.mbt"><pre data-lang="mbt"><code>let clock = @spec.Time::new(fixed_dt=1.0 / 60.0)
+let first = clock.advance(0.05 - 1.0e-13)
+let remainder = clock.accumulator
+let second = clock.advance(1.0 / 60.0)
+println("first=\{first} remainder=\{remainder} next=\{second} fixed_steps=\{clock.fixed_steps}")</code></pre></div>
+      <div class="output-block" id="out-g-03">first=3 remainder=0 next=1 fixed_steps=4</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-04">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">04</span>
+          <div>
+            <h2 data-zh="在层级里安放节点">Ships in a hierarchy</h2>
+            <p data-zh-html="<code>SceneGraph::spawn_node</code> 记录局部坐标，并可选挂到已有实体下。<code>propagate_transforms</code> 从每个根节点向下，把局部坐标累加到父节点的全局位置上；不是节点的实体会返回 <code>None</code>。"><code>SceneGraph::spawn_node</code> stores a local offset, optionally parented to an existing entity. <code>propagate_transforms</code> walks down from each root, adding each local offset to its parent's global position; an entity that is not a node returns <code>None</code>.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="scene_graph.mbt"><pre data-lang="mbt"><code>let scene = @scene.SceneGraph::new()
+let root = scene.spawn_node("root", 10.0, 5.0)
+let child = scene.spawn_node("child", 3.0, -2.0, parent=root)
+let grand = scene.spawn_node("grand", 1.0, 4.0, parent=child)
+scene.propagate_transforms()
+let g = scene.global_position(grand).unwrap()
+let stray = scene.world.spawn()
+println("grand=(\{g.0}, \{g.1}) child_x=\{scene.global_position(child).unwrap().0} stray_none=\{scene.global_position(stray) is None}")</code></pre></div>
+      <div class="output-block" id="out-g-04">grand=(14, 7) child_x=13 stray_none=true</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-05">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">05</span>
+          <div>
+            <h2 data-zh="重力、圆体与接触">Gravity, circles and contact</h2>
+            <p data-zh-html="<code>App::add_circle</code> 把动态圆体加入共享 2D 世界并返回刚体下标。每个定步都会积分重力并求解接触；<code>kinetic_energy_det</code> 用四个工作线程，但每次返回完全相同的值。"><code>App::add_circle</code> appends a dynamic circle to the shared 2D world and returns its body index. Every fixed step integrates gravity and resolves contacts; <code>kinetic_energy_det</code> uses four workers yet returns the same value every time.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="physics.mbt"><pre data-lang="mbt"><code>let app = @moongame.default_app(fixed_dt=1.0 / 60.0)
+let body = app.add_circle(0.0, 5.0, 1.0, 0.5)
+for _i = 0; _i &lt; 30; _i = _i + 1 {
+  ignore(app.step(1.0 / 60.0))
+}
+let b = app.physics.bodies[body]
+let y = (b.y * 100.0).round() / 100.0
+let vy = (b.vy * 100.0).round() / 100.0
+let energy = (app.kinetic_energy_det(workers=4) * 1000.0).round() / 1000.0
+println("y=\{y} vy=\{vy} kinetic=\{energy}")</code></pre></div>
+      <div class="output-block" id="out-g-05">y=3.73 vy=-4.9 kinetic=12.021</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-06">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">06</span>
+          <div>
+            <h2 data-zh="记得自己第几次重载的资源">Assets that know their generation</h2>
+            <p data-zh-html="<code>AssetServer</code> 按路径管理字节。通过 <code>reload</code> 重载已知路径会保留 id 并递增 generation；从未加载过的路径会得到 <code>None</code>，而不是凭空造一份。"><code>AssetServer</code> keys bytes by path. Loading a known path through <code>reload</code> keeps its id and increments its generation; asking to reload a path that was never loaded returns <code>None</code> instead of inventing one.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="assets.mbt"><pre data-lang="mbt"><code>let app = @moongame.new_app()
+let first = app.assets.load_bytes("hero/fox.pak", b"sheet-v1")
+let second = app.assets.reload("hero/fox.pak", b"sheet-v2").unwrap()
+let missing = app.assets.reload("hero/none.pak", b"x")
+let state = if app.assets.state(second) == @spec.AssetState::Loaded {
+  "Loaded"
+} else {
+  "Pending"
+}
+println("id=\{first.id} gen=\{first.generation}→\{second.generation} state=\{state} missing_none=\{missing is None}")</code></pre></div>
+      <div class="output-block" id="out-g-06">id=1 gen=1→2 state=Loaded missing_none=true</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-07">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">07</span>
+          <div>
+            <h2 data-zh="合并一份配置">Resolve a configuration</h2>
+            <p data-zh-html="内置插件可以用记录或扁平参数关闭。<code>AppConfig::resolve</code> 两种都收；默认显式参数胜过记录，而 <code>wins=Base</code> 让记录保留原值。">Built-in plugins can be switched off through a record or flat arguments. <code>AppConfig::resolve</code> accepts both; by default an explicit argument wins over the record, while <code>wins=Base</code> lets the record keep its value.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="config.mbt"><pre data-lang="mbt"><code>let cfg = @app.AppConfig::resolve(with_audio=false, fixed_dt=0.01)
+let kept = @app.AppConfig::resolve(config=cfg, with_audio=true, wins=Base)
+let app = @app.App::from_config(kept)
+println("audio=\{kept.with_audio} dt=\{kept.fixed_dt} plugins=\{app.plugins.join(",")}")</code></pre></div>
+      <div class="output-block" id="out-g-07">audio=false dt=0.01 plugins=moongame.core,moongame.physics,moongame.net_rollback</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-08">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">08</span>
+          <div>
+            <h2 data-zh="会话、帧管线与取消">Sessions, pipelines and cancellation</h2>
+            <p data-zh-html="<code>GameSession</code> 打开应用、执行 startup，并在关闭时冲刷场景；重复关闭也无害。<code>FramePipeline</code> 用有界通道排队命令，附带 SPSC 音频环与共享内存传输，关闭时连同所有子令牌一起取消。"><code>GameSession</code> opens an application, runs startup and flushes on close; closing twice is harmless. <code>FramePipeline</code> queues strings in a bounded channel, exposes an SPSC audio ring and a shared-memory transport, and cancels every child token when closed.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="session_pipeline.mbt"><pre data-lang="mbt"><code>let session = @app.GameSession::open()
+ignore(session.app.step(1.0 / 60.0))
+@moonsync.Closable::close_sync(session)
+let pipe = try! @app.FramePipeline::new(audio_cap=32, net_cap=16)
+ignore(pipe.push_command("spawn"))
+ignore(pipe.push_command("step"))
+let audio = pipe.audio().capacity()
+let commands = pipe.drain_commands(max=4)
+@moonsync.Closable::close_sync(pipe)
+println("closed=\{session.is_closed()} audio=\{audio} commands=\{commands.join(",")} cancelled=\{pipe.token().is_cancelled()}")</code></pre></div>
+      <div class="output-block" id="out-g-08">closed=true audio=32 commands=spawn,step cancelled=true</div>
+        </div>
+      </section>
+      <section class="chapter sheet rise" id="g-09">
+        <div class="chapter-head">
+          <span class="chapter-no" aria-hidden="true">09</span>
+          <div>
+            <h2 data-zh="一块切片，四种后端">Play one slice on four backends</h2>
+            <p data-zh-html="<code>PaddleArena</code> 是接入同一套 <code>App</code> 的可玩示例。跑完 120 个确定帧后，快照给出分数与砖块数；同一份逻辑 <code>Frame</code> 可分别交给 SVG、Record、TTY 与软件 RGBA8888 后端渲染。"><code>PaddleArena</code> is the playable example wired into the same <code>App</code>. After 120 deterministic frames, its snapshot exposes the score and bricks, and the same logical <code>Frame</code> renders through SVG, Record, TTY and the software RGBA8888 backend.</p>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="code-block" data-label="slice.mbt"><pre data-lang="mbt"><code>let arena = @slice.PaddleArena::new()
+for f = 1; f &lt;= 120; f = f + 1 {
+  let dir = if f % 3 == 0 { 1 } else if f % 5 == 0 { -1 } else { 0 }
+  arena.step(dir)
+}
+let snap = arena.snapshot()
+let bricks = snap.bricks.iter().fold(init=0, fn(acc, alive) { if alive { acc + 1 } else { acc } })
+let svg = arena.render_svg() catch { _ =&gt; "" }
+let record = arena.render_record() catch { _ =&gt; "" }
+let tty = arena.render_tty() catch { _ =&gt; "" }
+let rgba = arena.render_rgba() catch { _ =&gt; b"" }
+println("tick=\{snap.tick} score=\{snap.score} bricks=\{bricks} hash=\{arena.state_hash()}")
+println("svg=\{svg.length()} record=\{record.length()} tty=\{tty.length()} rgba=\{rgba.length()}")</code></pre></div>
+      <div class="output-block" id="out-g-09">tick=120 score=20 bricks=10 hash=11955797348973417395
+svg=2931 record=938 tty=665 rgba=76800</div>
+        </div>
+      </section>
+
+    <div class="curtain-call rise">
+      <p class="eyebrow" data-zh="接下来">Next</p>
+      <h2 data-zh-html="纸上读完了，就<em>去舞台上试。</em>">Read the paper, then <em>try the stage.</em></h2>
+      <p data-zh="演示页把同样的 App、PaddleArena、AssetServer 与两骨 IK 编译到 JavaScript，在活体卡片里实时驱动；完整声明列表在 API 参考里按包排开。">
+        The showcase compiles the same <code>App</code>, <code>PaddleArena</code>, <code>AssetServer</code> and two-bone IK to JavaScript and drives them inside the living card; the complete declaration list sits in the API reference, grouped by package.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn--solid" href="showcase.html"><span data-zh="打开实机演示">Open the showcase</span></a>
+        <a class="btn" href="api.html"><span data-zh="查 API 参考">Browse the API</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="f-brand">
+      <img src="assets/logo.svg" alt="" width="44" height="44">
+      <p data-zh="moongame：MoonBit 的 2D 与 3D 游戏引擎总装层，把循环、场景、物理、资源、回滚与多后端渲染裁进同一条纸路。">moongame: a 2D and 3D game engine assembly layer for MoonBit that cuts the loop, scenes, physics, assets, rollback and multi-backend rendering into one path of paper.</p>
+    </div>
+    <nav class="f-links" aria-label="Footer">
+      <a href="index.html" data-zh="主页">Home</a>
+      <a href="guide.html" data-zh="指南">Guide</a>
+      <a href="api.html" data-zh="API 参考">API</a>
+      <a href="showcase.html" data-zh="实机演示">Showcase</a>
+      <a href="https://github.com/moonbitstack/moongame" rel="noopener">GitHub ↗</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moongame" rel="noopener">mooncakes ↗</a>
+    </nav>
+    <p class="f-note">© 2026 moonbitstack · Apache-2.0 · <span data-zh="用纸片与 MoonBit 拼成">cut from paper and MoonBit</span></p>
+  </div>
+</footer>
+
+<script src="assets/stats.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
