@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/logo.svg" width="96" height="96" alt="moongame — a paper rabbit on a paper moon">
+  <img src="docs/assets/logo.svg" width="96" height="96" alt="moongame — a papercut gamepad on a paper moon">
   <h1>moongame</h1>
   <p><strong>A layered 2D &amp; 3D game engine assembly for MoonBit.</strong></p>
   <p>
