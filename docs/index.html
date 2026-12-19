@@ -193,6 +193,160 @@ document.documentElement.classList.add("js");
   </div>
 </section>
 
+<section class="section arcade-sec" id="arcade">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker" data-zh="纸壳街机厅 · 实机可玩">Cardboard arcade · live playable</p>
+      <h2 data-zh-html="四台纸壳游戏机，<em>同一颗引擎。</em>">Four cardboard consoles, <em>one engine.</em></h2>
+      <p class="lede" data-zh="点击任意一台游戏机，或滚动到视图中央即可接管键盘输入（方向键 / WASD 移动，Space 发射或跳跃，R 重开）。每一帧 SVG 都由编译进浏览器的 MoonBit 库实时渲染。">Click any console or scroll it into view to route keyboard input live (Arrows / WASD move, Space fires or jumps, R restarts). Every SVG frame is rendered by the compiled MoonBit library.</p>
+    </div>
+
+    <div class="arcade-bus rv" id="arcade-bus" aria-live="polite">
+      <span class="bus-led" aria-hidden="true"></span>
+      <span class="bus-label" data-zh="当前键盘焦点">ACTIVE INPUT</span>
+      <b class="bus-name" id="arcade-active-name">01 · Brick Theatre</b>
+      <span class="bus-keys">WASD / ARROWS · SPACE · R</span>
+    </div>
+
+    <div class="arcade-grid">
+      <article class="console console--handheld rv" data-console="brick" tabindex="0" aria-label="Brick Theatre handheld cardboard console">
+        <span class="tape-tab tape-tab--l" aria-hidden="true"></span>
+        <span class="tape-tab tape-tab--r" aria-hidden="true"></span>
+        <div class="console-head">
+          <span class="console-tag">01 · HANDHELD</span>
+          <span class="console-focus" data-focus-label data-zh="点击接管">CLICK TO PLAY</span>
+        </div>
+        <h3 class="console-title" data-zh="弹力砖剧场">Brick Theatre</h3>
+        <div class="console-bezel">
+          <div class="console-screen" data-console-view aria-hidden="true"></div>
+          <div class="console-over" data-console-over aria-hidden="true"><span>GAME OVER · PRESS R</span></div>
+        </div>
+        <div class="console-hud">
+          <span>score <b data-c-bind="score">0</b></span>
+          <span>lives <b data-c-bind="lives">3</b></span>
+          <span>tick <b data-c-bind="tick">0</b></span>
+          <span>gen <b data-c-bind="assetGen">1</b></span>
+        </div>
+        <div class="console-deck">
+          <div class="dpad" aria-label="Direction pad">
+            <button type="button" class="dp dp-l" data-key-bit="1" aria-label="Left">&lt;</button>
+            <button type="button" class="dp dp-r" data-key-bit="2" aria-label="Right">&gt;</button>
+          </div>
+          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="ab-row">
+            <button type="button" class="ab-btn" data-console-action="auto" data-auto-btn aria-pressed="true">AUTO</button>
+            <button type="button" class="ab-btn ab-btn--clay" data-console-action="reload">R</button>
+          </div>
+        </div>
+        <p class="console-sub" data-zh="PaddleArena 确定性切片 · 方向键 / A-D 控挡板">Deterministic <code>PaddleArena</code> slice · Arrows / A-D steer paddle</p>
+      </article>
+
+      <article class="console console--cabinet rv" data-console="starfold" tabindex="0" aria-label="Starfold Squadron corrugated arcade cabinet">
+        <span class="tape-tab tape-tab--l" aria-hidden="true"></span>
+        <span class="tape-tab tape-tab--r" aria-hidden="true"></span>
+        <div class="console-head">
+          <span class="console-tag">02 · CABINET</span>
+          <span class="console-focus" data-focus-label data-zh="点击接管">CLICK TO PLAY</span>
+        </div>
+        <h3 class="console-title" data-zh="折纸星舰">Starfold Squadron</h3>
+        <div class="console-bezel">
+          <div class="console-screen" data-console-view aria-hidden="true"></div>
+          <div class="console-over" data-console-over aria-hidden="true"><span>GAME OVER · PRESS R</span></div>
+        </div>
+        <div class="console-hud">
+          <span>score <b data-c-bind="score">0</b></span>
+          <span>lives <b data-c-bind="lives">3</b></span>
+          <span>tick <b data-c-bind="tick">0</b></span>
+          <span>foes <b data-c-bind="extra">0</b></span>
+        </div>
+        <div class="console-deck">
+          <div class="dpad dpad--cross" aria-label="Direction pad">
+            <button type="button" class="dp dp-u" data-key-bit="4" aria-label="Up">^</button>
+            <button type="button" class="dp dp-l" data-key-bit="1" aria-label="Left">&lt;</button>
+            <button type="button" class="dp dp-d" data-key-bit="8" aria-label="Down">v</button>
+            <button type="button" class="dp dp-r" data-key-bit="2" aria-label="Right">&gt;</button>
+          </div>
+          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="ab-row">
+            <button type="button" class="ab-btn ab-btn--fire" data-key-bit="16">FIRE</button>
+            <button type="button" class="ab-btn" data-console-action="auto" data-auto-btn aria-pressed="true">AUTO</button>
+            <button type="button" class="ab-btn ab-btn--clay" data-console-action="reload">R</button>
+          </div>
+        </div>
+        <p class="console-sub" data-zh="App + SceneGraph 父子挂点双炮 · Space 发射纸镖"><code>App</code> + <code>SceneGraph</code> wing pods · WASD move · Space fire</p>
+      </article>
+
+      <article class="console console--tvbox rv" data-console="rabbithop" tabindex="0" aria-label="Lantern Hop cartridge TV cardboard console">
+        <span class="tape-tab tape-tab--l" aria-hidden="true"></span>
+        <span class="tape-tab tape-tab--r" aria-hidden="true"></span>
+        <div class="console-head">
+          <span class="console-tag">03 · CRT BOX</span>
+          <span class="console-focus" data-focus-label data-zh="点击接管">CLICK TO PLAY</span>
+        </div>
+        <h3 class="console-title" data-zh="提灯跃屋檐">Lantern Hop</h3>
+        <div class="console-bezel">
+          <div class="console-screen" data-console-view aria-hidden="true"></div>
+          <div class="console-over" data-console-over aria-hidden="true"><span>GAME OVER · PRESS R</span></div>
+        </div>
+        <div class="console-hud">
+          <span>score <b data-c-bind="score">0</b></span>
+          <span>lives <b data-c-bind="lives">3</b></span>
+          <span>tick <b data-c-bind="tick">0</b></span>
+          <span>gen <b data-c-bind="assetGen">1</b></span>
+        </div>
+        <div class="console-deck">
+          <div class="dpad" aria-label="Jump and duck">
+            <button type="button" class="dp dp-u" data-key-bit="4" aria-label="Jump">JMP</button>
+            <button type="button" class="dp dp-d" data-key-bit="8" aria-label="Duck">DCK</button>
+          </div>
+          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="ab-row">
+            <button type="button" class="ab-btn ab-btn--fire" data-key-bit="16">HOP</button>
+            <button type="button" class="ab-btn" data-console-action="auto" data-auto-btn aria-pressed="true">AUTO</button>
+            <button type="button" class="ab-btn ab-btn--clay" data-console-action="reload">R</button>
+          </div>
+        </div>
+        <p class="console-sub" data-zh="定步长跳跃跑酷 · Space / Up 跳跃，Down 俯身">Fixed-step rooftop runner · Space / Up jump · Down duck</p>
+      </article>
+
+      <article class="console console--puppet rv" data-console="marionette" tabindex="0" aria-label="Marionette IK brass-brad cardboard console">
+        <span class="tape-tab tape-tab--l" aria-hidden="true"></span>
+        <span class="tape-tab tape-tab--r" aria-hidden="true"></span>
+        <div class="console-head">
+          <span class="console-tag">04 · IK DECK</span>
+          <span class="console-focus" data-focus-label data-zh="点击接管">CLICK TO PLAY</span>
+        </div>
+        <h3 class="console-title" data-zh="提线拾星偶">Marionette IK</h3>
+        <div class="console-bezel">
+          <div class="console-screen" data-console-view aria-hidden="true"></div>
+          <div class="console-over" data-console-over aria-hidden="true"><span>GAME OVER · PRESS R</span></div>
+        </div>
+        <div class="console-hud">
+          <span>score <b data-c-bind="score">0</b></span>
+          <span>lives <b data-c-bind="lives">3</b></span>
+          <span>tick <b data-c-bind="tick">0</b></span>
+          <span>items <b data-c-bind="extra">0</b></span>
+        </div>
+        <div class="console-deck">
+          <div class="dpad dpad--cross" aria-label="IK arm steering">
+            <button type="button" class="dp dp-u" data-key-bit="4" aria-label="Up">^</button>
+            <button type="button" class="dp dp-l" data-key-bit="1" aria-label="Left">&lt;</button>
+            <button type="button" class="dp dp-d" data-key-bit="8" aria-label="Down">v</button>
+            <button type="button" class="dp dp-r" data-key-bit="2" aria-label="Right">&gt;</button>
+          </div>
+          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="ab-row">
+            <button type="button" class="ab-btn ab-btn--fire" data-key-bit="16">DASH</button>
+            <button type="button" class="ab-btn" data-console-action="auto" data-auto-btn aria-pressed="true">AUTO</button>
+            <button type="button" class="ab-btn ab-btn--clay" data-console-action="reload">R</button>
+          </div>
+        </div>
+        <p class="console-sub" data-zh="moonskel 两骨逆运动学实解 · Space 加速拾星躲墨滴"><code>moonskel</code> two-bone IK arm · Space boost · dodge ink</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="layers">
   <div class="wrap">
     <div class="sec-head rv">

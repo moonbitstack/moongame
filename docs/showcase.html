@@ -140,6 +140,17 @@ document.documentElement.classList.add("js");
 
 <section class="section section--tight">
   <div class="wrap">
+    <div class="arcade-bus arcade-bus--show" aria-live="polite">
+      <span class="bus-led" aria-hidden="true"></span>
+      <span class="bus-label" data-zh="选择纸壳卡带">CARTRIDGE BAY</span>
+      <div class="cart-strip" role="tablist" aria-label="Select console cartridge">
+        <button type="button" class="cart-btn is-active" data-pick-console="brick">01 · Brick Theatre</button>
+        <button type="button" class="cart-btn" data-pick-console="starfold">02 · Starfold</button>
+        <button type="button" class="cart-btn" data-pick-console="rabbithop">03 · Lantern Hop</button>
+        <button type="button" class="cart-btn" data-pick-console="marionette">04 · Marionette IK</button>
+      </div>
+      <span class="bus-keys">WASD / ARROWS · SPACE · R</span>
+    </div>
     <div class="show-grid" data-demo="full">
       <div class="show-stage">
         <article class="puppet live-card" tabindex="0" aria-label="Live moongame showcase card">

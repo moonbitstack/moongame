@@ -183,6 +183,6 @@ fn demo_command(cmd : String) -> String {
     "view:svg" => demo.arena.render_svg() catch { _ => "" }
     "view:record" => demo.arena.render_record() catch { _ => "" }
     "view:tty" => demo.arena.render_tty() catch { _ => "" }
-    _ => ""
+    _ => if cmd.has_prefix("game:") { arcade_command(cmd) } else { "" }
   }
 }

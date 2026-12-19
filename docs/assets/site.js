@@ -596,6 +596,7 @@
     }
 
     function draw() {
+      if (root.getAttribute("data-demo") === "full" && window.__mgCartActive) return;
       bindText(root, state);
       updateArm(root, state);
       updateBodies(root, state);
@@ -901,6 +902,305 @@
     watchSections($$(".toc a[href^='#']"), "is-active");
     watchSections($$(".api-nav a[href^='#']"), "is-active");
     $$("[data-demo]").forEach(initDemo);
+    setupArcade();
+  }
+
+  /* ---------- cardboard arcade: 4 consoles + viewport focus + keyboard ---------- */
+
+  function setupArcade() {
+    var engine = window.mgDemo;
+    var cards = $$("[data-console]");
+    var cartBtns = $$("[data-pick-console]");
+    if (typeof engine !== "function") return;
+    if (!cards.length && !cartBtns.length) return;
+
+    var LABELS = {
+      brick: "01 · Brick Theatre",
+      starfold: "02 · Starfold Squadron",
+      rabbithop: "03 · Lantern Hop",
+      marionette: "04 · Marionette IK"
+    };
+
+    var activeUnit = null;
+    var lockedUnit = null;
+    var units = [];
+    var busName = $("#arcade-active-name");
+
+    function updateBus() {
+      if (!busName) return;
+      if (activeUnit) busName.textContent = LABELS[activeUnit.id] || activeUnit.id;
+    }
+
+    function setFocused(unit, lock) {
+      activeUnit = unit;
+      if (lock) lockedUnit = unit;
+      units.forEach(function (u) {
+        var on = u === unit;
+        u.el.classList.toggle("is-focused", on);
+        var fl = $("[data-focus-label]", u.el);
+        if (fl) {
+          fl.textContent = on
+            ? (lang === "zh" ? "键盘已接管" : "KEYBOARD LIVE")
+            : (lang === "zh" ? "点击接管" : "CLICK TO PLAY");
+        }
+      });
+      updateBus();
+    }
+
+    cards.forEach(function (el) {
+      var id = el.getAttribute("data-console");
+      var view = $("[data-console-view]", el);
+      var overEl = $("[data-console-over]", el);
+      var autoBtn = $("[data-auto-btn]", el);
+      var unit = {
+        id: id,
+        el: el,
+        view: view,
+        overEl: overEl,
+        autoBtn: autoBtn,
+        auto: true,
+        mask: 0,
+        lastSvg: "",
+        state: null
+      };
+
+      function call(op, arg) {
+        return engine("game:" + id + ":" + op + (arg !== undefined ? ":" + arg : ""));
+      }
+
+      unit.render = function () {
+        if (!unit.state) return;
+        $$("[data-c-bind]", el).forEach(function (node) {
+          var k = node.getAttribute("data-c-bind");
+          if (Object.prototype.hasOwnProperty.call(unit.state, k)) {
+            node.textContent = String(unit.state[k]);
+          }
+        });
+        el.classList.toggle("is-over", unit.state.gameOver === true);
+        if (view) {
+          var svg = call("svg");
+          if (svg && svg !== unit.lastSvg) {
+            view.innerHTML = svg;
+            unit.lastSvg = svg;
+          }
+        }
+      };
+
+      unit.step = function () {
+        if (!unit.state || unit.state.gameOver === true) return;
+        var op = unit.auto && unit.mask === 0 ? "auto" : "step";
+        try {
+          unit.state = JSON.parse(call(op, unit.mask));
+          unit.render();
+        } catch (err) { /* keep last frame */ }
+      };
+
+      unit.reload = function () {
+        try {
+          unit.state = JSON.parse(call("reload"));
+          unit.render();
+        } catch (err) { /* ignore */ }
+      };
+
+      unit.setAuto = function (val) {
+        unit.auto = val;
+        if (autoBtn) autoBtn.setAttribute("aria-pressed", val ? "true" : "false");
+      };
+
+      try {
+        unit.state = JSON.parse(call("init"));
+        unit.render();
+      } catch (err) { /* ignore */ }
+
+      el.addEventListener("pointerdown", function () { setFocused(unit, true); });
+      el.addEventListener("focusin", function () { setFocused(unit, true); });
+
+      $$("[data-key-bit]", el).forEach(function (btn) {
+        var bit = parseInt(btn.getAttribute("data-key-bit"), 10) || 0;
+        var down = function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setFocused(unit, true);
+          unit.setAuto(false);
+          unit.mask |= bit;
+          btn.classList.add("is-down");
+        };
+        var up = function () {
+          unit.mask &= ~bit;
+          btn.classList.remove("is-down");
+        };
+        btn.addEventListener("pointerdown", down);
+        btn.addEventListener("pointerup", up);
+        btn.addEventListener("pointercancel", up);
+        btn.addEventListener("pointerleave", up);
+      });
+
+      $$("[data-console-action]", el).forEach(function (btn) {
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          setFocused(unit, true);
+          var act = btn.getAttribute("data-console-action");
+          if (act === "auto") unit.setAuto(!unit.auto);
+          else if (act === "reload") unit.reload();
+        });
+      });
+
+      units.push(unit);
+    });
+
+    if (units.length) {
+      setFocused(units[0], false);
+      var lastTs = 0;
+      var acc = 0;
+      function tickArcade(now) {
+        if (!lastTs) lastTs = now;
+        acc += Math.min(now - lastTs, 80);
+        lastTs = now;
+        if (!document.hidden && !reduceMotion.matches) {
+          var steps = 0;
+          while (acc >= 1000 / 30 && steps < 2) {
+            acc -= 1000 / 30;
+            units.forEach(function (u) {
+              var r = u.el.getBoundingClientRect();
+              if (r.bottom > -60 && r.top < window.innerHeight + 60) u.step();
+            });
+            steps++;
+          }
+        }
+        window.requestAnimationFrame(tickArcade);
+      }
+      window.requestAnimationFrame(tickArcade);
+
+      window.addEventListener("scroll", function () {
+        if (lockedUnit) {
+          var lr = lockedUnit.el.getBoundingClientRect();
+          if (lr.bottom > window.innerHeight * 0.16 && lr.top < window.innerHeight * 0.84) return;
+          lockedUnit = null;
+        }
+        var mid = window.innerHeight * 0.5;
+        var best = null;
+        var bestD = Infinity;
+        units.forEach(function (u) {
+          var r = u.el.getBoundingClientRect();
+          if (r.bottom < 40 || r.top > window.innerHeight - 40) return;
+          var d = Math.abs((r.top + r.bottom) * 0.5 - mid);
+          if (d < bestD) { bestD = d; best = u; }
+        });
+        if (best && best !== activeUnit) setFocused(best, false);
+      }, { passive: true });
+    }
+
+    function keyToBit(code) {
+      if (code === "ArrowLeft" || code === "KeyA") return 1;
+      if (code === "ArrowRight" || code === "KeyD") return 2;
+      if (code === "ArrowUp" || code === "KeyW") return 4;
+      if (code === "ArrowDown" || code === "KeyS") return 8;
+      if (code === "Space") return 16;
+      return 0;
+    }
+
+    function syncPadVisual(unit) {
+      if (!unit) return;
+      $$("[data-key-bit]", unit.el).forEach(function (btn) {
+        var bit = parseInt(btn.getAttribute("data-key-bit"), 10) || 0;
+        btn.classList.toggle("is-down", (unit.mask & bit) !== 0);
+      });
+    }
+
+    window.addEventListener("keydown", function (ev) {
+      if (!activeUnit || isEditable(ev.target) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var drawer = $("#settings-drawer");
+      if (drawer && drawer.classList.contains("is-open")) return;
+      var r = activeUnit.el.getBoundingClientRect();
+      if (r.bottom < 20 || r.top > window.innerHeight - 20) return;
+      if (ev.code === "KeyR") {
+        ev.preventDefault();
+        activeUnit.reload();
+        return;
+      }
+      var bit = keyToBit(ev.code);
+      if (bit) {
+        ev.preventDefault();
+        activeUnit.setAuto(false);
+        activeUnit.mask |= bit;
+        syncPadVisual(activeUnit);
+        if (reduceMotion.matches) activeUnit.step();
+      }
+    });
+
+    window.addEventListener("keyup", function (ev) {
+      if (!activeUnit) return;
+      var bit = keyToBit(ev.code);
+      if (bit) {
+        activeUnit.mask &= ~bit;
+        syncPadVisual(activeUnit);
+      }
+    });
+
+    // Showcase cartridge switcher: swap preview inside the live card screen.
+    if (cartBtns.length) {
+      var showRoot = $('[data-demo="full"]');
+      var showView = showRoot && $("[data-live-view]", showRoot);
+      var showCard = showRoot && $(".puppet", showRoot);
+      var activeCart = "brick";
+      var cartMask = 0;
+      var cartRaf = 0;
+      var cartTimer = 0;
+
+      function stepCart() {
+        if (activeCart === "brick") return;
+        try {
+          var st = JSON.parse(engine("game:" + activeCart + ":step:" + cartMask));
+          if (showView) showView.innerHTML = engine("game:" + activeCart + ":svg");
+          if (showRoot) {
+            $$('[data-bind="tick"]', showRoot).forEach(function (n) { n.textContent = String(st.tick); });
+            $$('[data-bind="score"]', showRoot).forEach(function (n) { n.textContent = String(st.score); });
+            $$('[data-bind="lives"]', showRoot).forEach(function (n) { n.textContent = String(st.lives); });
+            $$('[data-bind="assetGen"]', showRoot).forEach(function (n) { n.textContent = String(st.assetGen); });
+          }
+          if (showCard) showCard.classList.toggle("is-over", st.gameOver === true);
+        } catch (err) { /* ignore */ }
+      }
+
+      cartBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCart = btn.getAttribute("data-pick-console") || "brick";
+          window.__mgCartActive = activeCart !== "brick";
+          cartBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          if (cartTimer) { window.clearInterval(cartTimer); cartTimer = 0; }
+          if (activeCart === "brick") return;
+          engine("game:" + activeCart + ":init");
+          cartTimer = window.setInterval(function () {
+            if (activeCart === "brick") return;
+            var op = cartMask === 0 ? "auto" : "step:" + cartMask;
+            try {
+              var st = JSON.parse(engine("game:" + activeCart + ":" + op));
+              if (showView) showView.innerHTML = engine("game:" + activeCart + ":svg");
+              if (showRoot) {
+                $$('[data-bind="tick"]', showRoot).forEach(function (n) { n.textContent = String(st.tick); });
+                $$('[data-bind="score"]', showRoot).forEach(function (n) { n.textContent = String(st.score); });
+                $$('[data-bind="lives"]', showRoot).forEach(function (n) { n.textContent = String(st.lives); });
+              }
+              if (showCard) showCard.classList.toggle("is-over", st.gameOver === true);
+            } catch (err) { /* ignore */ }
+          }, 34);
+          void cartRaf;
+          stepCart();
+        });
+      });
+
+      window.addEventListener("keydown", function (ev) {
+        if (activeCart === "brick" || isEditable(ev.target)) return;
+        if (ev.code === "KeyR") { engine("game:" + activeCart + ":reload"); return; }
+        var b = keyToBit(ev.code);
+        if (b) { ev.preventDefault(); cartMask |= b; }
+      });
+      window.addEventListener("keyup", function (ev) {
+        if (activeCart === "brick") return;
+        var b = keyToBit(ev.code);
+        if (b) cartMask &= ~b;
+      });
+    }
   }
 
   if (document.readyState === "loading") {
