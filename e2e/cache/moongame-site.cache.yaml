@@ -1,0 +1,26 @@
+midsceneVersion: 1.17.7
+cacheId: moongame-site
+caches:
+  - type: plan
+    prompt: Click the Reload & restart button inside the live game cabinet
+    yamlWorkflow: |
+      tasks:
+        - name: Click the Reload & restart button inside the live game cabinet
+          flow:
+            - aiScroll: ''
+              direction: down
+              scrollType: singleAction
+              distance: 400
+              locate: the live game cabinet area
+            - aiTap: ''
+              locate: the "Reload & restart" button inside the live game cabinet
+  - type: locate
+    prompt: the live game cabinet area
+    cache:
+      xpaths:
+        - /html/body/main[1]/section[1]/div[1]/div[2]/div[1]/article[1]/div[1]/div[2]/div[1]/*[name()="svg"][normalize-space()="SCORE=20 LIVES=3 T=176SCORE=20L3o===="]
+  - type: locate
+    prompt: the "Reload & restart" button inside the live game cabinet
+    cache:
+      xpaths:
+        - /html/body/main[1]/section[1]/div[1]/div[2]/div[1]/article[1]/div[1]/div[4]/button[normalize-space()="Reload & restart"]

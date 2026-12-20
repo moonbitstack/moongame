@@ -10,3 +10,7 @@ src/examples/
 
 # Generated in CI for the documentation site; not published.
 docs/engine/
+e2e/
+midscene_run/
+_e2e_report/
+node_modules/
