@@ -108,6 +108,14 @@ test "playable slice" {
 
 Run an example with `moon run src/examples/01-bevy-app --target native`.
 
+## Conformance
+
+| Suite | Scope | Command |
+| :---: | :--- | :--- |
+| Four-target unit tests | `app`, `asset`, `scene`, `phys`, `spec`, `slice` and `laws` | `moon test --target all` |
+| Formal laws | Fixed-step bounds, stage ordering, reload generations and plugin counts | `moon prove src/laws` |
+| Docs and showcase | API reference, snippet compilation and site checks | `python3 scripts/gen_api.py && python3 scripts/check_snippets.py && python3 scripts/check_site.py` |
+
 ## Documentation
 
 - [Guide](https://moonbitstack.github.io/moongame/guide.html) — progressive chapters, each snippet compiled and its output shown.

@@ -55,7 +55,7 @@ pub fn SceneGraph::spawn_node(
 }
 
 ///|
-fn propagate_node(
+fn SceneGraph::propagate_node(
   self : SceneGraph,
   e : @spec.Entity,
   px : Double,
@@ -70,7 +70,7 @@ fn propagate_node(
   self.global_pos[e.index] = (gx, gy)
   self.world.insert(e, self.c_global, gx.to_string() + "," + gy.to_string())
   for child in self.world.children_of(e) {
-    propagate_node(self, child, gx, gy)
+    self.propagate_node(child, gx, gy)
   }
 }
 
@@ -80,7 +80,7 @@ pub fn SceneGraph::propagate_transforms(self : SceneGraph) -> Unit {
   for e in self.entities {
     if self.world.is_alive(e) {
       match self.world.parent_of(e) {
-        None => propagate_node(self, e, 0.0, 0.0)
+        None => self.propagate_node(e, 0.0, 0.0)
         Some(_) => ()
       }
     }
