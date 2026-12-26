@@ -1,6 +1,6 @@
 name = "moonbitstack/moongame"
 
-version = "0.3.2"
+version = "0.3.3"
 
 readme = "README.md"
 
@@ -31,22 +31,22 @@ description = "Modular 2D/3D game engine for MoonBit integrating ECS, physics, r
 source = "src"
 
 import {
-  "moonbitstack/moon3d@0.2.2",
-  "moonbitstack/moonapp@0.4.2",
-  "moonbitstack/moonaudio@0.2.2",
-  "moonbitstack/moonecs@0.2.1",
-  "moonbitstack/moongfx@0.3.2",
-  "moonbitstack/moongltf@0.2.1",
-  "moonbitstack/mooni18n@0.2.0",
+  "moonbitstack/moon3d@0.2.3",
+  "moonbitstack/moonapp@0.4.3",
+  "moonbitstack/moonaudio@0.2.3",
+  "moonbitstack/moonecs@0.2.2",
+  "moonbitstack/moongfx@0.3.3",
+  "moonbitstack/moongltf@0.2.2",
+  "moonbitstack/mooni18n@0.3.0",
   "moonbitstack/moonknob@0.4.0",
-  "moonbitstack/moonmath@0.5.0",
-  "moonbitstack/moonmind@0.1.4",
-  "moonbitstack/moonpane@0.5.2",
-  "moonbitstack/moonpath@0.1.5",
-  "moonbitstack/moonphys@0.2.2",
+  "moonbitstack/moonmath@0.5.1",
+  "moonbitstack/moonmind@0.1.5",
+  "moonbitstack/moonpane@0.5.3",
+  "moonbitstack/moonpath@0.1.6",
+  "moonbitstack/moonphys@0.2.3",
   "moonbitstack/moonrgba@0.3.0",
-  "moonbitstack/moonroll@0.2.2",
-  "moonbitstack/moonskel@0.2.2",
-  "moonbitstack/moonsurf@0.2.2",
-  "moonbitstack/moonsync@0.3.1",
+  "moonbitstack/moonroll@0.2.3",
+  "moonbitstack/moonskel@0.2.3",
+  "moonbitstack/moonsurf@0.2.3",
+  "moonbitstack/moonsync@0.3.2",
 }
