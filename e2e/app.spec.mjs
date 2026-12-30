@@ -151,7 +151,7 @@ test("showcase switches all four cartridges, toggles panels, and runs AI checks 
     await page.keyboard.press("ArrowLeft");
     await page.waitForTimeout(300);
     await agent.aiAssert(
-      "The page displays a cardboard-style arcade game showcase with visible game cartridges and a live playable game cabinet showing game status readouts"
+      "The page displays a cardboard-style moongame showcase with status readouts (such as TICK, SCORE, LIVES), Auto play and Reload controls, and a TTY/ANSI frame"
     );
   } else {
     const reload = page.locator('[data-action="reload"]');
