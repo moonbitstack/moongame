@@ -80,3 +80,64 @@ pub fn AiBrain::tick(self : AiBrain) -> Int32 {
   self.ticks += 1
   self.ticks
 }
+
+///|
+/// Deterministic rollback frame ledger wrapping `@ggpo.state_checksum` and frame history.
+pub struct RollbackBridge {
+  snapshots : Map[Int32, @p2d.WorldSnapshot2D]
+  hashes : Map[Int32, UInt64]
+  mut current_frame : Int32
+  mut confirmed_frame : Int32
+}
+
+///|
+/// Create an empty rollback frame bridge starting at frame zero.
+pub fn RollbackBridge::new() -> RollbackBridge {
+  { snapshots: Map([]), hashes: Map([]), current_frame: 0, confirmed_frame: 0, }
+}
+
+///|
+/// Record a 2D physics snapshot and checksum at the current frame, then advance.
+pub fn RollbackBridge::record_2d(
+  self : RollbackBridge,
+  w : @p2d.World2D,
+) -> UInt64 {
+  let frame = self.current_frame
+  let snap = w.snapshot()
+  let h = w.state_hash()
+  self.snapshots[frame] = snap
+  self.hashes[frame] = h
+  self.current_frame += 1
+  h
+}
+
+///|
+/// Rewind `w` to `target_frame` if a snapshot exists, resetting `current_frame`.
+pub fn RollbackBridge::rewind_2d(
+  self : RollbackBridge,
+  w : @p2d.World2D,
+  target_frame : Int32,
+) -> Bool {
+  match self.snapshots.get(target_frame) {
+    Some(snap) => {
+      w.restore(snap)
+      self.current_frame = target_frame
+      true
+    }
+    None => false
+  }
+}
+
+///|
+/// Advance the confirmed frame marker without exceeding `current_frame`.
+pub fn RollbackBridge::confirm(self : RollbackBridge, frame : Int32) -> Unit {
+  if frame >= self.confirmed_frame && frame <= self.current_frame {
+    self.confirmed_frame = frame
+  }
+}
+
+///|
+/// Compute a checksum of arbitrary serialized rollback bytes via `@ggpo.state_checksum`.
+pub fn checksum_bytes(payload : Bytes) -> UInt64 {
+  @ggpo.state_checksum(payload[:])
+}

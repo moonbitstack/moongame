@@ -2,14 +2,18 @@
 package "moonbitstack/moongame/phys"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonmath",
   "moonbitstack/moonmind/hfsm",
   "moonbitstack/moonpath/spec",
   "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonphys/p3d",
 }
 
 // Values
 pub fn add_circle(@p2d.World2D, Double, Double, Double, Double) -> Int32
+
+pub fn checksum_bytes(Bytes) -> UInt64
 
 pub fn lerp_pose((Double, Double), (Double, Double), Double) -> (Double, Double)
 
@@ -29,11 +33,76 @@ pub struct AiBrain {
 pub fn AiBrain::new(initial? : Int32) -> Self
 pub fn AiBrain::tick(Self) -> Int32
 
+#derive(Eq, @debug.Debug)
+pub(all) struct CollisionEvent {
+  body_a : Int32
+  body_b : Int32
+}
+
 pub struct NavWorld {
   mesh : @spec.NavMesh
 }
 pub fn NavWorld::find_path_2d(Self, Float, Float, Float, Float) -> Array[@moonmath.Vec3]
 pub fn NavWorld::grid(Int32, Int32, Float, blocked? : Array[(Int32, Int32)]) -> Self
+
+pub struct Physics2D {
+  world : @p2d.World2D
+  prev_poses : Array[Pose2D]
+  events : Array[CollisionEvent]
+}
+pub fn Physics2D::add_circle(Self, Double, Double, Double, Double) -> Int32
+pub fn Physics2D::add_static_box(Self, Double, Double, Double, Double) -> Int32
+pub fn Physics2D::drain_events(Self) -> Array[CollisionEvent]
+pub fn Physics2D::interpolated_poses(Self, Double) -> Array[Pose2D]
+pub fn Physics2D::new(gx? : Double, gy? : Double) -> Self
+pub fn Physics2D::raycast_circle(Self, Double, Double, Double, Double) -> RayHit?
+pub fn Physics2D::restore(Self, @p2d.WorldSnapshot2D) -> Unit
+pub fn Physics2D::snapshot(Self) -> @p2d.WorldSnapshot2D
+pub fn Physics2D::state_hash(Self) -> UInt64
+pub fn Physics2D::step(Self, Double) -> Unit
+
+pub struct Physics3D {
+  world : @p3d.World3D
+  prev_poses : Array[Pose3D]
+}
+pub fn Physics3D::add_sphere(Self, Double, Double, Double, Double, Double) -> Int32
+pub fn Physics3D::interpolated_poses(Self, Double) -> Array[Pose3D]
+pub fn Physics3D::new(gx? : Double, gy? : Double, gz? : Double) -> Self
+pub fn Physics3D::raycast_sphere(Self, Double, Double, Double, Double, Double, Double) -> RayHit?
+pub fn Physics3D::step(Self, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Pose2D {
+  x : Double
+  y : Double
+  rot : Double
+}
+pub fn Pose2D::lerp(Self, Self, Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Pose3D {
+  x : Double
+  y : Double
+  z : Double
+}
+pub fn Pose3D::lerp(Self, Self, Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RayHit {
+  body_id : Int32
+  t : Double
+}
+
+pub struct RollbackBridge {
+  snapshots : Map[Int32, @p2d.WorldSnapshot2D]
+  hashes : Map[Int32, UInt64]
+  mut current_frame : Int32
+  mut confirmed_frame : Int32
+}
+pub fn RollbackBridge::confirm(Self, Int32) -> Unit
+pub fn RollbackBridge::new() -> Self
+pub fn RollbackBridge::record_2d(Self, @p2d.World2D) -> UInt64
+pub fn RollbackBridge::rewind_2d(Self, @p2d.World2D, Int32) -> Bool
 
 // Type aliases
 

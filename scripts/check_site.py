@@ -321,8 +321,8 @@ def check_api(errors, docs):
             else:
                 if data.get("declarations") != rows:
                     errors.append(f"stats.js: declarations {data.get('declarations')} != api rows {rows}")
-                if data.get("packages") != 8:
-                    errors.append(f"stats.js: packages {data.get('packages')} != 8")
+                if data.get("packages") != 12:
+                    errors.append(f"stats.js: packages {data.get('packages')} != 12")
                 if not isinstance(data.get("tests"), int) or data["tests"] <= 0:
                     errors.append("stats.js: tests count missing")
                 if data.get("targets") != 4:

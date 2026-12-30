@@ -1,0 +1,175 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongame/d3"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn skin_point_dqs(Double, Double, Double, (Double, Double, Double)) -> (Double, Double, Double)
+
+pub fn solve_limb_ik(Double, Double, Double, Double) -> ((Double, Double), (Double, Double))
+
+// Errors
+
+// Types and methods
+pub struct AnimFsm {
+  mut current : String
+  mut blend_remaining : Double
+  transitions : Array[AnimTransition]
+}
+pub fn AnimFsm::add_transition(Self, String, String, String, blend_sec? : Double) -> Unit
+pub fn AnimFsm::fire(Self, String) -> Bool
+pub fn AnimFsm::new(String) -> Self
+pub fn AnimFsm::step(Self, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AnimTransition {
+  from_state : String
+  to_state : String
+  trigger : String
+  blend_sec : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Camera3D {
+  x : Double
+  y : Double
+  z : Double
+  fov_deg : Double
+  near : Double
+  far : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GltfInstancedBatch {
+  mesh_name : String
+  instance_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GltfNodeDesc {
+  name : String
+  parent_idx : Int32
+  mesh_name : String?
+  material_idx : Int32
+  skin_idx : Int32
+}
+
+pub struct GltfSceneDesc {
+  path : String
+  generation : Int32
+  nodes : Array[GltfNodeDesc]
+  materials : Array[Material3D]
+  lights : Array[Light3D]
+  instances : Array[GltfInstancedBatch]
+}
+pub fn GltfSceneDesc::new(String, generation? : Int32) -> Self
+
+pub struct GltfSceneSpawner {
+  spawned : Map[String, GltfSpawned]
+}
+pub fn GltfSceneSpawner::needs_reload(Self, String, Int32) -> Bool
+pub fn GltfSceneSpawner::new() -> Self
+pub fn GltfSceneSpawner::spawn(Self, GltfSceneDesc, RenderQueue3D) -> GltfSpawned
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GltfSpawned {
+  path : String
+  generation : Int32
+  node_count : Int32
+  mesh_count : Int32
+  light_count : Int32
+  instance_total : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Light3D {
+  Directional(dir_x~ : Double, dir_y~ : Double, dir_z~ : Double, intensity~ : Double, cascades~ : Int32)
+  Point(x~ : Double, y~ : Double, z~ : Double, radius~ : Double, intensity~ : Double)
+  Spot(x~ : Double, y~ : Double, z~ : Double, dir_y~ : Double, angle_deg~ : Double, intensity~ : Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Material3D {
+  name : String
+  mode : MaterialMode
+  albedo_hex : UInt32
+  alpha_blend : Bool
+}
+pub fn Material3D::pbr(String, metallic? : Double, roughness? : Double, albedo_hex? : UInt32, alpha_blend? : Bool) -> Self
+pub fn Material3D::toon(String, bands? : Int32, outline? : Double, albedo_hex? : UInt32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MaterialMode {
+  Pbr(metallic~ : Double, roughness~ : Double)
+  Toon(bands~ : Int32, outline~ : Double)
+  Unlit
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Mesh3D {
+  name : String
+  mesh_id : Int32
+  material_idx : Int32
+  depth : Double
+  cast_shadow : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PostConfig {
+  bloom : Bool
+  bloom_threshold : Double
+  exposure : Double
+}
+pub fn PostConfig::default() -> Self
+
+pub struct RenderQueue3D {
+  materials : Array[Material3D]
+  lights : Array[Light3D]
+  meshes : Array[Mesh3D]
+  splats : Array[SplatCloud3D]
+  mut camera : Camera3D
+  mut post : PostConfig
+}
+pub fn RenderQueue3D::add_light(Self, Light3D) -> Unit
+pub fn RenderQueue3D::add_material(Self, Material3D) -> Int32
+pub fn RenderQueue3D::add_splat_cloud(Self, SplatCloud3D) -> Unit
+pub fn RenderQueue3D::new() -> Self
+pub fn RenderQueue3D::set_camera(Self, Camera3D) -> Unit
+pub fn RenderQueue3D::set_post(Self, PostConfig) -> Unit
+pub fn RenderQueue3D::sort_passes(Self) -> (Array[Mesh3D], Array[Mesh3D])
+pub fn RenderQueue3D::submit_mesh(Self, Mesh3D) -> Unit
+
+pub struct SkelAnimDriver {
+  fsm : AnimFsm
+  thigh_len : Double
+  shin_len : Double
+  mut root_delta_x : Double
+  mut root_delta_y : Double
+}
+pub fn SkelAnimDriver::drain_root_motion(Self) -> (Double, Double)
+pub fn SkelAnimDriver::new(String, thigh_len? : Double, shin_len? : Double) -> Self
+pub fn SkelAnimDriver::plant_foot(Self, Double, Double) -> ((Double, Double), (Double, Double))
+pub fn SkelAnimDriver::push_root_motion(Self, Double, Double) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SplatCloud3D {
+  name : String
+  splat_count : Int32
+}
+
+pub struct SpringBone {
+  mut pos_x : Double
+  mut pos_y : Double
+  mut vel_x : Double
+  mut vel_y : Double
+  stiffness : Double
+  damping : Double
+}
+pub fn SpringBone::new(Double, Double, stiffness? : Double, damping? : Double) -> Self
+pub fn SpringBone::step(Self, Double, Double, Double) -> (Double, Double)
+
+// Type aliases
+
+// Traits

@@ -5,5 +5,7 @@ import {
   "moonbitstack/moonpath",
   "moonbitstack/moonpath/spec" @path_spec,
   "moonbitstack/moonphys/p2d",
+  "moonbitstack/moonphys/p3d",
   "moonbitstack/moonphys/spec",
+  "moonbitstack/moonroll/ggpo",
 }

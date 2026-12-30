@@ -1,0 +1,117 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongame/editor"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn apply_gizmo_drag(EntitySummary, GizmoAxis, Double, Double, Double) -> EntitySummary
+
+pub fn dispatch_command(EditorState, DebugOverlay, EditorCommand) -> EditorAck
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DebugOverlay {
+  mut physics : Bool
+  mut navmesh : Bool
+  mut audio_cones : Bool
+  mut bounds : Bool
+}
+pub fn DebugOverlay::off() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EditorAck {
+  ok : Bool
+  entity_id : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EditorCommand {
+  Spawn(name~ : String, x~ : Double, y~ : Double, z~ : Double)
+  Move(entity_id~ : Int32, dx~ : Double, dy~ : Double, dz~ : Double)
+  Select(entity_id~ : Int32)
+  StepFrame
+  ToggleOverlay(layer~ : String)
+}
+
+pub struct EditorState {
+  mut visible : Bool
+  mut selected : Int32
+  mut search : String
+  entities : Array[EntitySummary]
+  fields : Array[InspectorField]
+  profiler : Array[ProfilerSample]
+  timeline : TimelineState
+}
+pub fn EditorState::filtered_entities(Self) -> Array[EntitySummary]
+pub fn EditorState::new(visible? : Bool) -> Self
+pub fn EditorState::record_sample(Self, String, Double) -> Unit
+pub fn EditorState::set_field(Self, Int32, String, String, Double) -> Unit
+pub fn EditorState::set_search(Self, String) -> Unit
+pub fn EditorState::toggle(Self) -> Bool
+pub fn EditorState::total_frame_ms(Self) -> Double
+pub fn EditorState::upsert_entity(Self, EntitySummary) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EntitySummary {
+  id : Int32
+  name : String
+  parent_id : Int32
+  x : Double
+  y : Double
+  z : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GizmoAxis {
+  X
+  Y
+  Z
+  Free
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GizmoMode {
+  Translate
+  Rotate
+  Scale
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InspectorField {
+  entity_id : Int32
+  component : String
+  field : String
+  value : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PlayMode {
+  Playing
+  Paused
+  Stepping
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProfilerSample {
+  system_name : String
+  duration_ms : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TimelineState {
+  mut mode : PlayMode
+  mut frame : Int32
+  mut max_frame : Int32
+}
+pub fn TimelineState::new() -> Self
+pub fn TimelineState::scrub(Self, Int32) -> Int32
+pub fn TimelineState::tick(Self) -> Bool
+
+// Type aliases
+
+// Traits

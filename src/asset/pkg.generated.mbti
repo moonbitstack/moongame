@@ -18,6 +18,37 @@ pub(all) enum AssetEvent {
   Removed(path~ : String)
 }
 
+pub struct AssetIo {
+  server : AssetServer
+  deps : DepGraph
+  limits : AssetLimits
+  loaders : AssetLoaderRegistry
+  sub_assets : Map[String, SubAsset]
+  queue : Array[LoadTicket]
+  mut total_bytes : Int32
+  mut next_ticket : Int32
+}
+pub fn AssetIo::enqueue(Self, String) -> Result[LoadTicket, String]
+pub fn AssetIo::get_sub(Self, String) -> SubAsset?
+pub fn AssetIo::new(AssetServer, limits? : AssetLimits) -> Self
+pub fn AssetIo::poll(Self, &VfsSource, budget? : Int32) -> Array[LoadTicket]
+pub fn AssetIo::register_sub(Self, String, String, Bytes) -> SubAsset
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AssetLimits {
+  max_assets : Int32
+  max_bytes : Int32
+  max_queue : Int32
+}
+pub fn AssetLimits::default() -> Self
+
+pub struct AssetLoaderRegistry {
+  loaders : Map[String, &AssetLoader]
+}
+pub fn AssetLoaderRegistry::find(Self, String) -> &AssetLoader?
+pub fn AssetLoaderRegistry::new() -> Self
+pub fn AssetLoaderRegistry::register(Self, &AssetLoader) -> Unit
+
 #derive(Eq, @debug.Debug)
 pub(all) struct AssetPath {
   path : String
@@ -71,10 +102,37 @@ pub(all) struct Handle[A] {
 }
 pub fn[A] Handle::new(Int32, Int32) -> Self[A]
 
+#derive(Eq, @debug.Debug)
+pub(all) struct LoadTicket {
+  id : Int32
+  path : AssetPath
+  state : @spec.AssetState
+  error : String?
+}
+
+pub struct MemSource {
+  files : Map[String, Bytes]
+}
+pub fn MemSource::new() -> Self
+pub fn MemSource::put(Self, String, Bytes) -> Unit
+pub impl VfsSource for MemSource
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SubAsset {
+  full_path : String
+  bytes : Bytes
+  generation : Int32
+}
+
 // Type aliases
 
 // Traits
 pub(open) trait AssetLoader {
   fn extensions(Self) -> Array[String]
   fn load_asset(Self, String, Bytes) -> Result[Bytes, String]
+}
+
+pub(open) trait VfsSource {
+  fn read_bytes(Self, String) -> Result[Bytes, String]
+  fn exists(Self, String) -> Bool
 }

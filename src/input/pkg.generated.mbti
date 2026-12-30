@@ -1,0 +1,98 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongame/input"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn apply_deadzone(Double, Double, Double, mode? : DeadzoneMode) -> (Double, Double)
+
+pub fn remap_axis(Double, Double, curve? : Double) -> Double
+
+pub fn[A] unpack_bits(UInt32, Array[A]) -> Array[(A, Bool)]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ActionState {
+  pressed : Bool
+  prev_pressed : Bool
+  buffer_left : Int32
+  value : Double
+}
+pub fn ActionState::idle() -> Self
+pub fn ActionState::is_buffered(Self) -> Bool
+pub fn ActionState::just_pressed(Self) -> Bool
+pub fn ActionState::just_released(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DeadzoneMode {
+  Radial
+  Axial
+}
+
+pub struct DeviceHub {
+  keys : Array[String]
+  mut pointer_x : Double
+  mut pointer_y : Double
+  mut pointer_down : Bool
+  touches : Array[TouchPoint]
+  mut gamepad : GamepadState
+}
+pub fn DeviceHub::collect_tokens(Self) -> Array[String]
+pub fn DeviceHub::key_down(Self, String) -> Unit
+pub fn DeviceHub::key_up(Self, String) -> Unit
+pub fn DeviceHub::new() -> Self
+pub fn DeviceHub::set_gamepad(Self, GamepadState) -> Unit
+pub fn DeviceHub::set_pointer(Self, Double, Double, Bool) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GamepadState {
+  buttons : UInt32
+  left_x : Double
+  left_y : Double
+  right_x : Double
+  right_y : Double
+  left_trigger : Double
+  right_trigger : Double
+}
+pub fn GamepadState::left_stick(Self, deadzone? : Double) -> (Double, Double)
+pub fn GamepadState::neutral() -> Self
+pub fn GamepadState::right_stick(Self, deadzone? : Double) -> (Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InputChord {
+  tokens : Array[String]
+}
+pub fn InputChord::combo(Array[String]) -> Self
+pub fn InputChord::matches(Self, Array[String]) -> Bool
+pub fn InputChord::single(String) -> Self
+
+pub struct InputMap[A] {
+  bindings : Map[A, Array[InputChord]]
+  states : Map[A, ActionState]
+  buffer_frames : Int32
+  mut axis_x : Double
+  mut axis_y : Double
+}
+pub fn[A] InputMap::axis_pair(Self[A]) -> (Double, Double)
+pub fn[A : Eq + Hash] InputMap::bind_chords(Self[A], A, Array[InputChord]) -> Unit
+pub fn[A : Eq + Hash] InputMap::bind_keys(Self[A], A, Array[String]) -> Unit
+pub fn[A : Eq + Hash] InputMap::new(buffer_frames? : Int32) -> Self[A]
+pub fn[A : Eq + Hash] InputMap::pack_bits(Self[A], Array[A]) -> UInt32
+pub fn[A] InputMap::set_axis_pair(Self[A], Double, Double) -> Unit
+pub fn[A : Eq + Hash] InputMap::state(Self[A], A) -> ActionState
+pub fn[A : Eq + Hash] InputMap::update(Self[A], Array[String]) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TouchPoint {
+  id : Int32
+  x : Double
+  y : Double
+}
+
+// Type aliases
+
+// Traits

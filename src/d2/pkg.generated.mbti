@@ -1,0 +1,166 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moongame/d2"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn load_tilemap_grid(Int32, Int32, Double, Array[Int32]) -> Tilemap
+
+pub fn parse_csv_tilemap(Int32, Int32, Double, String) -> Tilemap
+
+// Errors
+
+// Types and methods
+pub struct AtlasPlayer {
+  start_frame : Int32
+  frame_count : Int32
+  fps : Double
+  looping : Bool
+  mut elapsed : Double
+}
+pub fn AtlasPlayer::new(Int32, Int32, fps? : Double, looping? : Bool) -> Self
+pub fn AtlasPlayer::step(Self, Double) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Camera2D {
+  mut x : Double
+  mut y : Double
+  mut zoom : Double
+  mut trauma : Double
+  mut shake_time : Double
+}
+pub fn Camera2D::add_trauma(Self, Double) -> Unit
+pub fn Camera2D::clamp_bounds(Self, Double, Double, Double, Double) -> Unit
+pub fn Camera2D::follow(Self, Double, Double, Double, damping? : Double, deadzone? : Double) -> Unit
+pub fn Camera2D::new(x? : Double, y? : Double, zoom? : Double) -> Self
+pub fn Camera2D::snap_integer_zoom(Self, Double) -> Unit
+pub fn Camera2D::step_shake(Self, Double, max_offset? : Double) -> (Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DrawBatch {
+  texture_id : Int32
+  z_order : Int32
+  count : Int32
+}
+
+pub struct LightField2D {
+  ambient : Double
+  lights : Array[PointLight2D]
+  occluders : Array[LightOccluder2D]
+}
+pub fn LightField2D::add_light(Self, PointLight2D) -> Unit
+pub fn LightField2D::add_occluder(Self, LightOccluder2D) -> Unit
+pub fn LightField2D::new(ambient? : Double) -> Self
+pub fn LightField2D::sample_point(Self, Double, Double, nx? : Double, ny? : Double) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LightOccluder2D {
+  ax : Double
+  ay : Double
+  bx : Double
+  by : Double
+}
+pub fn LightOccluder2D::blocks(Self, Double, Double, Double, Double) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NineSlice {
+  texture_id : Int32
+  left : Double
+  right : Double
+  top : Double
+  bottom : Double
+}
+pub fn NineSlice::center_rect(Self, Double, Double) -> (Double, Double, Double, Double)
+
+pub struct Parallax2D {
+  layers : Array[ParallaxLayer]
+}
+pub fn Parallax2D::add_layer(Self, String, Double, Double) -> Unit
+pub fn Parallax2D::new() -> Self
+pub fn Parallax2D::offsets(Self, Camera2D) -> Array[(String, Double, Double)]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParallaxLayer {
+  name : String
+  factor_x : Double
+  factor_y : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PointLight2D {
+  x : Double
+  y : Double
+  radius : Double
+  intensity : Double
+}
+pub fn PointLight2D::sample(Self, Double, Double) -> Double
+pub fn PointLight2D::sample_normal(Self, Double, Double, Double, Double) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Sprite {
+  texture_id : Int32
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+  z_order : Int32
+  u0 : Double
+  v0 : Double
+  u1 : Double
+  v1 : Double
+}
+
+pub struct SpriteBatch {
+  sprites : Array[Sprite]
+  y_sort : Bool
+}
+pub fn SpriteBatch::clear(Self) -> Unit
+pub fn SpriteBatch::flush(Self) -> Array[DrawBatch]
+pub fn SpriteBatch::new(y_sort? : Bool) -> Self
+pub fn SpriteBatch::push(Self, Sprite) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TextureAtlas {
+  texture_id : Int32
+  cols : Int32
+  rows : Int32
+}
+pub fn TextureAtlas::uv_rect(Self, Int32) -> (Double, Double, Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TileAnim {
+  frames : Array[Int32]
+  fps : Double
+}
+pub fn TileAnim::sample(Self, Double) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TileRect {
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+}
+
+pub struct Tilemap {
+  width : Int32
+  height : Int32
+  tile_size : Double
+  chunk_size : Int32
+  tiles : Array[Int32]
+  anims : Map[Int32, TileAnim]
+}
+pub fn Tilemap::autotile_mask(Self, Int32, Int32, Int32) -> Int32
+pub fn Tilemap::get_tile(Self, Int32, Int32) -> Int32
+pub fn Tilemap::new(Int32, Int32, tile_size? : Double, chunk_size? : Int32) -> Self
+pub fn Tilemap::sample_tile(Self, Int32, Int32, Double) -> Int32
+pub fn Tilemap::set_anim(Self, Int32, TileAnim) -> Unit
+pub fn Tilemap::set_tile(Self, Int32, Int32, Int32) -> Unit
+pub fn Tilemap::solid_rects(Self) -> Array[TileRect]
+pub fn Tilemap::visible_chunks(Self, Double, Double, Double, Double) -> Array[(Int32, Int32)]
+
+// Type aliases
+
+// Traits

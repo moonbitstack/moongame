@@ -1,3 +1,6 @@
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
 ///|
 test "add_circle appends a dynamic body and returns its index" {
   let w = @p2d.World2D::new()
@@ -39,4 +42,34 @@ test "p2d world integrates gravity and resolves circle contact" {
   assert_true(vx_left <= 0.0)
   assert_true(vx_right >= 0.0)
   assert_eq(vx_left + vx_right, 0.0)
+}
+
+///|
+test "Physics2D interpolates poses, casts rays, and snapshots deterministically" {
+  let sim = @phys.Physics2D::new(gx=0.0, gy=-10.0)
+  let id = sim.add_circle(0.0, 5.0, 1.0, 1.0)
+  let snap = sim.snapshot()
+  let h0 = sim.state_hash()
+  sim.step(0.1)
+  let mid = sim.interpolated_poses(0.5)[id]
+  assert_true(mid.y < 5.0 && mid.y > sim.world.bodies[id].y)
+  match sim.raycast_circle(-5.0, sim.world.bodies[id].y, 1.0, 0.0) {
+    Some(hit) => assert_eq(hit.body_id, id)
+    None => assert_true(false)
+  }
+  sim.restore(snap)
+  assert_eq(sim.state_hash(), h0)
+}
+
+///|
+test "Physics3D steps spheres and casts rays" {
+  let sim = @phys.Physics3D::new(gx=0.0, gy=-10.0, gz=0.0)
+  let id = sim.add_sphere(0.0, 10.0, 0.0, 1.0, 1.0)
+  sim.step(0.1)
+  let poses = sim.interpolated_poses(0.5)
+  assert_true(poses[id].y < 10.0)
+  match sim.raycast_sphere(-5.0, sim.world.bodies[id].y, 0.0, 1.0, 0.0, 0.0) {
+    Some(hit) => assert_eq(hit.body_id, id)
+    None => assert_true(false)
+  }
 }

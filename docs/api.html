@@ -144,9 +144,13 @@ document.documentElement.classList.add("js");
     <ul>
       <li><a href="#pkg-root">moongame<span>2</span></a></li>
       <li><a href="#pkg-app">moongame/app<span>57</span></a></li>
-      <li><a href="#pkg-asset">moongame/asset<span>28</span></a></li>
+      <li><a href="#pkg-asset">moongame/asset<span>47</span></a></li>
       <li><a href="#pkg-scene">moongame/scene<span>47</span></a></li>
-      <li><a href="#pkg-phys">moongame/phys<span>11</span></a></li>
+      <li><a href="#pkg-phys">moongame/phys<span>40</span></a></li>
+      <li><a href="#pkg-input">moongame/input<span>34</span></a></li>
+      <li><a href="#pkg-d2">moongame/d2<span>50</span></a></li>
+      <li><a href="#pkg-d3">moongame/d3<span>44</span></a></li>
+      <li><a href="#pkg-editor">moongame/editor<span>25</span></a></li>
       <li><a href="#pkg-spec">moongame/spec<span>40</span></a></li>
       <li><a href="#pkg-slice">moongame/slice<span>13</span></a></li>
       <li><a href="#pkg-laws">moongame/laws<span>12</span></a></li>
@@ -470,7 +474,7 @@ pub fn WindowConfig::resolve(config? : Self, title? : String, width? : Int32, he
     <section class="pkg" id="pkg-asset">
       <div class="pkg-head">
         <h2>moongame/asset</h2>
-        <span class="pkg-count">28 declarations</span>
+        <span class="pkg-count">47 declarations</span>
       </div>
       <p class="pkg-intro">Path-keyed asset store with generation-tracked hot reload and validated WAV / GLB loading.</p>
       <div class="decls">
@@ -482,6 +486,70 @@ pub(all) enum AssetEvent {
   Removed(path~ : String)
 }</code></pre>
           <p class="decl-doc">Lifecycle event emitted by <code>Assets[A]</code> and hot-reload propagation.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetio">
+          <pre class="sig" data-nocheck><code>pub struct AssetIo {
+  server : AssetServer
+  deps : DepGraph
+  limits : AssetLimits
+  loaders : AssetLoaderRegistry
+  sub_assets : Map[String, SubAsset]
+  queue : Array[LoadTicket]
+  mut total_bytes : Int32
+  mut next_ticket : Int32
+}</code></pre>
+          <p class="decl-doc">Queued VFS-backed loader supporting sub-asset labels, limits, and reload events.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetio-enqueue">
+          <pre class="sig" data-nocheck><code>pub fn AssetIo::enqueue(Self, String) -&gt; Result[LoadTicket, String]</code></pre>
+          <p class="decl-doc">Queue an asset path (including optional <code>#label</code> sub-asset) for loading.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetio-get-sub">
+          <pre class="sig" data-nocheck><code>pub fn AssetIo::get_sub(Self, String) -&gt; SubAsset?</code></pre>
+          <p class="decl-doc">Look up a previously loaded sub-asset by canonical <code>base#label</code> path.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetio-new">
+          <pre class="sig" data-nocheck><code>pub fn AssetIo::new(AssetServer, limits? : AssetLimits) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an <code>AssetIo</code> pipeline wrapping <code>server</code> with optional <code>limits</code>.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetio-poll">
+          <pre class="sig" data-nocheck><code>pub fn AssetIo::poll(Self, &amp;VfsSource, budget? : Int32) -&gt; Array[LoadTicket]</code></pre>
+          <p class="decl-doc">Process up to <code>budget</code> queued requests against <code>source</code>, returning settled tickets.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetio-register-sub">
+          <pre class="sig" data-nocheck><code>pub fn AssetIo::register_sub(Self, String, String, Bytes) -&gt; SubAsset</code></pre>
+          <p class="decl-doc">Register a sub-asset entry under <code>base_path#label</code> linked to the parent dependency graph.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetlimits">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct AssetLimits {
+  max_assets : Int32
+  max_bytes : Int32
+  max_queue : Int32
+}</code></pre>
+          <p class="decl-doc">Resource limits governing queued and resident asset storage.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetlimits-default">
+          <pre class="sig" data-nocheck><code>pub fn AssetLimits::default() -&gt; Self</code></pre>
+          <p class="decl-doc">Sensible default asset limits for interactive games.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetloaderregistry">
+          <pre class="sig" data-nocheck><code>pub struct AssetLoaderRegistry {
+  loaders : Map[String, &amp;AssetLoader]
+}</code></pre>
+          <p class="decl-doc">Registry mapping file extensions to custom <code>AssetLoader</code> implementations.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetloaderregistry-find">
+          <pre class="sig" data-nocheck><code>pub fn AssetLoaderRegistry::find(Self, String) -&gt; &amp;AssetLoader?</code></pre>
+          <p class="decl-doc">Look up the loader registered for a path's file extension.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetloaderregistry-new">
+          <pre class="sig" data-nocheck><code>pub fn AssetLoaderRegistry::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty loader registry.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetloaderregistry-register">
+          <pre class="sig" data-nocheck><code>pub fn AssetLoaderRegistry::register(Self, &amp;AssetLoader) -&gt; Unit</code></pre>
+          <p class="decl-doc">Register a custom loader for every extension it declares.</p>
         </article>
         <article class="decl" id="pkg-asset-assetpath">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
@@ -609,12 +677,56 @@ pub(all) struct Handle[A] {
           <pre class="sig" data-nocheck><code>pub fn[A] Handle::new(Int32, Int32) -&gt; Self[A]</code></pre>
           <p class="decl-doc">Create a typed handle referencing <code>slot</code> at <code>generation</code>.</p>
         </article>
+        <article class="decl" id="pkg-asset-loadticket">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct LoadTicket {
+  id : Int32
+  path : AssetPath
+  state : @spec.AssetState
+  error : String?
+}</code></pre>
+          <p class="decl-doc">Pending or completed asynchronous load request tracked by <code>AssetIo</code>.</p>
+        </article>
+        <article class="decl" id="pkg-asset-memsource">
+          <pre class="sig" data-nocheck><code>pub struct MemSource {
+  files : Map[String, Bytes]
+}</code></pre>
+          <p class="decl-doc">In-memory virtual file source for tests, embedded bundles, and web archives.</p>
+        </article>
+        <article class="decl" id="pkg-asset-memsource-new">
+          <pre class="sig" data-nocheck><code>pub fn MemSource::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty in-memory asset source.</p>
+        </article>
+        <article class="decl" id="pkg-asset-memsource-put">
+          <pre class="sig" data-nocheck><code>pub fn MemSource::put(Self, String, Bytes) -&gt; Unit</code></pre>
+          <p class="decl-doc">Store raw bytes at <code>path</code> inside the in-memory source.</p>
+        </article>
+        <article class="decl" id="pkg-asset-impl-43">
+          <pre class="sig" data-nocheck><code>pub impl VfsSource for MemSource</code></pre>
+          <p class="decl-doc">Read raw bytes from the in-memory map if present.</p>
+        </article>
+        <article class="decl" id="pkg-asset-subasset">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct SubAsset {
+  full_path : String
+  bytes : Bytes
+  generation : Int32
+}</code></pre>
+          <p class="decl-doc">Sub-asset entry indexed under a parent path and <code>#label</code>.</p>
+        </article>
         <article class="decl" id="pkg-asset-assetloader">
           <pre class="sig" data-nocheck><code>pub(open) trait AssetLoader {
   fn extensions(Self) -&gt; Array[String]
   fn load_asset(Self, String, Bytes) -&gt; Result[Bytes, String]
 }</code></pre>
           <p class="decl-doc">Open loader contract for custom user asset formats.</p>
+        </article>
+        <article class="decl" id="pkg-asset-vfssource">
+          <pre class="sig" data-nocheck><code>pub(open) trait VfsSource {
+  fn read_bytes(Self, String) -&gt; Result[Bytes, String]
+  fn exists(Self, String) -&gt; Bool
+}</code></pre>
+          <p class="decl-doc">Open virtual file source contract for decoupled asset loading.</p>
         </article>
       </div>
     </section>
@@ -908,13 +1020,17 @@ pub(all) struct TextureAtlas {
     <section class="pkg" id="pkg-phys">
       <div class="pkg-head">
         <h2>moongame/phys</h2>
-        <span class="pkg-count">11 declarations</span>
+        <span class="pkg-count">40 declarations</span>
       </div>
-      <p class="pkg-intro">Add dynamic circle bodies to the shared 2D physics world.</p>
+      <p class="pkg-intro">2D and 3D physics simulations with pose interpolation, raycasts, collision events, rollback frame ledger, navmesh, and AI brain wrappers.</p>
       <div class="decls">
         <article class="decl" id="pkg-phys-add-circle">
           <pre class="sig" data-nocheck><code>pub fn add_circle(@p2d.World2D, Double, Double, Double, Double) -&gt; Int32</code></pre>
           <p class="decl-doc">Add a dynamic circle body to a 2D world.</p>
+        </article>
+        <article class="decl" id="pkg-phys-checksum-bytes">
+          <pre class="sig" data-nocheck><code>pub fn checksum_bytes(Bytes) -&gt; UInt64</code></pre>
+          <p class="decl-doc">Compute a checksum of arbitrary serialized rollback bytes via <code>@ggpo.state_checksum</code>.</p>
         </article>
         <article class="decl" id="pkg-phys-lerp-pose">
           <pre class="sig" data-nocheck><code>pub fn lerp_pose((Double, Double), (Double, Double), Double) -&gt; (Double, Double)</code></pre>
@@ -947,6 +1063,14 @@ pub(all) struct TextureAtlas {
           <pre class="sig" data-nocheck><code>pub fn AiBrain::tick(Self) -&gt; Int32</code></pre>
           <p class="decl-doc">Advance the AI brain by one fixed tick.</p>
         </article>
+        <article class="decl" id="pkg-phys-collisionevent">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct CollisionEvent {
+  body_a : Int32
+  body_b : Int32
+}</code></pre>
+          <p class="decl-doc">Contact event emitted when two rigid bodies overlap during a physics step.</p>
+        </article>
         <article class="decl" id="pkg-phys-navworld">
           <pre class="sig" data-nocheck><code>pub struct NavWorld {
   mesh : @spec.NavMesh
@@ -960,6 +1084,1076 @@ pub(all) struct TextureAtlas {
         <article class="decl" id="pkg-phys-navworld-grid">
           <pre class="sig" data-nocheck><code>pub fn NavWorld::grid(Int32, Int32, Float, blocked? : Array[(Int32, Int32)]) -&gt; Self</code></pre>
           <p class="decl-doc">Build a grid navigation world with optional blocked <code>(x, z)</code> cells.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d">
+          <pre class="sig" data-nocheck><code>pub struct Physics2D {
+  world : @p2d.World2D
+  prev_poses : Array[Pose2D]
+  events : Array[CollisionEvent]
+}</code></pre>
+          <p class="decl-doc">Managed 2D physics simulation with pose interpolation, raycasts, and collision events.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-add-circle">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::add_circle(Self, Double, Double, Double, Double) -&gt; Int32</code></pre>
+          <p class="decl-doc">Add a dynamic circle body and track its previous pose for interpolation.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-add-static-box">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::add_static_box(Self, Double, Double, Double, Double) -&gt; Int32</code></pre>
+          <p class="decl-doc">Add a static axis-aligned box body <code>(half_w, half_h)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-drain-events">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::drain_events(Self) -&gt; Array[CollisionEvent]</code></pre>
+          <p class="decl-doc">Drain collision events recorded on the latest step.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-interpolated-poses">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::interpolated_poses(Self, Double) -&gt; Array[Pose2D]</code></pre>
+          <p class="decl-doc">Return interpolated visual poses blended by <code>alpha</code> in <code>[0.0, 1.0)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-new">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::new(gx? : Double, gy? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a 2D physics simulation with optional gravity <code>(gx, gy)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-raycast-circle">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::raycast_circle(Self, Double, Double, Double, Double) -&gt; RayHit?</code></pre>
+          <p class="decl-doc">Cast a 2D ray against all circle bodies and return the closest hit.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-restore">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::restore(Self, @p2d.WorldSnapshot2D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Restore this 2D simulation from a snapshot.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-snapshot">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::snapshot(Self) -&gt; @p2d.WorldSnapshot2D</code></pre>
+          <p class="decl-doc">Capture a deterministic snapshot of this 2D simulation.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-state-hash">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::state_hash(Self) -&gt; UInt64</code></pre>
+          <p class="decl-doc">Compute the deterministic 64-bit state hash of this 2D simulation.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics2d-step">
+          <pre class="sig" data-nocheck><code>pub fn Physics2D::step(Self, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Advance the 2D world by one fixed step and record overlapping body pairs.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics3d">
+          <pre class="sig" data-nocheck><code>pub struct Physics3D {
+  world : @p3d.World3D
+  prev_poses : Array[Pose3D]
+}</code></pre>
+          <p class="decl-doc">Managed 3D physics simulation backed by <code>@p3d.World3D</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics3d-add-sphere">
+          <pre class="sig" data-nocheck><code>pub fn Physics3D::add_sphere(Self, Double, Double, Double, Double, Double) -&gt; Int32</code></pre>
+          <p class="decl-doc">Add a dynamic sphere body to the 3D world.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics3d-interpolated-poses">
+          <pre class="sig" data-nocheck><code>pub fn Physics3D::interpolated_poses(Self, Double) -&gt; Array[Pose3D]</code></pre>
+          <p class="decl-doc">Return interpolated 3D body positions blended by <code>alpha</code> in <code>[0.0, 1.0)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics3d-new">
+          <pre class="sig" data-nocheck><code>pub fn Physics3D::new(gx? : Double, gy? : Double, gz? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a 3D physics simulation with optional gravity <code>(gx, gy, gz)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics3d-raycast-sphere">
+          <pre class="sig" data-nocheck><code>pub fn Physics3D::raycast_sphere(Self, Double, Double, Double, Double, Double, Double) -&gt; RayHit?</code></pre>
+          <p class="decl-doc">Cast a 3D ray against all sphere bodies and return the closest hit.</p>
+        </article>
+        <article class="decl" id="pkg-phys-physics3d-step">
+          <pre class="sig" data-nocheck><code>pub fn Physics3D::step(Self, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Advance the 3D world by one fixed step, preserving prior poses for interpolation.</p>
+        </article>
+        <article class="decl" id="pkg-phys-pose2d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Pose2D {
+  x : Double
+  y : Double
+  rot : Double
+}</code></pre>
+          <p class="decl-doc">Captured 2D rigid-body pose used for fixed-step render interpolation.</p>
+        </article>
+        <article class="decl" id="pkg-phys-pose2d-lerp">
+          <pre class="sig" data-nocheck><code>pub fn Pose2D::lerp(Self, Self, Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Linearly interpolate two 2D poses using <code>overstep_alpha</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-pose3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Pose3D {
+  x : Double
+  y : Double
+  z : Double
+}</code></pre>
+          <p class="decl-doc">Captured 3D rigid-body position used for fixed-step render interpolation.</p>
+        </article>
+        <article class="decl" id="pkg-phys-pose3d-lerp">
+          <pre class="sig" data-nocheck><code>pub fn Pose3D::lerp(Self, Self, Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Linearly interpolate two 3D poses using <code>overstep_alpha</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-rayhit">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct RayHit {
+  body_id : Int32
+  t : Double
+}</code></pre>
+          <p class="decl-doc">Ray intersection distance hit against a collider body.</p>
+        </article>
+        <article class="decl" id="pkg-phys-rollbackbridge">
+          <pre class="sig" data-nocheck><code>pub struct RollbackBridge {
+  snapshots : Map[Int32, @p2d.WorldSnapshot2D]
+  hashes : Map[Int32, UInt64]
+  mut current_frame : Int32
+  mut confirmed_frame : Int32
+}</code></pre>
+          <p class="decl-doc">Deterministic rollback frame ledger wrapping <code>@ggpo.state_checksum</code> and frame history.</p>
+        </article>
+        <article class="decl" id="pkg-phys-rollbackbridge-confirm">
+          <pre class="sig" data-nocheck><code>pub fn RollbackBridge::confirm(Self, Int32) -&gt; Unit</code></pre>
+          <p class="decl-doc">Advance the confirmed frame marker without exceeding <code>current_frame</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-rollbackbridge-new">
+          <pre class="sig" data-nocheck><code>pub fn RollbackBridge::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty rollback frame bridge starting at frame zero.</p>
+        </article>
+        <article class="decl" id="pkg-phys-rollbackbridge-record-2d">
+          <pre class="sig" data-nocheck><code>pub fn RollbackBridge::record_2d(Self, @p2d.World2D) -&gt; UInt64</code></pre>
+          <p class="decl-doc">Record a 2D physics snapshot and checksum at the current frame, then advance.</p>
+        </article>
+        <article class="decl" id="pkg-phys-rollbackbridge-rewind-2d">
+          <pre class="sig" data-nocheck><code>pub fn RollbackBridge::rewind_2d(Self, @p2d.World2D, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Rewind <code>w</code> to <code>target_frame</code> if a snapshot exists, resetting <code>current_frame</code>.</p>
+        </article>
+      </div>
+    </section>
+    <section class="pkg" id="pkg-input">
+      <div class="pkg-head">
+        <h2>moongame/input</h2>
+        <span class="pkg-count">34 declarations</span>
+      </div>
+      <p class="pkg-intro">Typed action mapping with chords, input buffering, deadzone remapping, rollback bit packing, and multi-device normalization.</p>
+      <div class="decls">
+        <article class="decl" id="pkg-input-apply-deadzone">
+          <pre class="sig" data-nocheck><code>pub fn apply_deadzone(Double, Double, Double, mode? : DeadzoneMode) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Apply radial or axial deadzone remapping to a 2D analog stick vector.</p>
+        </article>
+        <article class="decl" id="pkg-input-remap-axis">
+          <pre class="sig" data-nocheck><code>pub fn remap_axis(Double, Double, curve? : Double) -&gt; Double</code></pre>
+          <p class="decl-doc">Apply deadzone remapping and optional response exponent to a 1D axis.</p>
+        </article>
+        <article class="decl" id="pkg-input-unpack-bits">
+          <pre class="sig" data-nocheck><code>pub fn[A] unpack_bits(UInt32, Array[A]) -&gt; Array[(A, Bool)]</code></pre>
+          <p class="decl-doc">Unpack a 32-bit rollback mask back into active action flags aligned with <code>order</code>.</p>
+        </article>
+        <article class="decl" id="pkg-input-actionstate">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct ActionState {
+  pressed : Bool
+  prev_pressed : Bool
+  buffer_left : Int32
+  value : Double
+}</code></pre>
+          <p class="decl-doc">Button or action state with edge detection and configurable input buffer window.</p>
+        </article>
+        <article class="decl" id="pkg-input-actionstate-idle">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::idle() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an idle action state.</p>
+        </article>
+        <article class="decl" id="pkg-input-actionstate-is-buffered">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::is_buffered(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Whether the action is active or still inside its pre-input buffer window.</p>
+        </article>
+        <article class="decl" id="pkg-input-actionstate-just-pressed">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::just_pressed(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Whether the action became active on this frame.</p>
+        </article>
+        <article class="decl" id="pkg-input-actionstate-just-released">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::just_released(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Whether the action was released on this frame.</p>
+        </article>
+        <article class="decl" id="pkg-input-deadzonemode">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum DeadzoneMode {
+  Radial
+  Axial
+}</code></pre>
+          <p class="decl-doc">Deadzone shape applied to analog stick inputs.</p>
+        </article>
+        <article class="decl" id="pkg-input-devicehub">
+          <pre class="sig" data-nocheck><code>pub struct DeviceHub {
+  keys : Array[String]
+  mut pointer_x : Double
+  mut pointer_y : Double
+  mut pointer_down : Bool
+  touches : Array[TouchPoint]
+  mut gamepad : GamepadState
+}</code></pre>
+          <p class="decl-doc">Normalized multi-device hub combining keyboard, pointer, touch, and gamepad.</p>
+        </article>
+        <article class="decl" id="pkg-input-devicehub-collect-tokens">
+          <pre class="sig" data-nocheck><code>pub fn DeviceHub::collect_tokens(Self) -&gt; Array[String]</code></pre>
+          <p class="decl-doc">Collect unified pressed tokens from keyboard and gamepad button bits.</p>
+        </article>
+        <article class="decl" id="pkg-input-devicehub-key-down">
+          <pre class="sig" data-nocheck><code>pub fn DeviceHub::key_down(Self, String) -&gt; Unit</code></pre>
+          <p class="decl-doc">Record a pressed keyboard token if not already present.</p>
+        </article>
+        <article class="decl" id="pkg-input-devicehub-key-up">
+          <pre class="sig" data-nocheck><code>pub fn DeviceHub::key_up(Self, String) -&gt; Unit</code></pre>
+          <p class="decl-doc">Release a keyboard token.</p>
+        </article>
+        <article class="decl" id="pkg-input-devicehub-new">
+          <pre class="sig" data-nocheck><code>pub fn DeviceHub::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty device hub.</p>
+        </article>
+        <article class="decl" id="pkg-input-devicehub-set-gamepad">
+          <pre class="sig" data-nocheck><code>pub fn DeviceHub::set_gamepad(Self, GamepadState) -&gt; Unit</code></pre>
+          <p class="decl-doc">Replace the active gamepad snapshot.</p>
+        </article>
+        <article class="decl" id="pkg-input-devicehub-set-pointer">
+          <pre class="sig" data-nocheck><code>pub fn DeviceHub::set_pointer(Self, Double, Double, Bool) -&gt; Unit</code></pre>
+          <p class="decl-doc">Update pointer position and primary button state.</p>
+        </article>
+        <article class="decl" id="pkg-input-gamepadstate">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct GamepadState {
+  buttons : UInt32
+  left_x : Double
+  left_y : Double
+  right_x : Double
+  right_y : Double
+  left_trigger : Double
+  right_trigger : Double
+}</code></pre>
+          <p class="decl-doc">Standard 16-button gamepad snapshot with dual analog sticks and triggers.</p>
+        </article>
+        <article class="decl" id="pkg-input-gamepadstate-left-stick">
+          <pre class="sig" data-nocheck><code>pub fn GamepadState::left_stick(Self, deadzone? : Double) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Return the deadzone-filtered left stick vector.</p>
+        </article>
+        <article class="decl" id="pkg-input-gamepadstate-neutral">
+          <pre class="sig" data-nocheck><code>pub fn GamepadState::neutral() -&gt; Self</code></pre>
+          <p class="decl-doc">Create a neutral gamepad state with zeroed sticks and no buttons pressed.</p>
+        </article>
+        <article class="decl" id="pkg-input-gamepadstate-right-stick">
+          <pre class="sig" data-nocheck><code>pub fn GamepadState::right_stick(Self, deadzone? : Double) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Return the deadzone-filtered right stick vector.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputchord">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct InputChord {
+  tokens : Array[String]
+}</code></pre>
+          <p class="decl-doc">Multi-key input chord where every listed token must be pressed simultaneously.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputchord-combo">
+          <pre class="sig" data-nocheck><code>pub fn InputChord::combo(Array[String]) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a chord matching all provided tokens at once.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputchord-matches">
+          <pre class="sig" data-nocheck><code>pub fn InputChord::matches(Self, Array[String]) -&gt; Bool</code></pre>
+          <p class="decl-doc">Return whether every token in this chord is present in <code>active</code>.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputchord-single">
+          <pre class="sig" data-nocheck><code>pub fn InputChord::single(String) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a chord matching a single input token.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap">
+          <pre class="sig" data-nocheck><code>pub struct InputMap[A] {
+  bindings : Map[A, Array[InputChord]]
+  states : Map[A, ActionState]
+  buffer_frames : Int32
+  mut axis_x : Double
+  mut axis_y : Double
+}</code></pre>
+          <p class="decl-doc">Typed action mapping supporting chords, dual-axis pairs, buffering, and bit packing.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-axis-pair">
+          <pre class="sig" data-nocheck><code>pub fn[A] InputMap::axis_pair(Self[A]) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Read the current virtual 2D axis pair.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-bind-chords">
+          <pre class="sig" data-nocheck><code>pub fn[A : Eq + Hash] InputMap::bind_chords(Self[A], A, Array[InputChord]) -&gt; Unit</code></pre>
+          <p class="decl-doc">Bind an action to explicit input chords (such as <code>Shift+Space</code>).</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-bind-keys">
+          <pre class="sig" data-nocheck><code>pub fn[A : Eq + Hash] InputMap::bind_keys(Self[A], A, Array[String]) -&gt; Unit</code></pre>
+          <p class="decl-doc">Bind an action to one or more single-token keys.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-new">
+          <pre class="sig" data-nocheck><code>pub fn[A : Eq + Hash] InputMap::new(buffer_frames? : Int32) -&gt; Self[A]</code></pre>
+          <p class="decl-doc">Create an empty typed input map with the given input-buffer length in frames.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-pack-bits">
+          <pre class="sig" data-nocheck><code>pub fn[A : Eq + Hash] InputMap::pack_bits(Self[A], Array[A]) -&gt; UInt32</code></pre>
+          <p class="decl-doc">Pack up to 32 ordered actions into a compact rollback bitmask.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-set-axis-pair">
+          <pre class="sig" data-nocheck><code>pub fn[A] InputMap::set_axis_pair(Self[A], Double, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Set the current normalized virtual 2D axis pair.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-state">
+          <pre class="sig" data-nocheck><code>pub fn[A : Eq + Hash] InputMap::state(Self[A], A) -&gt; ActionState</code></pre>
+          <p class="decl-doc">Retrieve the state for <code>action</code>, or idle if unbound.</p>
+        </article>
+        <article class="decl" id="pkg-input-inputmap-update">
+          <pre class="sig" data-nocheck><code>pub fn[A : Eq + Hash] InputMap::update(Self[A], Array[String]) -&gt; Unit</code></pre>
+          <p class="decl-doc">Update all bound actions from the currently pressed token list.</p>
+        </article>
+        <article class="decl" id="pkg-input-touchpoint">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct TouchPoint {
+  id : Int32
+  x : Double
+  y : Double
+}</code></pre>
+          <p class="decl-doc">Active touch contact point tracked for multi-touch mobile/web input.</p>
+        </article>
+      </div>
+    </section>
+    <section class="pkg" id="pkg-d2">
+      <div class="pkg-head">
+        <h2>moongame/d2</h2>
+        <span class="pkg-count">50 declarations</span>
+      </div>
+      <p class="pkg-intro">2D suite: Z/Y-sorted sprite auto-batching, texture atlases, nine-slice panels, chunked animated tilemaps, cameras, parallax, and 2D lighting.</p>
+      <div class="decls">
+        <article class="decl" id="pkg-d2-load-tilemap-grid">
+          <pre class="sig" data-nocheck><code>pub fn load_tilemap_grid(Int32, Int32, Double, Array[Int32]) -&gt; Tilemap</code></pre>
+          <p class="decl-doc">Load a tilemap from a Tiled/LDtk flat integer grid array in row-major order.</p>
+        </article>
+        <article class="decl" id="pkg-d2-parse-csv-tilemap">
+          <pre class="sig" data-nocheck><code>pub fn parse_csv_tilemap(Int32, Int32, Double, String) -&gt; Tilemap</code></pre>
+          <p class="decl-doc">Parse a comma-separated integer grid string (Tiled CSV / LDtk intGridCsv) into a tilemap.</p>
+        </article>
+        <article class="decl" id="pkg-d2-atlasplayer">
+          <pre class="sig" data-nocheck><code>pub struct AtlasPlayer {
+  start_frame : Int32
+  frame_count : Int32
+  fps : Double
+  looping : Bool
+  mut elapsed : Double
+}</code></pre>
+          <p class="decl-doc">Frame-based sprite animation controller stepping across an atlas range.</p>
+        </article>
+        <article class="decl" id="pkg-d2-atlasplayer-new">
+          <pre class="sig" data-nocheck><code>pub fn AtlasPlayer::new(Int32, Int32, fps? : Double, looping? : Bool) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an atlas animation player over <code>[start_frame, start_frame + frame_count)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-atlasplayer-step">
+          <pre class="sig" data-nocheck><code>pub fn AtlasPlayer::step(Self, Double) -&gt; Int32</code></pre>
+          <p class="decl-doc">Advance playback by <code>dt</code> seconds and return the active atlas frame index.</p>
+        </article>
+        <article class="decl" id="pkg-d2-camera2d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Camera2D {
+  mut x : Double
+  mut y : Double
+  mut zoom : Double
+  mut trauma : Double
+  mut shake_time : Double
+}</code></pre>
+          <p class="decl-doc">2D camera supporting integer pixel zoom, smooth follow, bounds, and trauma shake.</p>
+        </article>
+        <article class="decl" id="pkg-d2-camera2d-add-trauma">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::add_trauma(Self, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Add camera shake trauma clamped to <code>[0.0, 1.0]</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-camera2d-clamp-bounds">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::clamp_bounds(Self, Double, Double, Double, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Clamp camera center inside the world rectangle <code>[min_x, max_x] x [min_y, max_y]</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-camera2d-follow">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::follow(Self, Double, Double, Double, damping? : Double, deadzone? : Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Smoothly follow <code>(target_x, target_y)</code> with exponential damping and optional deadzone.</p>
+        </article>
+        <article class="decl" id="pkg-d2-camera2d-new">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::new(x? : Double, y? : Double, zoom? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a 2D camera centered at <code>(x, y)</code> with optional zoom factor.</p>
+        </article>
+        <article class="decl" id="pkg-d2-camera2d-snap-integer-zoom">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::snap_integer_zoom(Self, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Snap camera zoom to the nearest positive integer multiple for crisp pixel art.</p>
+        </article>
+        <article class="decl" id="pkg-d2-camera2d-step-shake">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::step_shake(Self, Double, max_offset? : Double) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Decay trauma over <code>dt</code> seconds and return deterministic shake offset <code>(ox, oy)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-drawbatch">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct DrawBatch {
+  texture_id : Int32
+  z_order : Int32
+  count : Int32
+}</code></pre>
+          <p class="decl-doc">Merged draw call produced when adjacent sprites share a texture and layer.</p>
+        </article>
+        <article class="decl" id="pkg-d2-lightfield2d">
+          <pre class="sig" data-nocheck><code>pub struct LightField2D {
+  ambient : Double
+  lights : Array[PointLight2D]
+  occluders : Array[LightOccluder2D]
+}</code></pre>
+          <p class="decl-doc">Scene-wide 2D lighting field aggregating ambient light, point lights, and occluders.</p>
+        </article>
+        <article class="decl" id="pkg-d2-lightfield2d-add-light">
+          <pre class="sig" data-nocheck><code>pub fn LightField2D::add_light(Self, PointLight2D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Add a point light to the field.</p>
+        </article>
+        <article class="decl" id="pkg-d2-lightfield2d-add-occluder">
+          <pre class="sig" data-nocheck><code>pub fn LightField2D::add_occluder(Self, LightOccluder2D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Add a segment occluder to cast dynamic shadows.</p>
+        </article>
+        <article class="decl" id="pkg-d2-lightfield2d-new">
+          <pre class="sig" data-nocheck><code>pub fn LightField2D::new(ambient? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a 2D light field with the given ambient base intensity.</p>
+        </article>
+        <article class="decl" id="pkg-d2-lightfield2d-sample-point">
+          <pre class="sig" data-nocheck><code>pub fn LightField2D::sample_point(Self, Double, Double, nx? : Double, ny? : Double) -&gt; Double</code></pre>
+          <p class="decl-doc">Evaluate total shadowed illumination at <code>(px, py)</code> with optional surface normal.</p>
+        </article>
+        <article class="decl" id="pkg-d2-lightoccluder2d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct LightOccluder2D {
+  ax : Double
+  ay : Double
+  bx : Double
+  by : Double
+}</code></pre>
+          <p class="decl-doc">Line-segment shadow occluder used by 2D point lights.</p>
+        </article>
+        <article class="decl" id="pkg-d2-lightoccluder2d-blocks">
+          <pre class="sig" data-nocheck><code>pub fn LightOccluder2D::blocks(Self, Double, Double, Double, Double) -&gt; Bool</code></pre>
+          <p class="decl-doc">Return whether the segment from <code>(lx, ly)</code> to <code>(px, py)</code> intersects this occluder.</p>
+        </article>
+        <article class="decl" id="pkg-d2-nineslice">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct NineSlice {
+  texture_id : Int32
+  left : Double
+  right : Double
+  top : Double
+  bottom : Double
+}</code></pre>
+          <p class="decl-doc">Scalable nine-slice panel preserving unstretched corner insets.</p>
+        </article>
+        <article class="decl" id="pkg-d2-nineslice-center-rect">
+          <pre class="sig" data-nocheck><code>pub fn NineSlice::center_rect(Self, Double, Double) -&gt; (Double, Double, Double, Double)</code></pre>
+          <p class="decl-doc">Compute the stretched inner <code>(x, y, w, h)</code> rectangle for target dimensions.</p>
+        </article>
+        <article class="decl" id="pkg-d2-parallax2d">
+          <pre class="sig" data-nocheck><code>pub struct Parallax2D {
+  layers : Array[ParallaxLayer]
+}</code></pre>
+          <p class="decl-doc">Multi-layer parallax scroll offset calculator paired with <code>Camera2D</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-parallax2d-add-layer">
+          <pre class="sig" data-nocheck><code>pub fn Parallax2D::add_layer(Self, String, Double, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Add a parallax layer with horizontal and vertical scroll factors.</p>
+        </article>
+        <article class="decl" id="pkg-d2-parallax2d-new">
+          <pre class="sig" data-nocheck><code>pub fn Parallax2D::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty parallax stack.</p>
+        </article>
+        <article class="decl" id="pkg-d2-parallax2d-offsets">
+          <pre class="sig" data-nocheck><code>pub fn Parallax2D::offsets(Self, Camera2D) -&gt; Array[(String, Double, Double)]</code></pre>
+          <p class="decl-doc">Compute scrolled world offsets for every layer relative to <code>cam</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-parallaxlayer">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct ParallaxLayer {
+  name : String
+  factor_x : Double
+  factor_y : Double
+}</code></pre>
+          <p class="decl-doc">Single scrolling parallax layer scaled by <code>(factor_x, factor_y)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-pointlight2d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct PointLight2D {
+  x : Double
+  y : Double
+  radius : Double
+  intensity : Double
+}</code></pre>
+          <p class="decl-doc">2D point light with quadratic falloff and optional normal-map response.</p>
+        </article>
+        <article class="decl" id="pkg-d2-pointlight2d-sample">
+          <pre class="sig" data-nocheck><code>pub fn PointLight2D::sample(Self, Double, Double) -&gt; Double</code></pre>
+          <p class="decl-doc">Evaluate quadratic attenuation at <code>(px, py)</code> clamped to <code>[0.0, intensity]</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-pointlight2d-sample-normal">
+          <pre class="sig" data-nocheck><code>pub fn PointLight2D::sample_normal(Self, Double, Double, Double, Double) -&gt; Double</code></pre>
+          <p class="decl-doc">Evaluate attenuated intensity modulated by a 2D surface normal <code>(nx, ny)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-sprite">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Sprite {
+  texture_id : Int32
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+  z_order : Int32
+  u0 : Double
+  v0 : Double
+  u1 : Double
+  v1 : Double
+}</code></pre>
+          <p class="decl-doc">Renderable 2D sprite queued into <code>SpriteBatch</code> for automatic sorting and batching.</p>
+        </article>
+        <article class="decl" id="pkg-d2-spritebatch">
+          <pre class="sig" data-nocheck><code>pub struct SpriteBatch {
+  sprites : Array[Sprite]
+  y_sort : Bool
+}</code></pre>
+          <p class="decl-doc">Sprite batcher supporting Z-order or top-down Y-axis sorting and auto-batching.</p>
+        </article>
+        <article class="decl" id="pkg-d2-spritebatch-clear">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::clear(Self) -&gt; Unit</code></pre>
+          <p class="decl-doc">Remove all queued sprites while keeping allocated capacity.</p>
+        </article>
+        <article class="decl" id="pkg-d2-spritebatch-flush">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::flush(Self) -&gt; Array[DrawBatch]</code></pre>
+          <p class="decl-doc">Sort queued sprites and merge consecutive matching texture/layer runs into draw batches.</p>
+        </article>
+        <article class="decl" id="pkg-d2-spritebatch-new">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::new(y_sort? : Bool) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty sprite batcher, optionally enabling top-down Y sorting.</p>
+        </article>
+        <article class="decl" id="pkg-d2-spritebatch-push">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::push(Self, Sprite) -&gt; Unit</code></pre>
+          <p class="decl-doc">Queue a sprite for sorting and batching.</p>
+        </article>
+        <article class="decl" id="pkg-d2-textureatlas">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct TextureAtlas {
+  texture_id : Int32
+  cols : Int32
+  rows : Int32
+}</code></pre>
+          <p class="decl-doc">Uniform grid texture atlas mapping frame indices to normalized UV rectangles.</p>
+        </article>
+        <article class="decl" id="pkg-d2-textureatlas-uv-rect">
+          <pre class="sig" data-nocheck><code>pub fn TextureAtlas::uv_rect(Self, Int32) -&gt; (Double, Double, Double, Double)</code></pre>
+          <p class="decl-doc">Compute normalized <code>(u0, v0, u1, v1)</code> UVs for frame <code>index</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tileanim">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct TileAnim {
+  frames : Array[Int32]
+  fps : Double
+}</code></pre>
+          <p class="decl-doc">Periodic frame animation entry attached to a tile id.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tileanim-sample">
+          <pre class="sig" data-nocheck><code>pub fn TileAnim::sample(Self, Double) -&gt; Int32</code></pre>
+          <p class="decl-doc">Sample the active tile frame at time <code>elapsed</code> seconds.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilerect">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct TileRect {
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+}</code></pre>
+          <p class="decl-doc">Axis-aligned world-space rectangle for tilemap chunk culling or collisions.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap">
+          <pre class="sig" data-nocheck><code>pub struct Tilemap {
+  width : Int32
+  height : Int32
+  tile_size : Double
+  chunk_size : Int32
+  tiles : Array[Int32]
+  anims : Map[Int32, TileAnim]
+}</code></pre>
+          <p class="decl-doc">Chunked 2D tile grid with auto-tile bitmasks, animations, and collision merging.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-autotile-mask">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::autotile_mask(Self, Int32, Int32, Int32) -&gt; Int32</code></pre>
+          <p class="decl-doc">Compute a 4-bit cardinal neighbor mask (N=1, E=2, S=4, W=8) for auto-tiling.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-get-tile">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::get_tile(Self, Int32, Int32) -&gt; Int32</code></pre>
+          <p class="decl-doc">Read the tile id at <code>(x, y)</code>, returning zero when out of bounds.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-new">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::new(Int32, Int32, tile_size? : Double, chunk_size? : Int32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty tilemap filled with zero (empty) tile ids.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-sample-tile">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::sample_tile(Self, Int32, Int32, Double) -&gt; Int32</code></pre>
+          <p class="decl-doc">Resolve the displayed tile id at <code>(x, y)</code> for animation time <code>elapsed</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-set-anim">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::set_anim(Self, Int32, TileAnim) -&gt; Unit</code></pre>
+          <p class="decl-doc">Register a frame animation for <code>tile_id</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-set-tile">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::set_tile(Self, Int32, Int32, Int32) -&gt; Unit</code></pre>
+          <p class="decl-doc">Set the tile id at <code>(x, y)</code> if within map bounds.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-solid-rects">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::solid_rects(Self) -&gt; Array[TileRect]</code></pre>
+          <p class="decl-doc">Extract merged horizontal solid collision spans in world space.</p>
+        </article>
+        <article class="decl" id="pkg-d2-tilemap-visible-chunks">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::visible_chunks(Self, Double, Double, Double, Double) -&gt; Array[(Int32, Int32)]</code></pre>
+          <p class="decl-doc">Return chunk coordinates <code>(cx, cy)</code> overlapping the given world-space view rect.</p>
+        </article>
+      </div>
+    </section>
+    <section class="pkg" id="pkg-d3">
+      <div class="pkg-head">
+        <h2>moongame/d3</h2>
+        <span class="pkg-count">44 declarations</span>
+      </div>
+      <p class="pkg-intro">3D render queue, PBR/Toon materials, glTF scene spawner, skeletal animation FSM, foot-plant IK, and spring-bone driver.</p>
+      <div class="decls">
+        <article class="decl" id="pkg-d3-skin-point-dqs">
+          <pre class="sig" data-nocheck><code>pub fn skin_point_dqs(Double, Double, Double, (Double, Double, Double)) -&gt; (Double, Double, Double)</code></pre>
+          <p class="decl-doc">Skin a single 3D vertex using dual-quaternion skinning from <code>moonskel</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-solve-limb-ik">
+          <pre class="sig" data-nocheck><code>pub fn solve_limb_ik(Double, Double, Double, Double) -&gt; ((Double, Double), (Double, Double))</code></pre>
+          <p class="decl-doc">Solve a 2D two-bone inverse kinematics chain via <code>moonskel</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-animfsm">
+          <pre class="sig" data-nocheck><code>pub struct AnimFsm {
+  mut current : String
+  mut blend_remaining : Double
+  transitions : Array[AnimTransition]
+}</code></pre>
+          <p class="decl-doc">Lightweight skeletal animation state machine with inertial blend timers.</p>
+        </article>
+        <article class="decl" id="pkg-d3-animfsm-add-transition">
+          <pre class="sig" data-nocheck><code>pub fn AnimFsm::add_transition(Self, String, String, String, blend_sec? : Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Register a transition rule between two states.</p>
+        </article>
+        <article class="decl" id="pkg-d3-animfsm-fire">
+          <pre class="sig" data-nocheck><code>pub fn AnimFsm::fire(Self, String) -&gt; Bool</code></pre>
+          <p class="decl-doc">Fire <code>trigger</code> and transition if a matching edge leaves the active state.</p>
+        </article>
+        <article class="decl" id="pkg-d3-animfsm-new">
+          <pre class="sig" data-nocheck><code>pub fn AnimFsm::new(String) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an animation state machine starting in <code>initial</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-animfsm-step">
+          <pre class="sig" data-nocheck><code>pub fn AnimFsm::step(Self, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Advance the active blend timer by <code>dt</code> seconds.</p>
+        </article>
+        <article class="decl" id="pkg-d3-animtransition">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct AnimTransition {
+  from_state : String
+  to_state : String
+  trigger : String
+  blend_sec : Double
+}</code></pre>
+          <p class="decl-doc">Transition edge connecting two animation states under a named trigger.</p>
+        </article>
+        <article class="decl" id="pkg-d3-camera3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Camera3D {
+  x : Double
+  y : Double
+  z : Double
+  fov_deg : Double
+  near : Double
+  far : Double
+}</code></pre>
+          <p class="decl-doc">3D perspective camera parameters synchronized to the render backend.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfinstancedbatch">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct GltfInstancedBatch {
+  mesh_name : String
+  instance_count : Int32
+}</code></pre>
+          <p class="decl-doc">GPU-instanced batch descriptor mirroring <code>EXT_mesh_gpu_instancing</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfnodedesc">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct GltfNodeDesc {
+  name : String
+  parent_idx : Int32
+  mesh_name : String?
+  material_idx : Int32
+  skin_idx : Int32
+}</code></pre>
+          <p class="decl-doc">Descriptor for a single node inside a parsed glTF 2.0 scene hierarchy.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfscenedesc">
+          <pre class="sig" data-nocheck><code>pub struct GltfSceneDesc {
+  path : String
+  generation : Int32
+  nodes : Array[GltfNodeDesc]
+  materials : Array[Material3D]
+  lights : Array[Light3D]
+  instances : Array[GltfInstancedBatch]
+}</code></pre>
+          <p class="decl-doc">Complete glTF scene descriptor ready to spawn into <code>RenderQueue3D</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfscenedesc-new">
+          <pre class="sig" data-nocheck><code>pub fn GltfSceneDesc::new(String, generation? : Int32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty glTF scene descriptor.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfscenespawner">
+          <pre class="sig" data-nocheck><code>pub struct GltfSceneSpawner {
+  spawned : Map[String, GltfSpawned]
+}</code></pre>
+          <p class="decl-doc">Spawner that expands glTF hierarchies, materials, lights, and GPU instances.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfscenespawner-needs-reload">
+          <pre class="sig" data-nocheck><code>pub fn GltfSceneSpawner::needs_reload(Self, String, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Return whether a newer generation of <code>path</code> requires re-spawning.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfscenespawner-new">
+          <pre class="sig" data-nocheck><code>pub fn GltfSceneSpawner::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty glTF scene spawner.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfscenespawner-spawn">
+          <pre class="sig" data-nocheck><code>pub fn GltfSceneSpawner::spawn(Self, GltfSceneDesc, RenderQueue3D) -&gt; GltfSpawned</code></pre>
+          <p class="decl-doc">Expand <code>desc</code> into <code>queue</code> and record reload generation metadata.</p>
+        </article>
+        <article class="decl" id="pkg-d3-gltfspawned">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct GltfSpawned {
+  path : String
+  generation : Int32
+  node_count : Int32
+  mesh_count : Int32
+  light_count : Int32
+  instance_total : Int32
+}</code></pre>
+          <p class="decl-doc">Summary of entities spawned from a glTF scene asset.</p>
+        </article>
+        <article class="decl" id="pkg-d3-light3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum Light3D {
+  Directional(dir_x~ : Double, dir_y~ : Double, dir_z~ : Double, intensity~ : Double, cascades~ : Int32)
+  Point(x~ : Double, y~ : Double, z~ : Double, radius~ : Double, intensity~ : Double)
+  Spot(x~ : Double, y~ : Double, z~ : Double, dir_y~ : Double, angle_deg~ : Double, intensity~ : Double)
+}</code></pre>
+          <p class="decl-doc">Light primitive synchronized into the 3D scene pass.</p>
+        </article>
+        <article class="decl" id="pkg-d3-material3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Material3D {
+  name : String
+  mode : MaterialMode
+  albedo_hex : UInt32
+  alpha_blend : Bool
+}</code></pre>
+          <p class="decl-doc">3D renderable material descriptor bridged to <code>moon3d</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-material3d-pbr">
+          <pre class="sig" data-nocheck><code>pub fn Material3D::pbr(String, metallic? : Double, roughness? : Double, albedo_hex? : UInt32, alpha_blend? : Bool) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a physically based material descriptor.</p>
+        </article>
+        <article class="decl" id="pkg-d3-material3d-toon">
+          <pre class="sig" data-nocheck><code>pub fn Material3D::toon(String, bands? : Int32, outline? : Double, albedo_hex? : UInt32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a cel-shaded toon material with stepped bands and outline width.</p>
+        </article>
+        <article class="decl" id="pkg-d3-materialmode">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum MaterialMode {
+  Pbr(metallic~ : Double, roughness~ : Double)
+  Toon(bands~ : Int32, outline~ : Double)
+  Unlit
+}</code></pre>
+          <p class="decl-doc">Shading model selected for a 3D mesh node.</p>
+        </article>
+        <article class="decl" id="pkg-d3-mesh3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Mesh3D {
+  name : String
+  mesh_id : Int32
+  material_idx : Int32
+  depth : Double
+  cast_shadow : Bool
+}</code></pre>
+          <p class="decl-doc">3D mesh submission record pairing geometry id, material index, and depth key.</p>
+        </article>
+        <article class="decl" id="pkg-d3-postconfig">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct PostConfig {
+  bloom : Bool
+  bloom_threshold : Double
+  exposure : Double
+}</code></pre>
+          <p class="decl-doc">Post-processing pipeline toggles for HDR tone mapping and bloom.</p>
+        </article>
+        <article class="decl" id="pkg-d3-postconfig-default">
+          <pre class="sig" data-nocheck><code>pub fn PostConfig::default() -&gt; Self</code></pre>
+          <p class="decl-doc">Default neutral HDR post-processing configuration.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d">
+          <pre class="sig" data-nocheck><code>pub struct RenderQueue3D {
+  materials : Array[Material3D]
+  lights : Array[Light3D]
+  meshes : Array[Mesh3D]
+  splats : Array[SplatCloud3D]
+  mut camera : Camera3D
+  mut post : PostConfig
+}</code></pre>
+          <p class="decl-doc">Render queue sorting opaque and transparent 3D meshes for <code>Render3dPlugin</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-add-light">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::add_light(Self, Light3D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Register a directional, point, or spot light.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-add-material">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::add_material(Self, Material3D) -&gt; Int32</code></pre>
+          <p class="decl-doc">Register a material and return its slot index.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-add-splat-cloud">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::add_splat_cloud(Self, SplatCloud3D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Queue a 3D Gaussian splat cloud for the transparent pass.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-new">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty 3D render queue with default perspective camera and post config.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-set-camera">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::set_camera(Self, Camera3D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Update the active 3D camera.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-set-post">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::set_post(Self, PostConfig) -&gt; Unit</code></pre>
+          <p class="decl-doc">Update HDR post-processing parameters.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-sort-passes">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::sort_passes(Self) -&gt; (Array[Mesh3D], Array[Mesh3D])</code></pre>
+          <p class="decl-doc">Sort and partition queued meshes into <code>(opaque_front_to_back, transparent_back_to_front)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-renderqueue3d-submit-mesh">
+          <pre class="sig" data-nocheck><code>pub fn RenderQueue3D::submit_mesh(Self, Mesh3D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Submit a mesh instance into the current frame queue.</p>
+        </article>
+        <article class="decl" id="pkg-d3-skelanimdriver">
+          <pre class="sig" data-nocheck><code>pub struct SkelAnimDriver {
+  fsm : AnimFsm
+  thigh_len : Double
+  shin_len : Double
+  mut root_delta_x : Double
+  mut root_delta_y : Double
+}</code></pre>
+          <p class="decl-doc">Skeletal animation driver uniting FSM, foot-plant IK, spring bones, and root motion.</p>
+        </article>
+        <article class="decl" id="pkg-d3-skelanimdriver-drain-root-motion">
+          <pre class="sig" data-nocheck><code>pub fn SkelAnimDriver::drain_root_motion(Self) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Consume accumulated root motion displacement to feed a physics controller.</p>
+        </article>
+        <article class="decl" id="pkg-d3-skelanimdriver-new">
+          <pre class="sig" data-nocheck><code>pub fn SkelAnimDriver::new(String, thigh_len? : Double, shin_len? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a skeletal animation driver starting in <code>initial_state</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-skelanimdriver-plant-foot">
+          <pre class="sig" data-nocheck><code>pub fn SkelAnimDriver::plant_foot(Self, Double, Double) -&gt; ((Double, Double), (Double, Double))</code></pre>
+          <p class="decl-doc">Solve foot-plant two-bone IK against the ground height sampled at <code>(foot_x, foot_y)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-skelanimdriver-push-root-motion">
+          <pre class="sig" data-nocheck><code>pub fn SkelAnimDriver::push_root_motion(Self, Double, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Record root motion displacement for the current fixed step.</p>
+        </article>
+        <article class="decl" id="pkg-d3-splatcloud3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct SplatCloud3D {
+  name : String
+  splat_count : Int32
+}</code></pre>
+          <p class="decl-doc">Renderable 3D Gaussian splat cloud descriptor.</p>
+        </article>
+        <article class="decl" id="pkg-d3-springbone">
+          <pre class="sig" data-nocheck><code>pub struct SpringBone {
+  mut pos_x : Double
+  mut pos_y : Double
+  mut vel_x : Double
+  mut vel_y : Double
+  stiffness : Double
+  damping : Double
+}</code></pre>
+          <p class="decl-doc">Secondary spring-bone simulation node for hair, capes, or ribbons.</p>
+        </article>
+        <article class="decl" id="pkg-d3-springbone-new">
+          <pre class="sig" data-nocheck><code>pub fn SpringBone::new(Double, Double, stiffness? : Double, damping? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a spring-bone node anchored at <code>(x, y)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-d3-springbone-step">
+          <pre class="sig" data-nocheck><code>pub fn SpringBone::step(Self, Double, Double, Double) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Integrate the spring toward target anchor <code>(tx, ty)</code> over <code>dt</code> seconds.</p>
+        </article>
+      </div>
+    </section>
+    <section class="pkg" id="pkg-editor">
+      <div class="pkg-head">
+        <h2>moongame/editor</h2>
+        <span class="pkg-count">25 declarations</span>
+      </div>
+      <p class="pkg-intro">Toggleable runtime editor state, entity inspector, timeline scrubber, profiler stats, gizmo drag helpers, and structured AI command dispatch.</p>
+      <div class="decls">
+        <article class="decl" id="pkg-editor-apply-gizmo-drag">
+          <pre class="sig" data-nocheck><code>pub fn apply_gizmo_drag(EntitySummary, GizmoAxis, Double, Double, Double) -&gt; EntitySummary</code></pre>
+          <p class="decl-doc">Apply a constrained gizmo drag delta <code>(dx, dy, dz)</code> to an entity transform.</p>
+        </article>
+        <article class="decl" id="pkg-editor-dispatch-command">
+          <pre class="sig" data-nocheck><code>pub fn dispatch_command(EditorState, DebugOverlay, EditorCommand) -&gt; EditorAck</code></pre>
+          <p class="decl-doc">Execute an <code>EditorCommand</code> against <code>state</code> and <code>overlay</code>, returning a receipt.</p>
+        </article>
+        <article class="decl" id="pkg-editor-debugoverlay">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct DebugOverlay {
+  mut physics : Bool
+  mut navmesh : Bool
+  mut audio_cones : Bool
+  mut bounds : Bool
+}</code></pre>
+          <p class="decl-doc">Debug wireframe layer visibility toggles inside the editor viewport.</p>
+        </article>
+        <article class="decl" id="pkg-editor-debugoverlay-off">
+          <pre class="sig" data-nocheck><code>pub fn DebugOverlay::off() -&gt; Self</code></pre>
+          <p class="decl-doc">Default overlay with all debug wireframes disabled.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorack">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct EditorAck {
+  ok : Bool
+  entity_id : Int32
+  message : String
+}</code></pre>
+          <p class="decl-doc">Structured acknowledgement returned after executing an <code>EditorCommand</code>.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorcommand">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum EditorCommand {
+  Spawn(name~ : String, x~ : Double, y~ : Double, z~ : Double)
+  Move(entity_id~ : Int32, dx~ : Double, dy~ : Double, dz~ : Double)
+  Select(entity_id~ : Int32)
+  StepFrame
+  ToggleOverlay(layer~ : String)
+}</code></pre>
+          <p class="decl-doc">Structured command sent by an external AI assistant via the <code>moonacp</code> bridge.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate">
+          <pre class="sig" data-nocheck><code>pub struct EditorState {
+  mut visible : Bool
+  mut selected : Int32
+  mut search : String
+  entities : Array[EntitySummary]
+  fields : Array[InspectorField]
+  profiler : Array[ProfilerSample]
+  timeline : TimelineState
+}</code></pre>
+          <p class="decl-doc">Toggleable embedded runtime editor state (entity tree, inspector, timeline, profiler).</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-filtered-entities">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::filtered_entities(Self) -&gt; Array[EntitySummary]</code></pre>
+          <p class="decl-doc">Filter entity rows matching the current case-sensitive search query.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-new">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::new(visible? : Bool) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a new hidden editor state with no selected entity.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-record-sample">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::record_sample(Self, String, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Record a system timing sample for the current frame profiler.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-set-field">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::set_field(Self, Int32, String, String, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Set or insert an inspector numeric field value for an entity component.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-set-search">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::set_search(Self, String) -&gt; Unit</code></pre>
+          <p class="decl-doc">Update the hierarchy tree search filter string.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-toggle">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::toggle(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Toggle editor overlay visibility (for example on a hotkey press).</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-total-frame-ms">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::total_frame_ms(Self) -&gt; Double</code></pre>
+          <p class="decl-doc">Return total recorded frame duration in milliseconds.</p>
+        </article>
+        <article class="decl" id="pkg-editor-editorstate-upsert-entity">
+          <pre class="sig" data-nocheck><code>pub fn EditorState::upsert_entity(Self, EntitySummary) -&gt; Unit</code></pre>
+          <p class="decl-doc">Register or update an entity summary row in the hierarchy tree.</p>
+        </article>
+        <article class="decl" id="pkg-editor-entitysummary">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct EntitySummary {
+  id : Int32
+  name : String
+  parent_id : Int32
+  x : Double
+  y : Double
+  z : Double
+}</code></pre>
+          <p class="decl-doc">Lightweight entity row shown inside the editor hierarchy tree.</p>
+        </article>
+        <article class="decl" id="pkg-editor-gizmoaxis">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum GizmoAxis {
+  X
+  Y
+  Z
+  Free
+}</code></pre>
+          <p class="decl-doc">Axis constraint selected during a viewport gizmo drag.</p>
+        </article>
+        <article class="decl" id="pkg-editor-gizmomode">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum GizmoMode {
+  Translate
+  Rotate
+  Scale
+}</code></pre>
+          <p class="decl-doc">Transform manipulation mode active on the viewport gizmo.</p>
+        </article>
+        <article class="decl" id="pkg-editor-inspectorfield">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct InspectorField {
+  entity_id : Int32
+  component : String
+  field : String
+  value : Double
+}</code></pre>
+          <p class="decl-doc">Editable scalar property exposed inside the runtime component inspector.</p>
+        </article>
+        <article class="decl" id="pkg-editor-playmode">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum PlayMode {
+  Playing
+  Paused
+  Stepping
+}</code></pre>
+          <p class="decl-doc">Playback transport mode for the embedded runtime editor timeline.</p>
+        </article>
+        <article class="decl" id="pkg-editor-profilersample">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct ProfilerSample {
+  system_name : String
+  duration_ms : Double
+}</code></pre>
+          <p class="decl-doc">Frame timing sample recorded for the editor profiler strip.</p>
+        </article>
+        <article class="decl" id="pkg-editor-timelinestate">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct TimelineState {
+  mut mode : PlayMode
+  mut frame : Int32
+  mut max_frame : Int32
+}</code></pre>
+          <p class="decl-doc">Timeline state supporting pause, single-step, and rollback scrubbing.</p>
+        </article>
+        <article class="decl" id="pkg-editor-timelinestate-new">
+          <pre class="sig" data-nocheck><code>pub fn TimelineState::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create a timeline initialized in playing mode at frame zero.</p>
+        </article>
+        <article class="decl" id="pkg-editor-timelinestate-scrub">
+          <pre class="sig" data-nocheck><code>pub fn TimelineState::scrub(Self, Int32) -&gt; Int32</code></pre>
+          <p class="decl-doc">Scrub the timeline to a clamped frame inside <code>[0, max_frame]</code>.</p>
+        </article>
+        <article class="decl" id="pkg-editor-timelinestate-tick">
+          <pre class="sig" data-nocheck><code>pub fn TimelineState::tick(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Advance the recorded frame counter while playing or stepping.</p>
         </article>
       </div>
     </section>

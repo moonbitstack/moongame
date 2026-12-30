@@ -1,0 +1,4 @@
+import {
+  "moonbitstack/moonskel",
+  "moonbitstack/moonskel/spec" @skel_spec,
+}
