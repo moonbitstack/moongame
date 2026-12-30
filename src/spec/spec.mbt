@@ -86,12 +86,130 @@ pub fn Time::advance(self : Time, dt : Double) -> Int32 {
 }
 
 ///|
+/// Return the interpolation factor in `[0.0, 1.0)` between the previous and next fixed steps.
+pub fn Time::overstep_alpha(self : Time) -> Double {
+  if self.fixed_dt <= 0.0 {
+    return 0.0
+  }
+  let raw = self.accumulator / self.fixed_dt
+  if raw < 0.0 {
+    0.0
+  } else if raw >= 1.0 {
+    1.0 - 1.0e-12
+  } else {
+    raw
+  }
+}
+
+///|
 /// Position and rotation of a node on the 2D plane.
 #derive(Eq, Debug)
 pub(all) struct Transform2D {
   x : Double
   y : Double
   rot : Double
+}
+
+///|
+/// Position, Euler rotation, and scale of a node in 3D space.
+#derive(Eq, Debug)
+pub(all) struct Transform3D {
+  x : Double
+  y : Double
+  z : Double
+  rx : Double
+  ry : Double
+  rz : Double
+  sx : Double
+  sy : Double
+  sz : Double
+}
+
+///|
+/// Create an identity 3D transform at the origin with unit scale.
+pub fn Transform3D::identity() -> Transform3D {
+  {
+    x: 0.0,
+    y: 0.0,
+    z: 0.0,
+    rx: 0.0,
+    ry: 0.0,
+    rz: 0.0,
+    sx: 1.0,
+    sy: 1.0,
+    sz: 1.0,
+  }
+}
+
+///|
+/// Compose a parent global transform with a child local transform.
+pub fn Transform3D::compose(
+  parent : Transform3D,
+  local_t : Transform3D,
+) -> Transform3D {
+  {
+    x: parent.x + local_t.x * parent.sx,
+    y: parent.y + local_t.y * parent.sy,
+    z: parent.z + local_t.z * parent.sz,
+    rx: parent.rx + local_t.rx,
+    ry: parent.ry + local_t.ry,
+    rz: parent.rz + local_t.rz,
+    sx: parent.sx * local_t.sx,
+    sy: parent.sy * local_t.sy,
+    sz: parent.sz * local_t.sz,
+  }
+}
+
+///|
+/// Linearly interpolate two 3D transforms by `alpha`.
+pub fn Transform3D::lerp(
+  a : Transform3D,
+  b : Transform3D,
+  alpha : Double,
+) -> Transform3D {
+  let inv = 1.0 - alpha
+  {
+    x: a.x * inv + b.x * alpha,
+    y: a.y * inv + b.y * alpha,
+    z: a.z * inv + b.z * alpha,
+    rx: a.rx * inv + b.rx * alpha,
+    ry: a.ry * inv + b.ry * alpha,
+    rz: a.rz * inv + b.rz * alpha,
+    sx: a.sx * inv + b.sx * alpha,
+    sy: a.sy * inv + b.sy * alpha,
+    sz: a.sz * inv + b.sz * alpha,
+  }
+}
+
+///|
+/// Propagated world-space transform for a scene entity.
+#derive(Eq, Debug)
+pub(all) struct GlobalTransform {
+  x : Double
+  y : Double
+  z : Double
+  rot : Double
+}
+
+///|
+/// Create a global transform from 2D coordinates.
+pub fn GlobalTransform::from_2d(
+  x : Double,
+  y : Double,
+  rot : Double,
+) -> GlobalTransform {
+  { x, y, z: 0.0, rot, }
+}
+
+///|
+/// Categorized runtime error for engine subsystems.
+#derive(Eq, Debug)
+pub(all) suberror GameError {
+  InvalidAsset(path~ : String, reason~ : String)
+  StaleHandle(id~ : Int32, expected~ : Int32, actual~ : Int32)
+  CycleDetected(node~ : String)
+  PluginConflict(name~ : String)
+  LimitExceeded(kind~ : String, limit~ : Int32)
 }
 
 ///|

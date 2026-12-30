@@ -1,4 +1,9 @@
 import {
+  "moonbitstack/moonmath",
+  "moonbitstack/moonmind",
+  "moonbitstack/moonmind/hfsm",
+  "moonbitstack/moonpath",
+  "moonbitstack/moonpath/spec" @path_spec,
   "moonbitstack/moonphys/p2d",
   "moonbitstack/moonphys/spec",
 }

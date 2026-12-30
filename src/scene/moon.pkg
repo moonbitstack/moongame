@@ -1,4 +1,6 @@
 import {
   "moonbitstack/moonecs/spec",
   "moonbitstack/moonecs/world",
+  "moonbitstack/moonskel",
+  "moonbitstack/moonskel/spec" @skel_spec,
 }

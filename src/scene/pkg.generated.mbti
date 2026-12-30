@@ -2,15 +2,100 @@
 package "moonbitstack/moongame/scene"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonecs/spec",
   "moonbitstack/moonecs/world",
 }
 
 // Values
+pub fn migrate_prefab(Prefab, Array[&SceneMigrator]) -> Prefab
+
+pub fn skin_point_dqs(Double, Double, Double, (Double, Double, Double)) -> (Double, Double, Double)
+
+pub fn solve_limb_ik(Double, Double, Double, Double) -> ((Double, Double), (Double, Double))
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Camera2D {
+  mut x : Double
+  mut y : Double
+  zoom : Double
+  mut trauma : Double
+}
+pub fn Camera2D::add_trauma(Self, Double) -> Unit
+pub fn Camera2D::new(x? : Double, y? : Double, zoom? : Double) -> Self
+pub fn Camera2D::step_shake(Self, Double) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DrawBatch {
+  texture_id : Int32
+  z_order : Int32
+  count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Light3D {
+  Directional(dir_x~ : Double, dir_y~ : Double, dir_z~ : Double, intensity~ : Double)
+  Point(x~ : Double, y~ : Double, z~ : Double, radius~ : Double, intensity~ : Double)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Material3D {
+  name : String
+  mode : MaterialMode
+  albedo_hex : UInt32
+}
+pub fn Material3D::pbr(String, metallic? : Double, roughness? : Double, albedo_hex? : UInt32) -> Self
+pub fn Material3D::toon(String, bands? : Int32, outline? : Double, albedo_hex? : UInt32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MaterialMode {
+  Pbr(metallic~ : Double, roughness~ : Double)
+  Toon(bands~ : Int32, outline~ : Double)
+  Unlit
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NineSlice {
+  texture_id : Int32
+  left : Double
+  right : Double
+  top : Double
+  bottom : Double
+}
+pub fn NineSlice::center_rect(Self, Double, Double) -> (Double, Double, Double, Double)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PointLight2D {
+  x : Double
+  y : Double
+  radius : Double
+  intensity : Double
+}
+pub fn PointLight2D::sample(Self, Double, Double) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Prefab {
+  name : String
+  version : Int32
+  nodes : Array[PrefabNode]
+}
+pub fn Prefab::add_node(Self, String, Double, Double, parent? : String, props? : Map[String, String]) -> Unit
+pub fn Prefab::apply_overrides(Self, String, Map[String, String]) -> Self
+pub fn Prefab::new(String, version? : Int32) -> Self
+pub fn Prefab::spawn_into(Self, SceneGraph) -> Array[@spec.Entity]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PrefabNode {
+  name : String
+  parent : String?
+  x : Double
+  y : Double
+  props : Map[String, String]
+}
+
 pub(all) struct SceneGraph {
   world : @world.World
   c_name : @spec.ComponentId
@@ -25,6 +110,62 @@ pub fn SceneGraph::new() -> Self
 pub fn SceneGraph::propagate_transforms(Self) -> Unit
 pub fn SceneGraph::spawn_node(Self, String, Double, Double, parent? : @spec.Entity) -> @spec.Entity
 
+#derive(Eq, @debug.Debug)
+pub(all) struct Sprite {
+  texture_id : Int32
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+  z_order : Int32
+  u0 : Double
+  v0 : Double
+  u1 : Double
+  v1 : Double
+}
+
+pub struct SpriteBatch {
+  sprites : Array[Sprite]
+}
+pub fn SpriteBatch::clear(Self) -> Unit
+pub fn SpriteBatch::flush(Self) -> Array[DrawBatch]
+pub fn SpriteBatch::new() -> Self
+pub fn SpriteBatch::push(Self, Sprite) -> Unit
+
+pub struct Stage3D {
+  materials : Array[Material3D]
+  lights : Array[Light3D]
+  nodes : Array[String]
+}
+pub fn Stage3D::add_light(Self, Light3D) -> Unit
+pub fn Stage3D::add_material(Self, Material3D) -> Int32
+pub fn Stage3D::add_node(Self, String) -> Unit
+pub fn Stage3D::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TextureAtlas {
+  texture_id : Int32
+  cols : Int32
+  rows : Int32
+}
+pub fn TextureAtlas::uv_rect(Self, Int32) -> (Double, Double, Double, Double)
+
+pub struct Tilemap {
+  width : Int32
+  height : Int32
+  tile_size : Double
+  tiles : Array[Int32]
+}
+pub fn Tilemap::get_tile(Self, Int32, Int32) -> Int32
+pub fn Tilemap::new(Int32, Int32, tile_size? : Double) -> Self
+pub fn Tilemap::set_tile(Self, Int32, Int32, Int32) -> Unit
+pub fn Tilemap::solid_rects(Self) -> Array[(Double, Double, Double, Double)]
+
 // Type aliases
 
 // Traits
+pub(open) trait SceneMigrator {
+  fn from_version(Self) -> Int32
+  fn to_version(Self) -> Int32
+  fn migrate(Self, Prefab) -> Prefab
+}

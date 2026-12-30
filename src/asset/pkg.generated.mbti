@@ -2,6 +2,7 @@
 package "moonbitstack/moongame/asset"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moongame/spec",
 }
 
@@ -10,6 +11,21 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AssetEvent {
+  Created(path~ : String, generation~ : Int32)
+  Modified(path~ : String, generation~ : Int32)
+  Removed(path~ : String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AssetPath {
+  path : String
+  label : String?
+}
+pub fn AssetPath::parse(String) -> Self
+pub fn AssetPath::to_string(Self) -> String
+
 pub(all) struct AssetServer {
   by_path : Map[String, @spec.AssetHandle]
   bytes_store : Map[Int32, Bytes]
@@ -24,6 +40,41 @@ pub fn AssetServer::new() -> Self
 pub fn AssetServer::reload(Self, String, Bytes) -> @spec.AssetHandle?
 pub fn AssetServer::state(Self, @spec.AssetHandle) -> @spec.AssetState
 
+pub struct Assets[A] {
+  slots : Array[A?]
+  generations : Array[Int32]
+  free_list : Array[Int32]
+}
+pub fn[A] Assets::contains(Self[A], Handle[A]) -> Bool
+pub fn[A] Assets::get(Self[A], Handle[A]) -> A?
+pub fn[A] Assets::insert(Self[A], A) -> Handle[A]
+pub fn[A] Assets::new() -> Self[A]
+pub fn[A] Assets::remove(Self[A], Handle[A]) -> Bool
+pub fn[A] Assets::replace(Self[A], Handle[A], A) -> Handle[A]?
+
+pub struct DepGraph {
+  dependents : Map[String, Array[String]]
+  generations : Map[String, Int32]
+  events : Array[AssetEvent]
+}
+pub fn DepGraph::add_dep(Self, String, String) -> Unit
+pub fn DepGraph::cascade_reload(Self, String, max_depth? : Int32) -> Array[String]
+pub fn DepGraph::drain_events(Self) -> Array[AssetEvent]
+pub fn DepGraph::generation(Self, String) -> Int32
+pub fn DepGraph::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Handle[A] {
+  slot : Int32
+  generation : Int32
+  _marker : A?
+}
+pub fn[A] Handle::new(Int32, Int32) -> Self[A]
+
 // Type aliases
 
 // Traits
+pub(open) trait AssetLoader {
+  fn extensions(Self) -> Array[String]
+  fn load_asset(Self, String, Bytes) -> Result[Bytes, String]
+}

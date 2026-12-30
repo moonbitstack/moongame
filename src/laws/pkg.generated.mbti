@@ -2,11 +2,25 @@
 package "moonbitstack/moongame/laws"
 
 // Values
+pub fn law_batch_call_reduction(Int32) -> Bool
+
+pub fn law_cascade_depth_bounded(Int32, Int32) -> Bool
+
+pub fn law_deadzone_monotone_pos(Int32, Int32, Int32) -> Bool
+
+pub fn law_deadzone_zero_inside(Int32, Int32) -> Bool
+
 pub fn law_fixed_remainder_bound(Int32, Int32) -> Bool
+
+pub fn law_handle_gen_rejects_stale(Int32, Int32) -> Bool
+
+pub fn law_overstep_alpha_bounds(Int32, Int32) -> Bool
 
 pub fn law_plugin_count_monotone(Int32, Int32) -> Bool
 
 pub fn law_reload_gen_increases(Int32, Int32) -> Bool
+
+pub fn law_rollback_frame_monotone(Int32, Int32, Int32) -> Bool
 
 pub fn law_stage_order_strict(Int32, Int32) -> Bool
 

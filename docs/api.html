@@ -143,13 +143,13 @@ document.documentElement.classList.add("js");
     <p class="toc-label" data-zh="包">Packages</p>
     <ul>
       <li><a href="#pkg-root">moongame<span>2</span></a></li>
-      <li><a href="#pkg-app">moongame/app<span>36</span></a></li>
-      <li><a href="#pkg-asset">moongame/asset<span>8</span></a></li>
-      <li><a href="#pkg-scene">moongame/scene<span>5</span></a></li>
-      <li><a href="#pkg-phys">moongame/phys<span>1</span></a></li>
-      <li><a href="#pkg-spec">moongame/spec<span>15</span></a></li>
+      <li><a href="#pkg-app">moongame/app<span>57</span></a></li>
+      <li><a href="#pkg-asset">moongame/asset<span>28</span></a></li>
+      <li><a href="#pkg-scene">moongame/scene<span>47</span></a></li>
+      <li><a href="#pkg-phys">moongame/phys<span>11</span></a></li>
+      <li><a href="#pkg-spec">moongame/spec<span>40</span></a></li>
       <li><a href="#pkg-slice">moongame/slice<span>13</span></a></li>
-      <li><a href="#pkg-laws">moongame/laws<span>5</span></a></li>
+      <li><a href="#pkg-laws">moongame/laws<span>12</span></a></li>
     </ul>
   </aside>
   <div class="api-main">
@@ -174,10 +174,39 @@ document.documentElement.classList.add("js");
     <section class="pkg" id="pkg-app">
       <div class="pkg-head">
         <h2>moongame/app</h2>
-        <span class="pkg-count">36 declarations</span>
+        <span class="pkg-count">57 declarations</span>
       </div>
       <p class="pkg-intro">Application assembly: the App runtime, plugins, fixed-step loop, config resolution, session lifetime and frame pipeline.</p>
       <div class="decls">
+        <article class="decl" id="pkg-app-apply-deadzone">
+          <pre class="sig" data-nocheck><code>pub fn apply_deadzone(Double, Double, Double) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Apply radial deadzone remapping to a 2D analog stick vector.</p>
+        </article>
+        <article class="decl" id="pkg-app-actionstate">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct ActionState {
+  pressed : Bool
+  prev_pressed : Bool
+  buffer_left : Int32
+}</code></pre>
+          <p class="decl-doc">Action state with edge detection and configurable input buffer window.</p>
+        </article>
+        <article class="decl" id="pkg-app-actionstate-idle">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::idle() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an idle action state.</p>
+        </article>
+        <article class="decl" id="pkg-app-actionstate-is-buffered">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::is_buffered(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Whether the action is active or still inside its pre-input buffer window.</p>
+        </article>
+        <article class="decl" id="pkg-app-actionstate-just-pressed">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::just_pressed(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Whether the action became active on this frame.</p>
+        </article>
+        <article class="decl" id="pkg-app-actionstate-just-released">
+          <pre class="sig" data-nocheck><code>pub fn ActionState::just_released(Self) -&gt; Bool</code></pre>
+          <p class="decl-doc">Whether the action was released on this frame.</p>
+        </article>
         <article class="decl" id="pkg-app-app">
           <pre class="sig" data-nocheck><code>pub(all) struct App {
   scene : @scene.SceneGraph
@@ -196,6 +225,10 @@ document.documentElement.classList.add("js");
           <pre class="sig" data-nocheck><code>pub fn App::add_circle(Self, Double, Double, Double, Double) -&gt; Int32</code></pre>
           <p class="decl-doc">Add a dynamic circle body to the application's 2D physics world.</p>
         </article>
+        <article class="decl" id="pkg-app-app-add-group">
+          <pre class="sig" data-nocheck><code>pub fn App::add_group(Self, &amp;@spec.PluginGroup) -&gt; Int32</code></pre>
+          <p class="decl-doc">Register every enabled plugin produced by a <code>PluginGroup</code>.</p>
+        </article>
         <article class="decl" id="pkg-app-app-add-plugin">
           <pre class="sig" data-nocheck><code>pub fn App::add_plugin(Self, &amp;@spec.Plugin) -&gt; Bool</code></pre>
           <p class="decl-doc">Register a plugin unless its name is already present; returns whether it was added.</p>
@@ -204,6 +237,10 @@ document.documentElement.classList.add("js");
           <pre class="sig" data-nocheck><code>pub fn App::from_config(AppConfig) -&gt; Self</code></pre>
           <p class="decl-doc">Build an application from a resolved configuration, adding the selected plugins.</p>
         </article>
+        <article class="decl" id="pkg-app-app-has-plugin">
+          <pre class="sig" data-nocheck><code>pub fn App::has_plugin(Self, String) -&gt; Bool</code></pre>
+          <p class="decl-doc">Return whether a plugin with <code>name</code> is registered on this app.</p>
+        </article>
         <article class="decl" id="pkg-app-app-kinetic-energy-det">
           <pre class="sig" data-nocheck><code>pub fn App::kinetic_energy_det(Self, workers? : Int32) -&gt; Double</code></pre>
           <p class="decl-doc">Compute deterministic total physics kinetic energy across worker counts.</p>
@@ -211,6 +248,10 @@ document.documentElement.classList.add("js");
         <article class="decl" id="pkg-app-app-new">
           <pre class="sig" data-nocheck><code>pub fn App::new(fixed_dt? : Double) -&gt; Self</code></pre>
           <p class="decl-doc">Create an empty application with the given fixed timestep.</p>
+        </article>
+        <article class="decl" id="pkg-app-app-overstep-alpha">
+          <pre class="sig" data-nocheck><code>pub fn App::overstep_alpha(Self) -&gt; Double</code></pre>
+          <p class="decl-doc">Return the fixed-step interpolation factor in <code>[0.0, 1.0)</code>.</p>
         </article>
         <article class="decl" id="pkg-app-app-run-startup">
           <pre class="sig" data-nocheck><code>pub fn App::run_startup(Self) -&gt; Unit</code></pre>
@@ -255,7 +296,7 @@ pub(all) struct AudioPlugin {
           <pre class="sig" data-nocheck><code>pub fn AudioPlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the audio plugin.</p>
         </article>
-        <article class="decl" id="pkg-app-impl-14">
+        <article class="decl" id="pkg-app-impl-23">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for AudioPlugin</code></pre>
           <p class="decl-doc">The audio plugin registers no hooks of its own.</p>
         </article>
@@ -270,7 +311,7 @@ pub(all) struct CorePlugin {
           <pre class="sig" data-nocheck><code>pub fn CorePlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the core plugin.</p>
         </article>
-        <article class="decl" id="pkg-app-impl-17">
+        <article class="decl" id="pkg-app-impl-26">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for CorePlugin</code></pre>
           <p class="decl-doc">The core plugin registers no hooks of its own.</p>
         </article>
@@ -307,7 +348,7 @@ pub(all) struct CorePlugin {
           <pre class="sig" data-nocheck><code>pub fn FramePipeline::transport(Self) -&gt; @net.ShmTransport</code></pre>
           <p class="decl-doc">Access the zero-copy shared-memory rollback transport.</p>
         </article>
-        <article class="decl" id="pkg-app-impl-25">
+        <article class="decl" id="pkg-app-impl-34">
           <pre class="sig" data-nocheck><code>pub impl @moonsync.Closable for FramePipeline</code></pre>
           <p class="decl-doc">Closing cancels the frame token, closes the command queue, audio ring and transport.</p>
         </article>
@@ -326,9 +367,53 @@ pub(all) struct CorePlugin {
           <pre class="sig" data-nocheck><code>pub fn GameSession::open(cfg? : AppConfig) -&gt; Self</code></pre>
           <p class="decl-doc">Open a session and run the startup stage of its application.</p>
         </article>
-        <article class="decl" id="pkg-app-impl-29">
+        <article class="decl" id="pkg-app-impl-38">
           <pre class="sig" data-nocheck><code>pub impl @moonsync.Closable for GameSession</code></pre>
           <p class="decl-doc">Closing a session flushes its scene world and is idempotent.</p>
+        </article>
+        <article class="decl" id="pkg-app-headlessrunner">
+          <pre class="sig" data-nocheck><code>pub struct HeadlessRunner {
+  app : App
+  mut frames_run : Int32
+  mut total_substeps : Int32
+}</code></pre>
+          <p class="decl-doc">Deterministic headless runner stepping an <code>App</code> without a window or GPU.</p>
+        </article>
+        <article class="decl" id="pkg-app-headlessrunner-new">
+          <pre class="sig" data-nocheck><code>pub fn HeadlessRunner::new(App) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a headless runner wrapping <code>app</code>.</p>
+        </article>
+        <article class="decl" id="pkg-app-headlessrunner-run-frames">
+          <pre class="sig" data-nocheck><code>pub fn HeadlessRunner::run_frames(Self, Int32, Double) -&gt; Int32</code></pre>
+          <p class="decl-doc">Step the wrapped application for <code>frames</code> frames of duration <code>dt</code>.</p>
+        </article>
+        <article class="decl" id="pkg-app-inputmap">
+          <pre class="sig" data-nocheck><code>pub struct InputMap {
+  bindings : Map[String, Array[String]]
+  states : Map[String, ActionState]
+  buffer_frames : Int32
+}</code></pre>
+          <p class="decl-doc">Map named gameplay actions to key bindings, deadzones, and frame states.</p>
+        </article>
+        <article class="decl" id="pkg-app-inputmap-bind">
+          <pre class="sig" data-nocheck><code>pub fn InputMap::bind(Self, String, Array[String]) -&gt; Unit</code></pre>
+          <p class="decl-doc">Bind a semantic action name to a list of input chord tokens.</p>
+        </article>
+        <article class="decl" id="pkg-app-inputmap-new">
+          <pre class="sig" data-nocheck><code>pub fn InputMap::new(buffer_frames? : Int32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty input map with the given input-buffer length in frames.</p>
+        </article>
+        <article class="decl" id="pkg-app-inputmap-pack-bits">
+          <pre class="sig" data-nocheck><code>pub fn InputMap::pack_bits(Self, Array[String]) -&gt; UInt32</code></pre>
+          <p class="decl-doc">Encode up to 32 bound actions into a compact rollback bitmask.</p>
+        </article>
+        <article class="decl" id="pkg-app-inputmap-state">
+          <pre class="sig" data-nocheck><code>pub fn InputMap::state(Self, String) -&gt; ActionState</code></pre>
+          <p class="decl-doc">Retrieve the current state for <code>action</code>, or idle if unbound.</p>
+        </article>
+        <article class="decl" id="pkg-app-inputmap-update">
+          <pre class="sig" data-nocheck><code>pub fn InputMap::update(Self, Array[String]) -&gt; Unit</code></pre>
+          <p class="decl-doc">Update all registered action states from the set of currently pressed keys.</p>
         </article>
         <article class="decl" id="pkg-app-netrollbackplugin">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
@@ -341,7 +426,7 @@ pub(all) struct NetRollbackPlugin {
           <pre class="sig" data-nocheck><code>pub fn NetRollbackPlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the netcode rollback plugin.</p>
         </article>
-        <article class="decl" id="pkg-app-impl-32">
+        <article class="decl" id="pkg-app-impl-50">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for NetRollbackPlugin</code></pre>
           <p class="decl-doc">The rollback plugin registers no hooks of its own.</p>
         </article>
@@ -356,19 +441,64 @@ pub(all) struct PhysicsPlugin {
           <pre class="sig" data-nocheck><code>pub fn PhysicsPlugin::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create the physics plugin.</p>
         </article>
-        <article class="decl" id="pkg-app-impl-35">
+        <article class="decl" id="pkg-app-impl-53">
           <pre class="sig" data-nocheck><code>pub impl @spec.Plugin for PhysicsPlugin</code></pre>
           <p class="decl-doc">The physics plugin registers no hooks of its own.</p>
+        </article>
+        <article class="decl" id="pkg-app-windowconfig">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct WindowConfig {
+  title : String
+  width : Int32
+  height : Int32
+  scale : Double
+  vsync : Bool
+}</code></pre>
+          <p class="decl-doc">Declarative window settings resolved via <code>@moonknob</code>.</p>
+        </article>
+        <article class="decl" id="pkg-app-windowconfig-default">
+          <pre class="sig" data-nocheck><code>pub fn WindowConfig::default() -&gt; Self</code></pre>
+          <p class="decl-doc">Default 1280x720 window configuration with vsync enabled.</p>
+        </article>
+        <article class="decl" id="pkg-app-windowconfig-resolve">
+          <pre class="sig" data-nocheck><code>#callsite(autofill(loc))
+pub fn WindowConfig::resolve(config? : Self, title? : String, width? : Int32, height? : Int32, scale? : Double, vsync? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -&gt; Self</code></pre>
+          <p class="decl-doc">Resolve a <code>WindowConfig</code> from a base record and flat overrides using <code>@moonknob</code>.</p>
         </article>
       </div>
     </section>
     <section class="pkg" id="pkg-asset">
       <div class="pkg-head">
         <h2>moongame/asset</h2>
-        <span class="pkg-count">8 declarations</span>
+        <span class="pkg-count">28 declarations</span>
       </div>
       <p class="pkg-intro">Path-keyed asset store with generation-tracked hot reload and validated WAV / GLB loading.</p>
       <div class="decls">
+        <article class="decl" id="pkg-asset-assetevent">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum AssetEvent {
+  Created(path~ : String, generation~ : Int32)
+  Modified(path~ : String, generation~ : Int32)
+  Removed(path~ : String)
+}</code></pre>
+          <p class="decl-doc">Lifecycle event emitted by <code>Assets[A]</code> and hot-reload propagation.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetpath">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct AssetPath {
+  path : String
+  label : String?
+}</code></pre>
+          <p class="decl-doc">Parsed asset path supporting optional sub-asset labels (<code>scene.glb#Mesh0</code>).</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetpath-parse">
+          <pre class="sig" data-nocheck><code>pub fn AssetPath::parse(String) -&gt; Self</code></pre>
+          <p class="decl-doc">Parse an asset path string into base path and optional <code>#label</code> fragment.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetpath-to-string">
+          <pre class="sig" data-nocheck><code>pub fn AssetPath::to_string(Self) -&gt; String</code></pre>
+          <p class="decl-doc">Format the asset path back into canonical string form.</p>
+        </article>
         <article class="decl" id="pkg-asset-assetserver">
           <pre class="sig" data-nocheck><code>pub(all) struct AssetServer {
   by_path : Map[String, @spec.AssetHandle]
@@ -406,15 +536,237 @@ pub(all) struct PhysicsPlugin {
           <pre class="sig" data-nocheck><code>pub fn AssetServer::state(Self, @spec.AssetHandle) -&gt; @spec.AssetState</code></pre>
           <p class="decl-doc">Return the lifecycle state of a handle, or <code>Pending</code> if untracked.</p>
         </article>
+        <article class="decl" id="pkg-asset-assets">
+          <pre class="sig" data-nocheck><code>pub struct Assets[A] {
+  slots : Array[A?]
+  generations : Array[Int32]
+  free_list : Array[Int32]
+}</code></pre>
+          <p class="decl-doc">Generational slot storage for typed assets with ABA-safe removal.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assets-contains">
+          <pre class="sig" data-nocheck><code>pub fn[A] Assets::contains(Self[A], Handle[A]) -&gt; Bool</code></pre>
+          <p class="decl-doc">Return whether the handle still resolves to a live asset.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assets-get">
+          <pre class="sig" data-nocheck><code>pub fn[A] Assets::get(Self[A], Handle[A]) -&gt; A?</code></pre>
+          <p class="decl-doc">Retrieve the asset if the handle slot is occupied and its generation matches.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assets-insert">
+          <pre class="sig" data-nocheck><code>pub fn[A] Assets::insert(Self[A], A) -&gt; Handle[A]</code></pre>
+          <p class="decl-doc">Insert an asset value and return its generational handle.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assets-new">
+          <pre class="sig" data-nocheck><code>pub fn[A] Assets::new() -&gt; Self[A]</code></pre>
+          <p class="decl-doc">Create an empty generational asset store.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assets-remove">
+          <pre class="sig" data-nocheck><code>pub fn[A] Assets::remove(Self[A], Handle[A]) -&gt; Bool</code></pre>
+          <p class="decl-doc">Remove an asset by handle, bumping the slot generation so stale handles fail.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assets-replace">
+          <pre class="sig" data-nocheck><code>pub fn[A] Assets::replace(Self[A], Handle[A], A) -&gt; Handle[A]?</code></pre>
+          <p class="decl-doc">Replace an asset in place and bump its generation, returning the new handle.</p>
+        </article>
+        <article class="decl" id="pkg-asset-depgraph">
+          <pre class="sig" data-nocheck><code>pub struct DepGraph {
+  dependents : Map[String, Array[String]]
+  generations : Map[String, Int32]
+  events : Array[AssetEvent]
+}</code></pre>
+          <p class="decl-doc">Dependency graph tracking cascading hot-reload propagation with cycle guard.</p>
+        </article>
+        <article class="decl" id="pkg-asset-depgraph-add-dep">
+          <pre class="sig" data-nocheck><code>pub fn DepGraph::add_dep(Self, String, String) -&gt; Unit</code></pre>
+          <p class="decl-doc">Record that <code>dependent</code> relies on <code>source</code> (e.g. material depends on texture).</p>
+        </article>
+        <article class="decl" id="pkg-asset-depgraph-cascade-reload">
+          <pre class="sig" data-nocheck><code>pub fn DepGraph::cascade_reload(Self, String, max_depth? : Int32) -&gt; Array[String]</code></pre>
+          <p class="decl-doc">Reload <code>root</code> and cascade generation bumps to every transitive dependent once.</p>
+        </article>
+        <article class="decl" id="pkg-asset-depgraph-drain-events">
+          <pre class="sig" data-nocheck><code>pub fn DepGraph::drain_events(Self) -&gt; Array[AssetEvent]</code></pre>
+          <p class="decl-doc">Drain and return all queued asset events in emission order.</p>
+        </article>
+        <article class="decl" id="pkg-asset-depgraph-generation">
+          <pre class="sig" data-nocheck><code>pub fn DepGraph::generation(Self, String) -&gt; Int32</code></pre>
+          <p class="decl-doc">Return the latest reload generation tracked for <code>path</code>, or zero if unseen.</p>
+        </article>
+        <article class="decl" id="pkg-asset-depgraph-new">
+          <pre class="sig" data-nocheck><code>pub fn DepGraph::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty asset dependency graph.</p>
+        </article>
+        <article class="decl" id="pkg-asset-handle">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Handle[A] {
+  slot : Int32
+  generation : Int32
+  _marker : A?
+}</code></pre>
+          <p class="decl-doc">Strongly typed generational handle preventing ABA reuse after removal.</p>
+        </article>
+        <article class="decl" id="pkg-asset-handle-new">
+          <pre class="sig" data-nocheck><code>pub fn[A] Handle::new(Int32, Int32) -&gt; Self[A]</code></pre>
+          <p class="decl-doc">Create a typed handle referencing <code>slot</code> at <code>generation</code>.</p>
+        </article>
+        <article class="decl" id="pkg-asset-assetloader">
+          <pre class="sig" data-nocheck><code>pub(open) trait AssetLoader {
+  fn extensions(Self) -&gt; Array[String]
+  fn load_asset(Self, String, Bytes) -&gt; Result[Bytes, String]
+}</code></pre>
+          <p class="decl-doc">Open loader contract for custom user asset formats.</p>
+        </article>
       </div>
     </section>
     <section class="pkg" id="pkg-scene">
       <div class="pkg-head">
         <h2>moongame/scene</h2>
-        <span class="pkg-count">5 declarations</span>
+        <span class="pkg-count">47 declarations</span>
       </div>
       <p class="pkg-intro">Scene graph over the component world with hierarchical transform propagation.</p>
       <div class="decls">
+        <article class="decl" id="pkg-scene-migrate-prefab">
+          <pre class="sig" data-nocheck><code>pub fn migrate_prefab(Prefab, Array[&amp;SceneMigrator]) -&gt; Prefab</code></pre>
+          <p class="decl-doc">Run a chain of migrators in sequence when versions match.</p>
+        </article>
+        <article class="decl" id="pkg-scene-skin-point-dqs">
+          <pre class="sig" data-nocheck><code>pub fn skin_point_dqs(Double, Double, Double, (Double, Double, Double)) -&gt; (Double, Double, Double)</code></pre>
+          <p class="decl-doc">Skin a single 3D vertex using dual-quaternion skinning from <code>moonskel</code>.</p>
+        </article>
+        <article class="decl" id="pkg-scene-solve-limb-ik">
+          <pre class="sig" data-nocheck><code>pub fn solve_limb_ik(Double, Double, Double, Double) -&gt; ((Double, Double), (Double, Double))</code></pre>
+          <p class="decl-doc">Solve a 2D two-bone inverse kinematics chain via <code>moonskel</code>.</p>
+        </article>
+        <article class="decl" id="pkg-scene-camera2d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Camera2D {
+  mut x : Double
+  mut y : Double
+  zoom : Double
+  mut trauma : Double
+}</code></pre>
+          <p class="decl-doc">2D camera with integer-zoom support and trauma-based screen shake.</p>
+        </article>
+        <article class="decl" id="pkg-scene-camera2d-add-trauma">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::add_trauma(Self, Double) -&gt; Unit</code></pre>
+          <p class="decl-doc">Add camera shake trauma clamped to <code>[0.0, 1.0]</code>.</p>
+        </article>
+        <article class="decl" id="pkg-scene-camera2d-new">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::new(x? : Double, y? : Double, zoom? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a 2D camera centered at <code>(x, y)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-scene-camera2d-step-shake">
+          <pre class="sig" data-nocheck><code>pub fn Camera2D::step_shake(Self, Double) -&gt; Double</code></pre>
+          <p class="decl-doc">Decay trauma linearly by <code>dt</code> and return current shake magnitude (<code>trauma^2</code>).</p>
+        </article>
+        <article class="decl" id="pkg-scene-drawbatch">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct DrawBatch {
+  texture_id : Int32
+  z_order : Int32
+  count : Int32
+}</code></pre>
+          <p class="decl-doc">Draw batch produced when sprites sharing a texture and layer are merged.</p>
+        </article>
+        <article class="decl" id="pkg-scene-light3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum Light3D {
+  Directional(dir_x~ : Double, dir_y~ : Double, dir_z~ : Double, intensity~ : Double)
+  Point(x~ : Double, y~ : Double, z~ : Double, radius~ : Double, intensity~ : Double)
+}</code></pre>
+          <p class="decl-doc">Light primitive synchronized into the 3D scene pass.</p>
+        </article>
+        <article class="decl" id="pkg-scene-material3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Material3D {
+  name : String
+  mode : MaterialMode
+  albedo_hex : UInt32
+}</code></pre>
+          <p class="decl-doc">3D renderable material descriptor bridged to <code>moon3d</code>.</p>
+        </article>
+        <article class="decl" id="pkg-scene-material3d-pbr">
+          <pre class="sig" data-nocheck><code>pub fn Material3D::pbr(String, metallic? : Double, roughness? : Double, albedo_hex? : UInt32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a default physically based material.</p>
+        </article>
+        <article class="decl" id="pkg-scene-material3d-toon">
+          <pre class="sig" data-nocheck><code>pub fn Material3D::toon(String, bands? : Int32, outline? : Double, albedo_hex? : UInt32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a cel-shaded toon material with stepped lighting bands and outline width.</p>
+        </article>
+        <article class="decl" id="pkg-scene-materialmode">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum MaterialMode {
+  Pbr(metallic~ : Double, roughness~ : Double)
+  Toon(bands~ : Int32, outline~ : Double)
+  Unlit
+}</code></pre>
+          <p class="decl-doc">Shading model selected for a 3D mesh node.</p>
+        </article>
+        <article class="decl" id="pkg-scene-nineslice">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct NineSlice {
+  texture_id : Int32
+  left : Double
+  right : Double
+  top : Double
+  bottom : Double
+}</code></pre>
+          <p class="decl-doc">Scalable nine-slice panel preserving corner insets.</p>
+        </article>
+        <article class="decl" id="pkg-scene-nineslice-center-rect">
+          <pre class="sig" data-nocheck><code>pub fn NineSlice::center_rect(Self, Double, Double) -&gt; (Double, Double, Double, Double)</code></pre>
+          <p class="decl-doc">Compute the inner stretch region <code>(x, y, w, h)</code> for a target panel size.</p>
+        </article>
+        <article class="decl" id="pkg-scene-pointlight2d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct PointLight2D {
+  x : Double
+  y : Double
+  radius : Double
+  intensity : Double
+}</code></pre>
+          <p class="decl-doc">2D point light source with quadratic attenuation.</p>
+        </article>
+        <article class="decl" id="pkg-scene-pointlight2d-sample">
+          <pre class="sig" data-nocheck><code>pub fn PointLight2D::sample(Self, Double, Double) -&gt; Double</code></pre>
+          <p class="decl-doc">Evaluate attenuated light factor at <code>(px, py)</code> clamped to <code>[0.0, intensity]</code>.</p>
+        </article>
+        <article class="decl" id="pkg-scene-prefab">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Prefab {
+  name : String
+  version : Int32
+  nodes : Array[PrefabNode]
+}</code></pre>
+          <p class="decl-doc">Reusable declarative scene template supporting versioned schema migration.</p>
+        </article>
+        <article class="decl" id="pkg-scene-prefab-add-node">
+          <pre class="sig" data-nocheck><code>pub fn Prefab::add_node(Self, String, Double, Double, parent? : String, props? : Map[String, String]) -&gt; Unit</code></pre>
+          <p class="decl-doc">Append a node entry to the prefab definition.</p>
+        </article>
+        <article class="decl" id="pkg-scene-prefab-apply-overrides">
+          <pre class="sig" data-nocheck><code>pub fn Prefab::apply_overrides(Self, String, Map[String, String]) -&gt; Self</code></pre>
+          <p class="decl-doc">Apply instance-level property overrides onto a named prefab node without losing defaults.</p>
+        </article>
+        <article class="decl" id="pkg-scene-prefab-new">
+          <pre class="sig" data-nocheck><code>pub fn Prefab::new(String, version? : Int32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty prefab at the specified schema version.</p>
+        </article>
+        <article class="decl" id="pkg-scene-prefab-spawn-into">
+          <pre class="sig" data-nocheck><code>pub fn Prefab::spawn_into(Self, SceneGraph) -&gt; Array[@spec.Entity]</code></pre>
+          <p class="decl-doc">Instantiate every prefab node into a <code>SceneGraph</code>, wiring parent relations.</p>
+        </article>
+        <article class="decl" id="pkg-scene-prefabnode">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct PrefabNode {
+  name : String
+  parent : String?
+  x : Double
+  y : Double
+  props : Map[String, String]
+}</code></pre>
+          <p class="decl-doc">Declarative node entry inside a <code>Prefab</code> with key-value properties.</p>
+        </article>
         <article class="decl" id="pkg-scene-scenegraph">
           <pre class="sig" data-nocheck><code>pub(all) struct SceneGraph {
   world : @world.World
@@ -443,12 +795,120 @@ pub(all) struct PhysicsPlugin {
           <pre class="sig" data-nocheck><code>pub fn SceneGraph::spawn_node(Self, String, Double, Double, parent? : @spec.Entity) -&gt; @spec.Entity</code></pre>
           <p class="decl-doc">Spawn a named node at a local position, optionally parented to another entity.</p>
         </article>
+        <article class="decl" id="pkg-scene-sprite">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Sprite {
+  texture_id : Int32
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+  z_order : Int32
+  u0 : Double
+  v0 : Double
+  u1 : Double
+  v1 : Double
+}</code></pre>
+          <p class="decl-doc">Renderable 2D sprite descriptor queued into <code>SpriteBatch</code>.</p>
+        </article>
+        <article class="decl" id="pkg-scene-spritebatch">
+          <pre class="sig" data-nocheck><code>pub struct SpriteBatch {
+  sprites : Array[Sprite]
+}</code></pre>
+          <p class="decl-doc">Z-sorted auto-batcher merging consecutive sprites sharing a texture id.</p>
+        </article>
+        <article class="decl" id="pkg-scene-spritebatch-clear">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::clear(Self) -&gt; Unit</code></pre>
+          <p class="decl-doc">Clear all queued sprites while retaining capacity.</p>
+        </article>
+        <article class="decl" id="pkg-scene-spritebatch-flush">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::flush(Self) -&gt; Array[DrawBatch]</code></pre>
+          <p class="decl-doc">Sort by <code>(z_order, texture_id)</code> and merge matching neighbors into draw batches.</p>
+        </article>
+        <article class="decl" id="pkg-scene-spritebatch-new">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty sprite batcher.</p>
+        </article>
+        <article class="decl" id="pkg-scene-spritebatch-push">
+          <pre class="sig" data-nocheck><code>pub fn SpriteBatch::push(Self, Sprite) -&gt; Unit</code></pre>
+          <p class="decl-doc">Queue a sprite for sorting and batching.</p>
+        </article>
+        <article class="decl" id="pkg-scene-stage3d">
+          <pre class="sig" data-nocheck><code>pub struct Stage3D {
+  materials : Array[Material3D]
+  lights : Array[Light3D]
+  nodes : Array[String]
+}</code></pre>
+          <p class="decl-doc">Declarative 3D stage aggregating materials, lights, and mesh node ids.</p>
+        </article>
+        <article class="decl" id="pkg-scene-stage3d-add-light">
+          <pre class="sig" data-nocheck><code>pub fn Stage3D::add_light(Self, Light3D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Add a directional or point light to the 3D stage.</p>
+        </article>
+        <article class="decl" id="pkg-scene-stage3d-add-material">
+          <pre class="sig" data-nocheck><code>pub fn Stage3D::add_material(Self, Material3D) -&gt; Int32</code></pre>
+          <p class="decl-doc">Register a material and return its slot index.</p>
+        </article>
+        <article class="decl" id="pkg-scene-stage3d-add-node">
+          <pre class="sig" data-nocheck><code>pub fn Stage3D::add_node(Self, String) -&gt; Unit</code></pre>
+          <p class="decl-doc">Attach a named mesh or glTF node to the stage.</p>
+        </article>
+        <article class="decl" id="pkg-scene-stage3d-new">
+          <pre class="sig" data-nocheck><code>pub fn Stage3D::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty 3D stage descriptor.</p>
+        </article>
+        <article class="decl" id="pkg-scene-textureatlas">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct TextureAtlas {
+  texture_id : Int32
+  cols : Int32
+  rows : Int32
+}</code></pre>
+          <p class="decl-doc">Uniform grid texture atlas mapping frame indices to UV rectangles.</p>
+        </article>
+        <article class="decl" id="pkg-scene-textureatlas-uv-rect">
+          <pre class="sig" data-nocheck><code>pub fn TextureAtlas::uv_rect(Self, Int32) -&gt; (Double, Double, Double, Double)</code></pre>
+          <p class="decl-doc">Compute normalized <code>(u0, v0, u1, v1)</code> UVs for the given frame index.</p>
+        </article>
+        <article class="decl" id="pkg-scene-tilemap">
+          <pre class="sig" data-nocheck><code>pub struct Tilemap {
+  width : Int32
+  height : Int32
+  tile_size : Double
+  tiles : Array[Int32]
+}</code></pre>
+          <p class="decl-doc">Tile grid layer supporting solid collision extraction.</p>
+        </article>
+        <article class="decl" id="pkg-scene-tilemap-get-tile">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::get_tile(Self, Int32, Int32) -&gt; Int32</code></pre>
+          <p class="decl-doc">Read the tile id at <code>(x, y)</code>, returning zero when out of bounds.</p>
+        </article>
+        <article class="decl" id="pkg-scene-tilemap-new">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::new(Int32, Int32, tile_size? : Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty tilemap filled with zero (empty) tile ids.</p>
+        </article>
+        <article class="decl" id="pkg-scene-tilemap-set-tile">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::set_tile(Self, Int32, Int32, Int32) -&gt; Unit</code></pre>
+          <p class="decl-doc">Set the tile id at <code>(x, y)</code> if inside bounds.</p>
+        </article>
+        <article class="decl" id="pkg-scene-tilemap-solid-rects">
+          <pre class="sig" data-nocheck><code>pub fn Tilemap::solid_rects(Self) -&gt; Array[(Double, Double, Double, Double)]</code></pre>
+          <p class="decl-doc">Extract merged horizontal solid collision spans <code>(x, y, w, h)</code> in world space.</p>
+        </article>
+        <article class="decl" id="pkg-scene-scenemigrator">
+          <pre class="sig" data-nocheck><code>pub(open) trait SceneMigrator {
+  fn from_version(Self) -&gt; Int32
+  fn to_version(Self) -&gt; Int32
+  fn migrate(Self, Prefab) -&gt; Prefab
+}</code></pre>
+          <p class="decl-doc">Open schema migration step upgrading a <code>Prefab</code> from one version to the next.</p>
+        </article>
       </div>
     </section>
     <section class="pkg" id="pkg-phys">
       <div class="pkg-head">
         <h2>moongame/phys</h2>
-        <span class="pkg-count">1 declarations</span>
+        <span class="pkg-count">11 declarations</span>
       </div>
       <p class="pkg-intro">Add dynamic circle bodies to the shared 2D physics world.</p>
       <div class="decls">
@@ -456,15 +916,75 @@ pub(all) struct PhysicsPlugin {
           <pre class="sig" data-nocheck><code>pub fn add_circle(@p2d.World2D, Double, Double, Double, Double) -&gt; Int32</code></pre>
           <p class="decl-doc">Add a dynamic circle body to a 2D world.</p>
         </article>
+        <article class="decl" id="pkg-phys-lerp-pose">
+          <pre class="sig" data-nocheck><code>pub fn lerp_pose((Double, Double), (Double, Double), Double) -&gt; (Double, Double)</code></pre>
+          <p class="decl-doc">Linearly interpolate between two 2D poses using the fixed-step <code>overstep_alpha</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-restore-2d">
+          <pre class="sig" data-nocheck><code>pub fn restore_2d(@p2d.World2D, @p2d.WorldSnapshot2D) -&gt; Unit</code></pre>
+          <p class="decl-doc">Restore a 2D physics world from a prior rollback snapshot.</p>
+        </article>
+        <article class="decl" id="pkg-phys-snapshot-2d">
+          <pre class="sig" data-nocheck><code>pub fn snapshot_2d(@p2d.World2D) -&gt; @p2d.WorldSnapshot2D</code></pre>
+          <p class="decl-doc">Capture a deterministic snapshot of the 2D physics world for rollback.</p>
+        </article>
+        <article class="decl" id="pkg-phys-state-hash-2d">
+          <pre class="sig" data-nocheck><code>pub fn state_hash_2d(@p2d.World2D) -&gt; UInt64</code></pre>
+          <p class="decl-doc">Compute a deterministic 64-bit state hash for the 2D physics world.</p>
+        </article>
+        <article class="decl" id="pkg-phys-aibrain">
+          <pre class="sig" data-nocheck><code>pub struct AiBrain {
+  fsm : @hfsm.Hfsm
+  mut ticks : Int32
+}</code></pre>
+          <p class="decl-doc">Hierarchical finite-state AI brain wrapper backed by <code>moonmind</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-aibrain-new">
+          <pre class="sig" data-nocheck><code>pub fn AiBrain::new(initial? : Int32) -&gt; Self</code></pre>
+          <p class="decl-doc">Create an AI brain initialized at state <code>initial</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-aibrain-tick">
+          <pre class="sig" data-nocheck><code>pub fn AiBrain::tick(Self) -&gt; Int32</code></pre>
+          <p class="decl-doc">Advance the AI brain by one fixed tick.</p>
+        </article>
+        <article class="decl" id="pkg-phys-navworld">
+          <pre class="sig" data-nocheck><code>pub struct NavWorld {
+  mesh : @spec.NavMesh
+}</code></pre>
+          <p class="decl-doc">Navigation grid wrapper backed by <code>moonpath</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-navworld-find-path-2d">
+          <pre class="sig" data-nocheck><code>pub fn NavWorld::find_path_2d(Self, Float, Float, Float, Float) -&gt; Array[@moonmath.Vec3]</code></pre>
+          <p class="decl-doc">Compute a waypoint path between two 2D world coordinates <code>(x, z)</code>.</p>
+        </article>
+        <article class="decl" id="pkg-phys-navworld-grid">
+          <pre class="sig" data-nocheck><code>pub fn NavWorld::grid(Int32, Int32, Float, blocked? : Array[(Int32, Int32)]) -&gt; Self</code></pre>
+          <p class="decl-doc">Build a grid navigation world with optional blocked <code>(x, z)</code> cells.</p>
+        </article>
       </div>
     </section>
     <section class="pkg" id="pkg-spec">
       <div class="pkg-head">
         <h2>moongame/spec</h2>
-        <span class="pkg-count">15 declarations</span>
+        <span class="pkg-count">40 declarations</span>
       </div>
       <p class="pkg-intro">Shared contracts: frame stages, the fixed-step clock, asset handles, 2D transforms, the plugin registry and the open Plugin trait.</p>
       <div class="decls">
+        <article class="decl" id="pkg-spec-preset-group">
+          <pre class="sig" data-nocheck><code>pub fn preset_group(PresetKind) -&gt; PluginGroupBuilder</code></pre>
+          <p class="decl-doc">Build a <code>PluginGroupBuilder</code> for the selected preset profile.</p>
+        </article>
+        <article class="decl" id="pkg-spec-gameerror">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) suberror GameError {
+  InvalidAsset(path~ : String, reason~ : String)
+  StaleHandle(id~ : Int32, expected~ : Int32, actual~ : Int32)
+  CycleDetected(node~ : String)
+  PluginConflict(name~ : String)
+  LimitExceeded(kind~ : String, limit~ : Int32)
+}</code></pre>
+          <p class="decl-doc">Categorized runtime error for engine subsystems.</p>
+        </article>
         <article class="decl" id="pkg-spec-assethandle">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct AssetHandle {
@@ -482,6 +1002,58 @@ pub(all) enum AssetState {
   Failed
 }</code></pre>
           <p class="decl-doc">Lifecycle of an asset tracked by an asset server.</p>
+        </article>
+        <article class="decl" id="pkg-spec-globaltransform">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct GlobalTransform {
+  x : Double
+  y : Double
+  z : Double
+  rot : Double
+}</code></pre>
+          <p class="decl-doc">Propagated world-space transform for a scene entity.</p>
+        </article>
+        <article class="decl" id="pkg-spec-globaltransform-from-2d">
+          <pre class="sig" data-nocheck><code>pub fn GlobalTransform::from_2d(Double, Double, Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a global transform from 2D coordinates.</p>
+        </article>
+        <article class="decl" id="pkg-spec-pluginentry">
+          <pre class="sig" data-nocheck><code>pub struct PluginEntry {
+  name : String
+  plugin : &amp;Plugin
+  mut enabled : Bool
+}</code></pre>
+          <p class="decl-doc">Named entry inside a <code>PluginGroupBuilder</code>, allowing disable or replacement.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroupbuilder">
+          <pre class="sig" data-nocheck><code>pub struct PluginGroupBuilder {
+  entries : Array[PluginEntry]
+}</code></pre>
+          <p class="decl-doc">Ordered builder that lets users enable, disable, or replace plugins in a group.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroupbuilder-add">
+          <pre class="sig" data-nocheck><code>pub fn PluginGroupBuilder::add(Self, &amp;Plugin) -&gt; Self</code></pre>
+          <p class="decl-doc">Append a plugin to the group builder.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroupbuilder-build">
+          <pre class="sig" data-nocheck><code>pub fn PluginGroupBuilder::build(Self) -&gt; Array[&amp;Plugin]</code></pre>
+          <p class="decl-doc">Materialize the enabled plugins in registration order.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroupbuilder-disable">
+          <pre class="sig" data-nocheck><code>pub fn PluginGroupBuilder::disable(Self, String) -&gt; Self</code></pre>
+          <p class="decl-doc">Disable the plugin matching <code>name</code> without disturbing sibling plugins.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroupbuilder-enabled-count">
+          <pre class="sig" data-nocheck><code>pub fn PluginGroupBuilder::enabled_count(Self) -&gt; Int32</code></pre>
+          <p class="decl-doc">Return the number of currently enabled plugins.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroupbuilder-new">
+          <pre class="sig" data-nocheck><code>pub fn PluginGroupBuilder::new() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an empty plugin group builder.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroupbuilder-replace">
+          <pre class="sig" data-nocheck><code>pub fn PluginGroupBuilder::replace(Self, String, &amp;Plugin) -&gt; Self</code></pre>
+          <p class="decl-doc">Replace the plugin matching <code>name</code> with a custom implementation.</p>
         </article>
         <article class="decl" id="pkg-spec-pluginregistry">
           <pre class="sig" data-nocheck><code>pub(all) struct PluginRegistry {
@@ -513,6 +1085,30 @@ pub(all) enum AssetState {
           <pre class="sig" data-nocheck><code>pub fn PluginRegistry::new() -&gt; Self</code></pre>
           <p class="decl-doc">Create an empty registry with no hooks.</p>
         </article>
+        <article class="decl" id="pkg-spec-presetgroup">
+          <pre class="sig" data-nocheck><code>pub struct PresetGroup {
+  kind : PresetKind
+}</code></pre>
+          <p class="decl-doc">Built-in plugin group backed by a <code>PresetKind</code>.</p>
+        </article>
+        <article class="decl" id="pkg-spec-presetgroup-new">
+          <pre class="sig" data-nocheck><code>pub fn PresetGroup::new(PresetKind) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a preset plugin group.</p>
+        </article>
+        <article class="decl" id="pkg-spec-impl-22">
+          <pre class="sig" data-nocheck><code>pub impl PluginGroup for PresetGroup</code></pre>
+          <p class="decl-doc">Return the name of the preset group.</p>
+        </article>
+        <article class="decl" id="pkg-spec-presetkind">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) enum PresetKind {
+  Minimal
+  Headless
+  Default2d
+  Default3d
+}</code></pre>
+          <p class="decl-doc">Standard preset profile for composable plugin groups.</p>
+        </article>
         <article class="decl" id="pkg-spec-stage">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) enum Stage {
@@ -528,6 +1124,20 @@ pub(all) enum Stage {
         <article class="decl" id="pkg-spec-stage-order">
           <pre class="sig" data-nocheck><code>pub fn Stage::order(Self) -&gt; Int32</code></pre>
           <p class="decl-doc">Numeric position of the stage inside a frame; larger runs later.</p>
+        </article>
+        <article class="decl" id="pkg-spec-tagplugin">
+          <pre class="sig" data-nocheck><code>pub struct TagPlugin {
+  id : String
+}</code></pre>
+          <p class="decl-doc">Lightweight marker plugin used inside standard preset groups.</p>
+        </article>
+        <article class="decl" id="pkg-spec-tagplugin-new">
+          <pre class="sig" data-nocheck><code>pub fn TagPlugin::new(String) -&gt; Self</code></pre>
+          <p class="decl-doc">Create a named marker plugin.</p>
+        </article>
+        <article class="decl" id="pkg-spec-impl-28">
+          <pre class="sig" data-nocheck><code>pub impl Plugin for TagPlugin</code></pre>
+          <p class="decl-doc">Marker plugin exposes its configured name.</p>
         </article>
         <article class="decl" id="pkg-spec-time">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
@@ -549,6 +1159,10 @@ pub(all) struct Time {
           <pre class="sig" data-nocheck><code>pub fn Time::new(fixed_dt? : Double) -&gt; Self</code></pre>
           <p class="decl-doc">Create a clock with the given fixed timestep in seconds.</p>
         </article>
+        <article class="decl" id="pkg-spec-time-overstep-alpha">
+          <pre class="sig" data-nocheck><code>pub fn Time::overstep_alpha(Self) -&gt; Double</code></pre>
+          <p class="decl-doc">Return the interpolation factor in <code>[0.0, 1.0)</code> between the previous and next fixed steps.</p>
+        </article>
         <article class="decl" id="pkg-spec-transform2d">
           <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
 pub(all) struct Transform2D {
@@ -558,12 +1172,46 @@ pub(all) struct Transform2D {
 }</code></pre>
           <p class="decl-doc">Position and rotation of a node on the 2D plane.</p>
         </article>
+        <article class="decl" id="pkg-spec-transform3d">
+          <pre class="sig" data-nocheck><code>#derive(Eq, @debug.Debug)
+pub(all) struct Transform3D {
+  x : Double
+  y : Double
+  z : Double
+  rx : Double
+  ry : Double
+  rz : Double
+  sx : Double
+  sy : Double
+  sz : Double
+}</code></pre>
+          <p class="decl-doc">Position, Euler rotation, and scale of a node in 3D space.</p>
+        </article>
+        <article class="decl" id="pkg-spec-transform3d-compose">
+          <pre class="sig" data-nocheck><code>pub fn Transform3D::compose(Self, Self) -&gt; Self</code></pre>
+          <p class="decl-doc">Compose a parent global transform with a child local transform.</p>
+        </article>
+        <article class="decl" id="pkg-spec-transform3d-identity">
+          <pre class="sig" data-nocheck><code>pub fn Transform3D::identity() -&gt; Self</code></pre>
+          <p class="decl-doc">Create an identity 3D transform at the origin with unit scale.</p>
+        </article>
+        <article class="decl" id="pkg-spec-transform3d-lerp">
+          <pre class="sig" data-nocheck><code>pub fn Transform3D::lerp(Self, Self, Double) -&gt; Self</code></pre>
+          <p class="decl-doc">Linearly interpolate two 3D transforms by <code>alpha</code>.</p>
+        </article>
         <article class="decl" id="pkg-spec-plugin">
           <pre class="sig" data-nocheck><code>pub(open) trait Plugin {
   fn name(Self) -&gt; String
   fn register(Self, PluginRegistry) -&gt; Unit
 }</code></pre>
           <p class="decl-doc">Extension point that contributes hooks under a unique name.</p>
+        </article>
+        <article class="decl" id="pkg-spec-plugingroup">
+          <pre class="sig" data-nocheck><code>pub(open) trait PluginGroup {
+  fn group_name(Self) -&gt; String
+  fn build_group(Self) -&gt; PluginGroupBuilder
+}</code></pre>
+          <p class="decl-doc">Extension point for assembling a cohesive set of engine or user plugins.</p>
         </article>
       </div>
     </section>
@@ -660,13 +1308,37 @@ pub(all) struct ArenaSnapshot {
     <section class="pkg" id="pkg-laws">
       <div class="pkg-head">
         <h2>moongame/laws</h2>
-        <span class="pkg-count">5 declarations</span>
+        <span class="pkg-count">12 declarations</span>
       </div>
       <p class="pkg-intro">Proof laws for fixed-step bounds, stage ordering, reload generations, plugin counts and non-negative substeps.</p>
       <div class="decls">
+        <article class="decl" id="pkg-laws-law-batch-call-reduction">
+          <pre class="sig" data-nocheck><code>pub fn law_batch_call_reduction(Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Batching <code>n &gt;= 1</code> sprites into one draw call never increases draw calls.</p>
+        </article>
+        <article class="decl" id="pkg-laws-law-cascade-depth-bounded">
+          <pre class="sig" data-nocheck><code>pub fn law_cascade_depth_bounded(Int32, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Each cascading reload step strictly reduces remaining depth budget.</p>
+        </article>
+        <article class="decl" id="pkg-laws-law-deadzone-monotone-pos">
+          <pre class="sig" data-nocheck><code>pub fn law_deadzone_monotone_pos(Int32, Int32, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Deadzone remapping is monotone non-decreasing above the threshold.</p>
+        </article>
+        <article class="decl" id="pkg-laws-law-deadzone-zero-inside">
+          <pre class="sig" data-nocheck><code>pub fn law_deadzone_zero_inside(Int32, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Deadzone clamping returns zero for any magnitude inside the deadzone.</p>
+        </article>
         <article class="decl" id="pkg-laws-law-fixed-remainder-bound">
           <pre class="sig" data-nocheck><code>pub fn law_fixed_remainder_bound(Int32, Int32) -&gt; Bool</code></pre>
           <p class="decl-doc">A remainder strictly smaller than the fixed step stays inside its bound.</p>
+        </article>
+        <article class="decl" id="pkg-laws-law-handle-gen-rejects-stale">
+          <pre class="sig" data-nocheck><code>pub fn law_handle_gen_rejects_stale(Int32, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">A generational handle mismatches whenever its stored generation advances.</p>
+        </article>
+        <article class="decl" id="pkg-laws-law-overstep-alpha-bounds">
+          <pre class="sig" data-nocheck><code>pub fn law_overstep_alpha_bounds(Int32, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Scaled fixed-step interpolation numerator stays strictly below the denominator.</p>
         </article>
         <article class="decl" id="pkg-laws-law-plugin-count-monotone">
           <pre class="sig" data-nocheck><code>pub fn law_plugin_count_monotone(Int32, Int32) -&gt; Bool</code></pre>
@@ -675,6 +1347,10 @@ pub(all) struct ArenaSnapshot {
         <article class="decl" id="pkg-laws-law-reload-gen-increases">
           <pre class="sig" data-nocheck><code>pub fn law_reload_gen_increases(Int32, Int32) -&gt; Bool</code></pre>
           <p class="decl-doc">Reloading an asset always produces a strictly newer generation.</p>
+        </article>
+        <article class="decl" id="pkg-laws-law-rollback-frame-monotone">
+          <pre class="sig" data-nocheck><code>pub fn law_rollback_frame_monotone(Int32, Int32, Int32) -&gt; Bool</code></pre>
+          <p class="decl-doc">Rollback rewind frame never exceeds the confirmed or current frame.</p>
         </article>
         <article class="decl" id="pkg-laws-law-stage-order-strict">
           <pre class="sig" data-nocheck><code>pub fn law_stage_order_strict(Int32, Int32) -&gt; Bool</code></pre>

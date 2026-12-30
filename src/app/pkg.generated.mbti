@@ -18,10 +18,22 @@ import {
 }
 
 // Values
+pub fn apply_deadzone(Double, Double, Double) -> (Double, Double)
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ActionState {
+  pressed : Bool
+  prev_pressed : Bool
+  buffer_left : Int32
+}
+pub fn ActionState::idle() -> Self
+pub fn ActionState::is_buffered(Self) -> Bool
+pub fn ActionState::just_pressed(Self) -> Bool
+pub fn ActionState::just_released(Self) -> Bool
+
 pub(all) struct App {
   scene : @scene.SceneGraph
   assets : @asset.AssetServer
@@ -34,10 +46,13 @@ pub(all) struct App {
   mut started : Bool
 }
 pub fn App::add_circle(Self, Double, Double, Double, Double) -> Int32
+pub fn App::add_group(Self, &@spec.PluginGroup) -> Int32
 pub fn App::add_plugin(Self, &@spec.Plugin) -> Bool
 pub fn App::from_config(AppConfig) -> Self
+pub fn App::has_plugin(Self, String) -> Bool
 pub fn App::kinetic_energy_det(Self, workers? : Int32) -> Double
 pub fn App::new(fixed_dt? : Double) -> Self
+pub fn App::overstep_alpha(Self) -> Double
 pub fn App::run_startup(Self) -> Unit
 pub fn App::step(Self, Double) -> Int32
 pub fn App::step_parallel(Self, Double, schedule? : @par.ParSchedule) -> Int32
@@ -90,6 +105,25 @@ pub fn GameSession::is_closed(Self) -> Bool
 pub fn GameSession::open(cfg? : AppConfig) -> Self
 pub impl @moonsync.Closable for GameSession
 
+pub struct HeadlessRunner {
+  app : App
+  mut frames_run : Int32
+  mut total_substeps : Int32
+}
+pub fn HeadlessRunner::new(App) -> Self
+pub fn HeadlessRunner::run_frames(Self, Int32, Double) -> Int32
+
+pub struct InputMap {
+  bindings : Map[String, Array[String]]
+  states : Map[String, ActionState]
+  buffer_frames : Int32
+}
+pub fn InputMap::bind(Self, String, Array[String]) -> Unit
+pub fn InputMap::new(buffer_frames? : Int32) -> Self
+pub fn InputMap::pack_bits(Self, Array[String]) -> UInt32
+pub fn InputMap::state(Self, String) -> ActionState
+pub fn InputMap::update(Self, Array[String]) -> Unit
+
 #derive(Eq, @debug.Debug)
 pub(all) struct NetRollbackPlugin {
   tag : Int32
@@ -103,6 +137,18 @@ pub(all) struct PhysicsPlugin {
 }
 pub fn PhysicsPlugin::new() -> Self
 pub impl @spec.Plugin for PhysicsPlugin
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WindowConfig {
+  title : String
+  width : Int32
+  height : Int32
+  scale : Double
+  vsync : Bool
+}
+pub fn WindowConfig::default() -> Self
+#callsite(autofill(loc))
+pub fn WindowConfig::resolve(config? : Self, title? : String, width? : Int32, height? : Int32, scale? : Double, vsync? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 // Type aliases
 

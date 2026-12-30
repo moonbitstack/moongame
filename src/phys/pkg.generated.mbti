@@ -2,15 +2,38 @@
 package "moonbitstack/moongame/phys"
 
 import {
+  "moonbitstack/moonmath",
+  "moonbitstack/moonmind/hfsm",
+  "moonbitstack/moonpath/spec",
   "moonbitstack/moonphys/p2d",
 }
 
 // Values
 pub fn add_circle(@p2d.World2D, Double, Double, Double, Double) -> Int32
 
+pub fn lerp_pose((Double, Double), (Double, Double), Double) -> (Double, Double)
+
+pub fn restore_2d(@p2d.World2D, @p2d.WorldSnapshot2D) -> Unit
+
+pub fn snapshot_2d(@p2d.World2D) -> @p2d.WorldSnapshot2D
+
+pub fn state_hash_2d(@p2d.World2D) -> UInt64
+
 // Errors
 
 // Types and methods
+pub struct AiBrain {
+  fsm : @hfsm.Hfsm
+  mut ticks : Int32
+}
+pub fn AiBrain::new(initial? : Int32) -> Self
+pub fn AiBrain::tick(Self) -> Int32
+
+pub struct NavWorld {
+  mesh : @spec.NavMesh
+}
+pub fn NavWorld::find_path_2d(Self, Float, Float, Float, Float) -> Array[@moonmath.Vec3]
+pub fn NavWorld::grid(Int32, Int32, Float, blocked? : Array[(Int32, Int32)]) -> Self
 
 // Type aliases
 

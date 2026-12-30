@@ -6,8 +6,17 @@ import {
 }
 
 // Values
+pub fn preset_group(PresetKind) -> PluginGroupBuilder
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror GameError {
+  InvalidAsset(path~ : String, reason~ : String)
+  StaleHandle(id~ : Int32, expected~ : Int32, actual~ : Int32)
+  CycleDetected(node~ : String)
+  PluginConflict(name~ : String)
+  LimitExceeded(kind~ : String, limit~ : Int32)
+}
 
 // Types and methods
 #derive(Eq, @debug.Debug)
@@ -24,6 +33,31 @@ pub(all) enum AssetState {
   Failed
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct GlobalTransform {
+  x : Double
+  y : Double
+  z : Double
+  rot : Double
+}
+pub fn GlobalTransform::from_2d(Double, Double, Double) -> Self
+
+pub struct PluginEntry {
+  name : String
+  plugin : &Plugin
+  mut enabled : Bool
+}
+
+pub struct PluginGroupBuilder {
+  entries : Array[PluginEntry]
+}
+pub fn PluginGroupBuilder::add(Self, &Plugin) -> Self
+pub fn PluginGroupBuilder::build(Self) -> Array[&Plugin]
+pub fn PluginGroupBuilder::disable(Self, String) -> Self
+pub fn PluginGroupBuilder::enabled_count(Self) -> Int32
+pub fn PluginGroupBuilder::new() -> Self
+pub fn PluginGroupBuilder::replace(Self, String, &Plugin) -> Self
+
 pub(all) struct PluginRegistry {
   registered : Array[String]
   on_startup : Array[() -> Unit]
@@ -37,6 +71,20 @@ pub fn PluginRegistry::add_startup(Self, () -> Unit) -> Unit
 pub fn PluginRegistry::add_update(Self, (Double) -> Unit) -> Unit
 pub fn PluginRegistry::new() -> Self
 
+pub struct PresetGroup {
+  kind : PresetKind
+}
+pub fn PresetGroup::new(PresetKind) -> Self
+pub impl PluginGroup for PresetGroup
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PresetKind {
+  Minimal
+  Headless
+  Default2d
+  Default3d
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Stage {
   Startup
@@ -47,6 +95,12 @@ pub(all) enum Stage {
   Render
 }
 pub fn Stage::order(Self) -> Int32
+
+pub struct TagPlugin {
+  id : String
+}
+pub fn TagPlugin::new(String) -> Self
+pub impl Plugin for TagPlugin
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Time {
@@ -59,6 +113,7 @@ pub(all) struct Time {
 }
 pub fn Time::advance(Self, Double) -> Int32
 pub fn Time::new(fixed_dt? : Double) -> Self
+pub fn Time::overstep_alpha(Self) -> Double
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Transform2D {
@@ -67,10 +122,31 @@ pub(all) struct Transform2D {
   rot : Double
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct Transform3D {
+  x : Double
+  y : Double
+  z : Double
+  rx : Double
+  ry : Double
+  rz : Double
+  sx : Double
+  sy : Double
+  sz : Double
+}
+pub fn Transform3D::compose(Self, Self) -> Self
+pub fn Transform3D::identity() -> Self
+pub fn Transform3D::lerp(Self, Self, Double) -> Self
+
 // Type aliases
 
 // Traits
 pub(open) trait Plugin {
   fn name(Self) -> String
   fn register(Self, PluginRegistry) -> Unit
+}
+
+pub(open) trait PluginGroup {
+  fn group_name(Self) -> String
+  fn build_group(Self) -> PluginGroupBuilder
 }
